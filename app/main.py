@@ -1,4 +1,4 @@
-"""GP Prep Australia - subject tree for the RACGP written Fellowship exams (AKT & KFP)."""
+"""GP Prep Australia - exam preparation site for the RACGP written Fellowship exams (AKT & KFP)."""
 
 import json
 from pathlib import Path
@@ -28,15 +28,13 @@ def load_subjects() -> list[dict]:
 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
-    subjects = load_subjects()
     return templates.TemplateResponse(
         request,
         "index.html",
         {
             "site_name": SITE_NAME,
             "site_tagline": SITE_TAGLINE,
-            "subjects": subjects,
-            "topic_total": sum(len(s["topics"]) for s in subjects),
+            "subjects": load_subjects(),
         },
     )
 

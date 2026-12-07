@@ -3,81 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site_name }} | Subjects</title>
+  <title>{{ site_name }} | RACGP AKT &amp; KFP Exam Preparation</title>
   <meta name="description" content="{{ site_tagline }}">
   <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="wrap header-inner">
       <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>
         </span>
         <span class="brand-text">{{ site_name }}</span>
       </a>
       <nav class="header-nav" aria-label="Main">
-        <a href="/" class="active">Subjects</a>
-        <span class="nav-muted">Question Bank</span>
-        <span class="nav-muted">Mock Exams</span>
+        <a href="/" class="active">Home</a>
+        <a href="#subjects">Subjects</a>
+        <button type="button" class="nav-link">Question Bank</button>
+        <button type="button" class="nav-link">Mock Exams</button>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost">Log in</button>
+        <button type="button" class="btn btn-primary">Get started</button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container">
-        <p class="eyebrow">RACGP Fellowship &middot; Written Exams</p>
-        <h1>Subject Tree</h1>
-        <p class="lead">Each subject and the topics it covers for the Applied Knowledge Test (AKT) and the Key Feature Problem (KFP) exam. Practice questions will be added topic by topic.</p>
-        <div class="stats">
-          <div><strong>{{ subjects|length }}</strong><span>Subjects</span></div>
-          <div><strong>{{ topic_total }}</strong><span>Topics</span></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">For general practitioners in Australia</p>
+          <h1>Prepare with confidence for the RACGP Fellowship exams</h1>
+          <p class="lead">Exam-style questions for the Applied Knowledge Test (AKT) and the Key Feature Problem (KFP) exam, organised by subject and written for Australian general practice.</p>
+          <div class="hero-actions">
+            <a href="#subjects" class="btn btn-primary btn-lg">Browse subjects</a>
+            <button type="button" class="btn btn-outline btn-lg">Start a practice set</button>
+          </div>
+        </div>
+        <div class="hero-cards">
+          <div class="info-card">
+            <span class="info-tag">AKT</span>
+            <h3>Applied Knowledge Test</h3>
+            <p>Single best answer questions on short clinical scenarios.</p>
+          </div>
+          <div class="info-card">
+            <span class="info-tag tag-alt">KFP</span>
+            <h3>Key Feature Problem</h3>
+            <p>Case-based questions on the critical decisions in patient care.</p>
+          </div>
+          <div class="info-card">
+            <span class="info-tag tag-muted">Mock</span>
+            <h3>Timed Mock Exams</h3>
+            <p>Full-length papers under exam conditions.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="container tree-section">
-      <div class="tree-toolbar">
-        <h2>Subjects</h2>
-        <div class="toolbar-actions">
-          <button type="button" class="link-btn" data-action="expand">Expand all</button>
-          <span aria-hidden="true">&middot;</span>
-          <button type="button" class="link-btn" data-action="collapse">Collapse all</button>
+    <section class="subjects-section" id="subjects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Subjects</h2>
+            <p>Choose a subject to see its topics.</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-action="expand">Expand all</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="collapse">Collapse all</button>
+          </div>
         </div>
-      </div>
 
-      <div class="tree">
-        {% for subject in subjects %}
-        <details class="subject" id="{{ subject.id }}">
-          <summary>
-            <span class="subject-index">{{ "%02d"|format(loop.index) }}</span>
-            <span class="subject-name">{{ subject.name }}</span>
-            <span class="subject-count">{{ subject.topics|length }} topic{{ "" if subject.topics|length == 1 else "s" }}</span>
-            <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </summary>
-          {% if subject.topics %}
-          <ul class="topics">
-            {% for topic in subject.topics %}
-            <li><button type="button" class="topic">{{ topic }}</button></li>
-            {% endfor %}
-          </ul>
-          {% else %}
-          <p class="topics-empty">Topics for this subject will be added soon.</p>
-          {% endif %}
-        </details>
-        {% endfor %}
+        <div class="subject-list">
+          {% for subject in subjects %}
+          <details class="subject" id="{{ subject.id }}">
+            <summary>
+              <span class="subject-num">{{ "%02d"|format(loop.index) }}</span>
+              <span class="subject-name">{{ subject.name }}</span>
+              {% if subject.topics %}
+              <span class="subject-count">{{ subject.topics|length }} topic{{ "" if subject.topics|length == 1 else "s" }}</span>
+              {% else %}
+              <span class="subject-count soon">Coming soon</span>
+              {% endif %}
+              <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="subject-body">
+              {% if subject.topics %}
+              <div class="topic-grid">
+                {% for topic in subject.topics %}
+                <button type="button" class="topic-btn">{{ topic }}</button>
+                {% endfor %}
+              </div>
+              {% else %}
+              <p class="topics-empty">Topics for this subject will be available soon.</p>
+              {% endif %}
+            </div>
+          </details>
+          {% endfor %}
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; {{ site_name }}. For doctors preparing for the RACGP Fellowship written exams.</p>
+    <div class="wrap footer-inner">
+      <div>
+        <span class="footer-brand">{{ site_name }}</span>
+        <p>Exam preparation for general practitioners in Australia.</p>
+      </div>
       <p class="disclaimer">Not affiliated with or endorsed by the Royal Australian College of General Practitioners.</p>
     </div>
   </footer>
