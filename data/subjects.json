@@ -1,0 +1,126 @@
+{
+  "source": "GP Academy 2027.1 Comprehensive Written Exams Course portal, saved 2026-12-07 (lecture topics only)",
+  "subjects": [
+    {
+      "id": "urology-sexual-travel",
+      "name": "Urology, Infertility, Sexual Health & Travel",
+      "topics": [
+        "Travel Medicine",
+        "Sexual Difficulties & Infertility",
+        "Urinary Disorders",
+        "Urology & Sexual Health"
+      ]
+    },
+    {
+      "id": "neurology",
+      "name": "Neurology",
+      "topics": ["Neurology A", "Neurology B", "Neurology C"]
+    },
+    {
+      "id": "respiratory",
+      "name": "Respiratory",
+      "topics": ["Asthma Handbook", "Respiratory A", "Respiratory B"]
+    },
+    {
+      "id": "heart-cancer",
+      "name": "Heart & Cancer",
+      "topics": ["Cancer Screening", "Heart A", "Heart B", "Heart C", "Heart D"]
+    },
+    {
+      "id": "womens-health-medicolegal",
+      "name": "Women's Health & Medicolegal",
+      "topics": [
+        "Cervical Screening Test (CST)",
+        "Women's Health A",
+        "Women's Health B",
+        "Women's Health C"
+      ]
+    },
+    {
+      "id": "dermatology-1",
+      "name": "Dermatology 1",
+      "topics": [
+        "Lumps & Bumps",
+        "Genital & Perineal",
+        "Dermatitis & Steroids",
+        "Skin Cancer",
+        "Skin Infections"
+      ]
+    },
+    {
+      "id": "musculoskeletal",
+      "name": "Musculoskeletal",
+      "topics": ["Lower Limbs A", "Lower Limbs B", "Upper Limbs A", "Upper Limbs B"]
+    },
+    {
+      "id": "endocrinology",
+      "name": "Endocrinology",
+      "topics": [
+        "Endocrinology A",
+        "Therapeutic Guidelines Updates (August 2026)",
+        "Endocrinology B",
+        "Endocrinology C",
+        "Endocrinology D"
+      ]
+    },
+    {
+      "id": "ent",
+      "name": "Ear, Nose & Throat (ENT)",
+      "topics": ["ENT A", "ENT B"]
+    },
+    {
+      "id": "eye-abdomen",
+      "name": "Eye & Abdomen",
+      "topics": ["Eye", "Abdomen"]
+    },
+    {
+      "id": "ecg-renal",
+      "name": "ECG & Renal",
+      "topics": ["ECG", "Renal"]
+    },
+    {
+      "id": "rheumatology-first-nations",
+      "name": "Rheumatology & First Nations Health",
+      "topics": [
+        "First Nations Health A",
+        "First Nations Health B",
+        "Rheumatology A",
+        "Rheumatology B"
+      ]
+    },
+    {
+      "id": "paediatrics",
+      "name": "Paediatrics",
+      "topics": [
+        "Asthma in Children",
+        "Paediatrics A",
+        "Paediatrics B",
+        "Paediatrics C",
+        "Paediatrics D",
+        "Paediatrics E",
+        "Paediatrics Live Quiz"
+      ]
+    },
+    {
+      "id": "dermatology-2",
+      "name": "Dermatology 2",
+      "topics": [
+        "Melanoma & Naevi",
+        "Hands, Feet & Folds",
+        "Burns & Wounds",
+        "Dermatology A",
+        "Dermatology B"
+      ]
+    },
+    {
+      "id": "mental-health",
+      "name": "Mental Health",
+      "topics": []
+    },
+    {
+      "id": "accident-emergency",
+      "name": "Accident & Emergency",
+      "topics": []
+    }
+  ]
+}

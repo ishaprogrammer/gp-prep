@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site_name }} | Subjects</title>
+  <meta name="description" content="{{ site_tagline }}">
+  <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">{{ site_name }}</span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="/" class="active">Subjects</a>
+        <span class="nav-muted">Question Bank</span>
+        <span class="nav-muted">Mock Exams</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">RACGP Fellowship &middot; Written Exams</p>
+        <h1>Subject Tree</h1>
+        <p class="lead">Each subject and the topics it covers for the Applied Knowledge Test (AKT) and the Key Feature Problem (KFP) exam. Practice questions will be added topic by topic.</p>
+        <div class="stats">
+          <div><strong>{{ subjects|length }}</strong><span>Subjects</span></div>
+          <div><strong>{{ topic_total }}</strong><span>Topics</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container tree-section">
+      <div class="tree-toolbar">
+        <h2>Subjects</h2>
+        <div class="toolbar-actions">
+          <button type="button" class="link-btn" data-action="expand">Expand all</button>
+          <span aria-hidden="true">&middot;</span>
+          <button type="button" class="link-btn" data-action="collapse">Collapse all</button>
+        </div>
+      </div>
+
+      <div class="tree">
+        {% for subject in subjects %}
+        <details class="subject" id="{{ subject.id }}">
+          <summary>
+            <span class="subject-index">{{ "%02d"|format(loop.index) }}</span>
+            <span class="subject-name">{{ subject.name }}</span>
+            <span class="subject-count">{{ subject.topics|length }} topic{{ "" if subject.topics|length == 1 else "s" }}</span>
+            <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          {% if subject.topics %}
+          <ul class="topics">
+            {% for topic in subject.topics %}
+            <li><button type="button" class="topic">{{ topic }}</button></li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="topics-empty">Topics for this subject will be added soon.</p>
+          {% endif %}
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; {{ site_name }}. For doctors preparing for the RACGP Fellowship written exams.</p>
+      <p class="disclaimer">Not affiliated with or endorsed by the Royal Australian College of General Practitioners.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', path='js/app.js') }}"></script>
+</body>
+</html>
