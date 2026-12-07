@@ -5,3 +5,6 @@ venv/
 .env
 *.log
 .DS_Store
+
+# CloudPanel SSL challenge folder (server only)
+.well-known/

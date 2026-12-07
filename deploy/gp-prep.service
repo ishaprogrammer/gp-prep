@@ -3,10 +3,10 @@ Description=GP Prep Australia (FastAPI)
 After=network.target
 
 [Service]
-User=www-data
-Group=www-data
-WorkingDirectory=/var/www/gp-prep
-ExecStart=/var/www/gp-prep/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8010 --workers 2
+User=korevia-gp-prep
+Group=korevia-gp-prep
+WorkingDirectory=/home/korevia-gp-prep/htdocs/gp-prep.korevia.com.au
+ExecStart=/home/korevia-gp-prep/htdocs/gp-prep.korevia.com.au/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8083 --workers 2
 Restart=always
 RestartSec=3
 
