@@ -10,14 +10,21 @@ from fastapi.templating import Jinja2Templates
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR.parent / "data" / "subjects.json"
+STATIC_DIR = BASE_DIR.parent / "static"
 
 SITE_NAME = "GP Prep Australia"
 SITE_TAGLINE = "Preparation for the RACGP Fellowship written exams - AKT & KFP"
 
 app = FastAPI(title=SITE_NAME, docs_url=None, redoc_url=None)
 # static/ sits at the project root: CloudPanel's nginx serves css/js/svg straight from the site folder.
-app.mount("/static", StaticFiles(directory=BASE_DIR.parent / "static"), name="static")
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
+
+
+def asset_version() -> str:
+    """Changes whenever a static file changes. Added to css/js links as ?v=...
+    because the server tells browsers to cache static files for years."""
+    return str(max(int(f.stat().st_mtime) for f in STATIC_DIR.rglob("*") if f.is_file()))
 
 
 def load_subjects() -> list[dict]:
@@ -35,6 +42,7 @@ def index(request: Request):
             "site_name": SITE_NAME,
             "site_tagline": SITE_TAGLINE,
             "subjects": load_subjects(),
+            "v": asset_version(),
         },
     )
 
