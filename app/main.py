@@ -15,7 +15,8 @@ SITE_NAME = "GP Prep Australia"
 SITE_TAGLINE = "Preparation for the RACGP Fellowship written exams - AKT & KFP"
 
 app = FastAPI(title=SITE_NAME, docs_url=None, redoc_url=None)
-app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+# static/ sits at the project root: CloudPanel's nginx serves css/js/svg straight from the site folder.
+app.mount("/static", StaticFiles(directory=BASE_DIR.parent / "static"), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
 
