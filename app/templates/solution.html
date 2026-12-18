@@ -1,0 +1,39 @@
+{# The full solution for one question. Sent by /practice/check only after the student answers. #}
+<section class="sol-card" aria-labelledby="clues-{{ q.id }}">
+  <h3 id="clues-{{ q.id }}">Clues in this case</h3>
+  <ol class="clues">
+    {% for c in q.clues %}
+    <li><span class="clue-no" aria-hidden="true">{{ loop.index }}</span><div><strong>{{ c.text[0]|upper }}{{ c.text[1:] }}</strong><p>{{ c.meaning }}</p></div></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<article class="sol-card case">
+  <p class="case-label">Case study</p>
+  <h3>{{ q.case_study.title }}</h3>
+  {% for s in q.case_study.sections %}
+  <h4>{{ s.heading }}</h4>
+  {% for p in s.paragraphs or [] %}<p>{{ p }}</p>{% endfor %}
+  {% if s.table %}
+  {% set t = s.table %}
+  <div class="case-scroll" tabindex="0" role="group" aria-label="{{ s.heading }}">
+    <table>
+      <thead><tr>{% for c in t.columns %}<th scope="col"{% if t.highlight_column == loop.index0 %} class="hot"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in t.rows %}
+        <tr{% if t.highlight_row == loop.index0 %} class="hot"{% endif %}>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td{% if t.highlight_column == loop.index0 %} class="hot"{% endif %}>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% if s.list %}<ul>{% for item in s.list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+  {% endfor %}
+
+  <div class="remember"><strong>Remember</strong><p>{{ q.key_point }}</p></div>
+
+  <div class="refs">
+    <h4>References</h4>
+    <ul>{% for s in q.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>, {{ s.publisher }}</li>{% endfor %}</ul>
+  </div>
+</article>

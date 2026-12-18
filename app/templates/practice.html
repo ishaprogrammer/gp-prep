@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic or subject.name }} - {{ exams[exam].name }} | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/practice.css') }}?v={{ asset_version() }}">{% endblock %}
+
+{% block main %}
+  <main class="practice" data-current-exam="{{ exam }}" data-quiz="{{ quiz_id }}">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/dashboard">Dashboard</a> <span>/</span>
+        {% if subject.id == "all" %}{{ subject.name }}{% else %}<a href="/dashboard#{{ subject.id }}">{{ subject.name }}</a> <span>/</span> {{ topic or "Whole subject" }}{% endif %}
+      </nav>
+
+      <div class="practice-head">
+        <div>
+          <h1>{{ topic or subject.name }}</h1>
+          <p>{{ exams[exam].name }} &middot; {{ exams[exam].hint }}</p>
+        </div>
+        <div class="exam-switch" role="group" aria-label="Choose exam">
+          {% for key, e in exams.items() %}
+          <a href="/practice/{{ subject.id }}/{{ key }}{{ topic_query }}"{% if key == exam %} class="active" aria-current="page"{% endif %}>{{ e.code }} <span>{{ counts[key] }}</span></a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if questions %}
+      {% if questions|length > 1 %}
+      <ol class="steps" aria-label="Questions in this quiz">
+        {% for q in questions %}
+        <li><button type="button" data-step="{{ loop.index0 }}"><span class="sr-only">Question </span>{{ loop.index }}<span class="sr-only step-state"></span></button></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      <div class="quiz">
+        {% for q in questions %}
+        <article class="q" data-id="{{ q.id }}" data-select="{{ q.select }}" data-exam="{{ q.exam }}" data-pace="{{ exam_seconds[q.exam]|round|int }}" data-topic="{{ q.topic }}"{% if not loop.first %} hidden{% endif %}>
+          <div class="q-card">
+            <header class="q-meta">
+              <span class="q-count">Question {{ loop.index }} of {{ questions|length }}</span>
+              <span class="q-tags">
+                {% if exam == "both" %}<span class="q-exam q-exam-{{ q.exam|lower }}">{{ q.exam }}</span>{% endif %}
+                {% if not topic %}<span class="q-topic">{{ q.topic }}</span>{% endif %}
+              </span>
+            </header>
+
+            <div class="q-stems">{% for para in q.stem %}<p class="q-stem">{{ para }}</p>{% endfor %}</div>
+            <h2 class="q-ask" id="ask-{{ q.id }}">{{ q.question }}</h2>
+
+            <div class="q-options" role="{{ 'radiogroup' if q.select == 1 else 'group' }}" aria-labelledby="ask-{{ q.id }}">
+              {% for letter, text in q.options.items() %}
+              <label class="q-option">
+                <input type="{{ 'radio' if q.select == 1 else 'checkbox' }}" name="{{ q.id }}" value="{{ letter }}">
+                <span class="q-letter">{{ letter }}</span>
+                <span class="q-text">{{ text }}<span class="q-mark"></span><span class="q-why" hidden></span></span>
+              </label>
+              {% endfor %}
+            </div>
+
+            <div class="q-actions">
+              <span class="q-status" aria-live="polite"></span>
+              <button type="button" class="btn btn-primary btn-lg q-check" disabled>Check answer</button>
+            </div>
+          </div>
+
+          <div class="q-solution" hidden>
+            <section class="score" tabindex="-1">
+              <div>
+                <h2 class="q-score"></h2>
+                <p class="q-time"></p>
+              </div>
+              <div class="score-actions">
+                <button type="button" class="btn btn-ghost q-retry">Try again</button>
+                {% if questions|length > 1 %}<button type="button" class="btn btn-primary q-forward">Next question</button>{% else %}<a class="btn btn-primary" href="/dashboard">See your dashboard</a>{% endif %}
+              </div>
+            </section>
+            <div class="q-full"></div>
+            {% if questions|length > 1 %}<p class="sol-end"><button type="button" class="btn btn-primary btn-lg q-forward">Next question</button></p>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+
+        <aside class="panel" aria-label="Time and marking">
+          <div class="panel-top">
+            <p>Time on this question</p>
+            <button type="button" class="clock-toggle">Hide</button>
+          </div>
+          <div class="clock">
+            <p class="clock-time" role="timer">0:00</p>
+            <div class="clock-track"><span class="clock-fill"></span></div>
+            <p class="clock-note"></p>
+          </div>
+          <div class="panel-help" data-for="AKT" hidden>
+            <h2>Answering AKT questions</h2>
+            <p>Choose the single best answer. There is no negative marking, so never leave one blank.</p>
+          </div>
+          <div class="panel-help" data-for="KFP" hidden>
+            <h2>Answering KFP questions</h2>
+            <p>Choose exactly the number asked for. Look for the steps that matter most for this patient.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="summary" tabindex="-1" hidden aria-labelledby="summary-title">
+        <h2 id="summary-title">Quiz finished</h2>
+        <div class="summary-top">
+          <p><strong class="sum-score"></strong> average score</p>
+          <p><strong class="sum-right"></strong> fully correct</p>
+          <p><strong class="sum-time"></strong> total time</p>
+        </div>
+        <ol class="summary-list"></ol>
+        <div class="summary-actions">
+          <a class="btn btn-primary btn-lg" href="/dashboard">See your dashboard</a>
+          <a class="btn btn-ghost btn-lg" href="{{ request.url.path }}{{ topic_query }}">Start again</a>
+        </div>
+      </section>
+      {% else %}
+      <div class="q-card q-empty">
+        <h2>Questions coming soon</h2>
+        <p>{{ exams[exam].name }} questions for {{ topic or subject.name }} are being prepared.</p>
+        {% if topic and subject_total %}<a class="btn btn-primary" href="/practice/{{ subject.id }}/{{ exam }}">Practise whole subject</a>{% endif %}
+        <a class="btn btn-ghost" href="/dashboard#{{ 'subjects' if subject.id == 'all' else subject.id }}">Back to topics</a>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', path='js/practice.js') }}?v={{ asset_version() }}"></script>{% endblock %}

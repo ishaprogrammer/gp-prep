@@ -1,0 +1,576 @@
+{
+  "note": "Demonstration questions written for GP Prep Australia. Patients are fictional. Not yet reviewed by a GP.",
+  "questions": [
+    {
+      "id": "DEMO-AKT-0001",
+      "exam": "AKT",
+      "subject_id": "urology-sexual-travel",
+      "topic": "Urology & Sexual Health",
+      "stem": [
+        "Liam Carter, a 15-year-old boy, is brought to your clinic by his father. He woke two hours ago with sudden, severe pain in his right testicle and has vomited twice since. He remembers a light knock to the groin at basketball training last night. He has no urinary symptoms or discharge.",
+        "Liam is afebrile and his observations are normal. The right testis is swollen and very tender. It sits higher than the left and lies horizontally. The cremasteric reflex is absent on the right."
+      ],
+      "question": "What is the MOST appropriate next step?",
+      "select": 1,
+      "options": {
+        "A": "Arrange a Doppler ultrasound today and review him with the result",
+        "B": "Collect a first-pass urine sample and start antibiotics",
+        "C": "Give pain relief and review him tomorrow if the pain has not settled",
+        "D": "Send him to the emergency department now for urgent surgical review",
+        "E": "Refer him to a urology outpatient clinic within the week"
+      },
+      "correct": [
+        "D"
+      ],
+      "explanations": {
+        "A": "An ultrasound can delay surgery, and a normal scan does not rule out torsion. Surgical review comes first.",
+        "B": "This would suit epididymo-orchitis. Sudden pain, vomiting and a high, horizontal testis point to torsion instead.",
+        "C": "Waiting risks losing the testis. A minor knock should not reassure you when the examination suggests torsion.",
+        "D": "This is testicular torsion until proven otherwise. The testis is most likely to be saved when torsion is treated within 4 to 6 hours.",
+        "E": "Torsion is a surgical emergency measured in hours, so an outpatient referral is far too slow."
+      },
+      "key_point": "Sudden testicular pain with vomiting and a high or horizontal testis is torsion until proven otherwise. Do not let tests delay surgical review.",
+      "sources": [
+        {
+          "title": "Acute scrotal pain or swelling",
+          "publisher": "The Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_scrotal_pain_or_swelling/"
+        }
+      ],
+      "clues": [
+        {
+          "text": "sudden, severe pain",
+          "meaning": "Torsion usually starts suddenly and the pain is severe."
+        },
+        {
+          "text": "vomited twice",
+          "meaning": "About 90% of boys with torsion have nausea or vomiting. It is uncommon in epididymo-orchitis."
+        },
+        {
+          "text": "a light knock to the groin",
+          "meaning": "A distractor. A minor knock does not explain a high, horizontal testis."
+        },
+        {
+          "text": "no urinary symptoms or discharge",
+          "meaning": "This makes epididymo-orchitis less likely."
+        },
+        {
+          "text": "sits higher than the left and lies horizontally",
+          "meaning": "The testis can ride high or lie on its side when the cord is twisted."
+        },
+        {
+          "text": "cremasteric reflex is absent",
+          "meaning": "Usually absent in torsion and usually present in the other causes."
+        }
+      ],
+      "case_study": {
+        "title": "Acute scrotal pain: is it torsion?",
+        "sections": [
+          {
+            "heading": "What is happening",
+            "paragraphs": [
+              "Liam's spermatic cord has twisted, and the testis is losing its blood supply. Time decides the outcome. When torsion is treated within 4 to 6 hours, 80 to 100% of testes survive.",
+              "His pain began two hours ago. He can still keep this testis, but only if he leaves your clinic for surgical review now."
+            ]
+          },
+          {
+            "heading": "Telling the causes apart",
+            "table": {
+              "columns": [
+                "",
+                "Testicular torsion",
+                "Torsion of the appendix testis",
+                "Epididymo-orchitis"
+              ],
+              "highlight_column": 1,
+              "rows": [
+                [
+                  "Usual age",
+                  "Around puberty",
+                  "7 to 12 years",
+                  "Under 2, or after puberty"
+                ],
+                [
+                  "Pain",
+                  "Severe, usually sudden",
+                  "Usually sudden, little at rest",
+                  "Sudden or gradual"
+                ],
+                [
+                  "Vomiting",
+                  "Common",
+                  "Uncommon",
+                  "Uncommon"
+                ],
+                [
+                  "Fever",
+                  "Unusual",
+                  "Unusual",
+                  "Common"
+                ],
+                [
+                  "Dysuria or discharge",
+                  "No",
+                  "No",
+                  "Common"
+                ],
+                [
+                  "Cremasteric reflex",
+                  "Usually absent",
+                  "Usually present",
+                  "Usually present"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "What to do in your clinic",
+            "list": [
+              "Arrange urgent surgical review, even if you are not certain. Torsion only has to be possible.",
+              "Keep him fasted until the surgeon has seen him.",
+              "Give enough pain relief.",
+              "Do not wait for blood tests or an ultrasound. Scans have been negative in boys who did have torsion."
+            ]
+          },
+          {
+            "heading": "If he had come in late",
+            "paragraphs": [
+              "Fewer testes survive after a long delay, but the answer does not change. Still ask for an urgent surgical opinion."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DEMO-KFP-0001",
+      "exam": "KFP",
+      "subject_id": "urology-sexual-travel",
+      "topic": "Urinary Disorders",
+      "stem": [
+        "George Papadakis, a 66-year-old retired bus driver, has had a slow urine stream, hesitancy and dribbling after passing urine for eight months. He also gets up two or three times a night to pass urine. He drinks four coffees a day, two glasses of wine with dinner and a large mug of tea before bed.",
+        "He has no pain, blood in the urine or weight loss, and takes no regular medicines. His bladder is not palpable. His prostate is smooth, mildly enlarged and non-tender. Urinalysis and kidney function are normal. George would like to try managing his symptoms without medicines first."
+      ],
+      "question": "What self-management advice is MOST appropriate for George? Select THREE (3) options.",
+      "select": 3,
+      "options": {
+        "A": "Avoid drinking any fluids after midday",
+        "B": "Cut back on coffee and alcohol",
+        "C": "Strain to push out the last of the urine",
+        "D": "Go to the toilet every hour, even without the urge",
+        "E": "Pass urine, wait a few minutes, then try again",
+        "F": "Swap coffee for energy drinks",
+        "G": "Drink less in the evening",
+        "H": "Hold on until the bladder is painful",
+        "I": "Keep total fluids under 500 mL a day"
+      },
+      "correct": [
+        "B",
+        "E",
+        "G"
+      ],
+      "explanations": {
+        "A": "Too strict. He needs a sensible daily fluid intake, with less in the evening.",
+        "B": "Caffeine and alcohol can make urinary symptoms worse. Decaffeinated drinks and less alcohol, especially in the evening, can help.",
+        "C": "Straining is not part of the recommended advice. Double voiding is a better way to empty the bladder.",
+        "D": "Going 'just in case' works against bladder retraining, which aims to slowly lengthen the time between visits.",
+        "E": "This is double voiding. It is recommended to help with dribbling after passing urine.",
+        "F": "Energy drinks also contain caffeine, so this does not solve the problem.",
+        "G": "Drinking less in the evening is recommended to reduce getting up at night.",
+        "H": "Bladder retraining increases the time between visits gradually. It does not mean holding on until it hurts.",
+        "I": "This is unsafe advice. He should drink an appropriate amount through the day."
+      },
+      "key_point": "For men with uncomplicated urinary symptoms, start with simple changes: less caffeine and alcohol, less fluid in the evening, double voiding and bladder retraining.",
+      "sources": [
+        {
+          "title": "Self-management for lower urinary tract symptoms (HANDI)",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/conditions/luts/self-management-for-lower-urinary-tract-symptoms"
+        },
+        {
+          "title": "Benign prostatic hypertrophy",
+          "publisher": "healthdirect",
+          "url": "https://www.healthdirect.gov.au/conditions/male-health/benign-prostate-hypertrophy"
+        },
+        {
+          "title": "Nocturia: going to the toilet at night",
+          "publisher": "Continence Health Australia",
+          "url": "https://www.continence.org.au/about-incontinence/urinary-incontinence/nocturia/"
+        }
+      ],
+      "clues": [
+        {
+          "text": "a slow urine stream, hesitancy",
+          "meaning": "Voiding symptoms. With a mildly enlarged prostate, they fit benign prostatic enlargement."
+        },
+        {
+          "text": "dribbling after passing urine",
+          "meaning": "Double voiding is the advice aimed at this symptom."
+        },
+        {
+          "text": "gets up two or three times a night",
+          "meaning": "Nocturia. Ask what he drinks in the evening."
+        },
+        {
+          "text": "four coffees a day, two glasses of wine with dinner",
+          "meaning": "Caffeine and alcohol can irritate the bladder."
+        },
+        {
+          "text": "a large mug of tea before bed",
+          "meaning": "More fluid and more caffeine, just before he sleeps."
+        },
+        {
+          "text": "no pain, blood in the urine or weight loss",
+          "meaning": "No warning signs, so there is time to try simple changes."
+        },
+        {
+          "text": "without medicines first",
+          "meaning": "His choice matters, and it is a safe one here."
+        }
+      ],
+      "case_study": {
+        "title": "Urinary symptoms in an older man: start with habits",
+        "sections": [
+          {
+            "heading": "What is happening",
+            "paragraphs": [
+              "As the prostate grows, it can narrow the urethra and slow the stream. That is only half of George's story. His coffee, wine and bedtime tea are adding to the problem, and he can change those today."
+            ]
+          },
+          {
+            "heading": "Match the advice to the symptom",
+            "table": {
+              "columns": [
+                "Symptom",
+                "What to suggest",
+                "Why it helps"
+              ],
+              "rows": [
+                [
+                  "Getting up at night",
+                  "Stop drinking about 2 hours before bed",
+                  "Less urine to pass overnight"
+                ],
+                [
+                  "Dribbling, or not feeling empty",
+                  "Double voiding: pass urine, wait a moment, relax and try again",
+                  "Helps to empty the bladder"
+                ],
+                [
+                  "Going often or urgently",
+                  "Less caffeine and alcohol, and bladder training",
+                  "Less irritation, and longer gaps between visits"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "The common mistake",
+            "paragraphs": [
+              "Do not tell him to drink very little all day. Cutting daytime fluids can cause dehydration, constipation and more urgency. Move his fluids earlier in the day instead.",
+              "That is why \"Avoid any fluids after midday\" and \"Under 500 mL a day\" are wrong, while \"Drink less in the evening\" is right."
+            ]
+          },
+          {
+            "heading": "Before he leaves",
+            "list": [
+              "Review his medicines, including any from the pharmacy, as some can make symptoms worse.",
+              "Ask about constipation and treat it.",
+              "Ask him to come back promptly if he sees blood in his urine, has pain or cannot pass urine.",
+              "If symptoms still bother him, talk about prescription medicines and their side effects, such as low blood pressure."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DEMO-AKT-0002",
+      "exam": "AKT",
+      "subject_id": "neurology",
+      "topic": "Neurology A",
+      "stem": [
+        "Margaret Doyle, a 63-year-old librarian, has had short spells of spinning for three days. Each one lasts less than 30 seconds. They come on when she rolls over in bed or looks up at a high shelf, and she feels well in between. She has no hearing loss, ringing in the ears, headache, weakness or trouble speaking.",
+        "Her neurological examination and walking are normal, and she has no neck problems. The Dix-Hallpike test on the right brings on her vertigo after a few seconds, with brief rotational nystagmus."
+      ],
+      "question": "What is the MOST appropriate management?",
+      "select": 1,
+      "options": {
+        "A": "Regular prochlorperazine for two weeks",
+        "B": "Urgent CT scan of the brain",
+        "C": "The Epley manoeuvre",
+        "D": "A course of oral prednisolone",
+        "E": "Hearing tests before any treatment"
+      },
+      "correct": [
+        "C"
+      ],
+      "explanations": {
+        "A": "Medicine may ease nausea, but it does not move the loose crystals in the inner ear that cause the vertigo.",
+        "B": "Short, position-related attacks with a normal neurological examination and a typical Dix-Hallpike test do not suggest a central cause.",
+        "C": "This is benign paroxysmal positional vertigo (BPPV). The Epley manoeuvre moves the loose crystals out of the semicircular canal and can be done in the clinic.",
+        "D": "Steroids do not treat BPPV, which is a mechanical problem and not an inflammatory one.",
+        "E": "She has no hearing symptoms, and the Dix-Hallpike test has already supported the diagnosis. Treatment should not wait."
+      },
+      "key_point": "Vertigo lasting seconds and set off by head movement suggests BPPV. Confirm it with the Dix-Hallpike test and treat it with the Epley manoeuvre.",
+      "sources": [
+        {
+          "title": "The Epley manoeuvre: vertigo (HANDI)",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/handi-interventions/procedures/the-epley-manoeuvre-vertigo"
+        },
+        {
+          "title": "Vertigo, Australian Family Physician, April 2016",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/FSDEDEV/media/documents/Publications/AFP-April-2016-Clinical-Dommaraju-Vertigo.pdf"
+        },
+        {
+          "title": "Dealing with dizziness",
+          "publisher": "Australian Prescriber",
+          "url": "https://australianprescriber.tg.org.au/articles/dealing-with-dizziness.html"
+        },
+        {
+          "title": "Benign paroxysmal positional vertigo (BPPV)",
+          "publisher": "Better Health Channel",
+          "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/benign-paroxysmal-positional-vertigo-bppv"
+        }
+      ],
+      "clues": [
+        {
+          "text": "lasts less than 30 seconds",
+          "meaning": "Attacks of under a minute point to BPPV."
+        },
+        {
+          "text": "rolls over in bed or looks up at a high shelf",
+          "meaning": "Both are classic triggers. The head is changing position."
+        },
+        {
+          "text": "no hearing loss, ringing in the ears",
+          "meaning": "This makes Ménière's syndrome less likely."
+        },
+        {
+          "text": "neurological examination and walking are normal",
+          "meaning": "Nothing here suggests a problem in the brainstem or cerebellum."
+        },
+        {
+          "text": "brings on her vertigo after a few seconds, with brief rotational nystagmus",
+          "meaning": "A short delay, then vertigo with nystagmus, is the typical positive test."
+        }
+      ],
+      "case_study": {
+        "title": "Vertigo: use the clock first",
+        "sections": [
+          {
+            "heading": "What is happening",
+            "paragraphs": [
+              "Tiny calcium crystals have come loose inside Margaret's inner ear and moved into a semicircular canal. When her head moves, the crystals move too, and her brain is told that she is spinning.",
+              "This is a mechanical problem, so it needs a mechanical treatment."
+            ]
+          },
+          {
+            "heading": "How long does each attack last?",
+            "table": {
+              "columns": [
+                "Attack lasts",
+                "Think of",
+                "What helps you decide"
+              ],
+              "highlight_row": 0,
+              "rows": [
+                [
+                  "Less than 1 minute",
+                  "BPPV",
+                  "Set off by head position, with a positive Dix-Hallpike test"
+                ],
+                [
+                  "Minutes",
+                  "Transient ischaemic attack",
+                  "Other neurological symptoms and vascular risk"
+                ],
+                [
+                  "Minutes to hours",
+                  "Migraine or Ménière's syndrome",
+                  "Migraine features, or hearing loss and tinnitus"
+                ],
+                [
+                  "More than 24 hours",
+                  "Vestibular neuritis or posterior circulation stroke",
+                  "The head impulse test is positive in neuritis and negative in a cerebellar infarct"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Why the Epley manoeuvre wins",
+            "paragraphs": [
+              "Moving the crystals back works for 80 to 90% of patients after one manoeuvre. Without treatment, only about half recover over six weeks.",
+              "Prochlorperazine can settle nausea for a short time. It does not move the crystals, and longer use may slow the balance system's own recovery."
+            ]
+          },
+          {
+            "heading": "When to think again",
+            "list": [
+              "The nystagmus is purely vertical, or changes direction when she looks the other way.",
+              "There are new neurological signs.",
+              "The vertigo is constant and does not come in short attacks.",
+              "BPPV often comes back, so ask her to return if it does."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DEMO-KFP-0002",
+      "exam": "KFP",
+      "subject_id": "neurology",
+      "topic": "Neurology B",
+      "stem": [
+        "Aisha Rahman, a 15-year-old student, comes in with her mother. For five months she has had about three headaches a month. They are throbbing, on one side, and come with nausea and sensitivity to light. Each lasts most of the day, and she has to lie down in a dark room.",
+        "It is exam term. Aisha sleeps about five hours on school nights, often skips breakfast and drinks very little water at school. Ibuprofen helps when she takes it early. Her blood pressure, neurological examination and fundoscopy are normal. You diagnose migraine without aura."
+      ],
+      "question": "What non-medicine advice would you give to help reduce her migraines? Select FOUR (4) options.",
+      "select": 4,
+      "options": {
+        "A": "Keep a headache diary",
+        "B": "Stop all sport until the headaches settle",
+        "C": "Eat regular meals, including breakfast",
+        "D": "Use screens late at night to unwind",
+        "E": "Keep regular sleep hours and get enough sleep",
+        "F": "Cut out all dairy and gluten",
+        "G": "Drink enough water through the day",
+        "H": "Have an energy drink when she feels tired",
+        "I": "Stay home from school until exams are over",
+        "J": "Wait until the pain is severe before resting"
+      },
+      "correct": [
+        "A",
+        "C",
+        "E",
+        "G"
+      ],
+      "explanations": {
+        "A": "A diary helps to find her triggers and shows whether the changes are working.",
+        "B": "A healthy exercise pattern is encouraged. There is no reason to stop all sport.",
+        "C": "Skipped meals are a common migraine trigger, and Aisha often misses breakfast.",
+        "D": "Late screens are likely to cut into her sleep, and poor sleep is already a likely trigger.",
+        "E": "Poor sleep is a common trigger. Good sleep habits are part of first-line advice.",
+        "F": "Nothing in her history points to these foods. Broad diet restrictions are not routine advice.",
+        "G": "Staying well hydrated is part of the general advice for young people with migraine.",
+        "H": "Caffeine can trigger migraine, and it would also make her sleep worse.",
+        "I": "Missing school does not treat migraine and may add to her stress.",
+        "J": "Early rest in a quiet, dark room helps during an attack. Waiting does not prevent migraines."
+      },
+      "key_point": "Regular sleep, meals, fluids and exercise are the base of migraine care in young people. A headache diary helps to find triggers and track progress.",
+      "sources": [
+        {
+          "title": "Headache",
+          "publisher": "The Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Headache/"
+        },
+        {
+          "title": "Migraine management",
+          "publisher": "Australian Prescriber",
+          "url": "https://australianprescriber.tg.org.au/articles/migraine-management.html"
+        }
+      ],
+      "clues": [
+        {
+          "text": "throbbing, on one side, and come with nausea and sensitivity to light",
+          "meaning": "The typical pattern of migraine."
+        },
+        {
+          "text": "she has to lie down in a dark room",
+          "meaning": "Normal activity makes migraine worse. Tension-type headache does not usually stop activity."
+        },
+        {
+          "text": "sleeps about five hours on school nights",
+          "meaning": "Poor sleep is a common trigger."
+        },
+        {
+          "text": "often skips breakfast",
+          "meaning": "Skipped meals are another common trigger."
+        },
+        {
+          "text": "drinks very little water",
+          "meaning": "Good hydration is part of first-line advice."
+        },
+        {
+          "text": "Ibuprofen helps when she takes it early",
+          "meaning": "Keep this, but count the days she uses it."
+        },
+        {
+          "text": "neurological examination and fundoscopy are normal",
+          "meaning": "No red flags, so she does not need a scan."
+        }
+      ],
+      "case_study": {
+        "title": "Teenage migraine: the treatment is in the history",
+        "sections": [
+          {
+            "heading": "What is happening",
+            "paragraphs": [
+              "Aisha's history gives you the diagnosis and most of the plan. Exam stress, short sleep, missed breakfasts and too little water have all arrived in the same term. Each one can be changed without a prescription."
+            ]
+          },
+          {
+            "heading": "Migraine or tension-type headache?",
+            "table": {
+              "columns": [
+                "",
+                "Migraine",
+                "Tension-type"
+              ],
+              "highlight_column": 1,
+              "rows": [
+                [
+                  "Where",
+                  "One side or both",
+                  "Both sides"
+                ],
+                [
+                  "Feels like",
+                  "Throbbing",
+                  "Pressing or tight"
+                ],
+                [
+                  "How bad",
+                  "Moderate to severe",
+                  "Mild to moderate"
+                ],
+                [
+                  "Normal activity",
+                  "Makes it worse",
+                  "Does not make it worse"
+                ],
+                [
+                  "Other symptoms",
+                  "Nausea, vomiting, dislike of light or sound",
+                  "None"
+                ],
+                [
+                  "How long",
+                  "Up to 72 hours in teenagers",
+                  "Hours to days"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Her plan",
+            "list": [
+              "Choose one or two habits to start with, such as breakfast and a set bedtime.",
+              "Use a headache diary or app to see which changes work.",
+              "Treat attacks early, then rest in a quiet, dark room.",
+              "Use simple pain relief on fewer than 15 days a month, to avoid medication overuse headache.",
+              "Ask about exam stress and offer support."
+            ]
+          },
+          {
+            "heading": "When to think again",
+            "paragraphs": [
+              "Look for a secondary cause if the headache wakes her from sleep, comes early in the morning, starts suddenly and severely, gets worse with coughing or bending, or keeps progressing. New neurological signs or papilloedema also need urgent attention."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,124 +1,171 @@
-<!DOCTYPE html>
-<html lang="en-AU">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site_name }} | RACGP AKT &amp; KFP Exam Preparation</title>
-  <meta name="description" content="{{ site_tagline }}">
-  <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}?v={{ v }}" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v={{ v }}">
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>
-        </span>
-        <span class="brand-text">{{ site_name }}</span>
-      </a>
-      <nav class="header-nav" aria-label="Main">
-        <a href="/" class="active">Home</a>
-        <a href="#subjects">Subjects</a>
-        <button type="button" class="nav-link">Question Bank</button>
-        <button type="button" class="nav-link">Mock Exams</button>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="btn btn-ghost">Log in</button>
-        <button type="button" class="btn btn-primary">Get started</button>
-      </div>
-    </div>
-  </header>
+{% extends "base.html" %}
 
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/home.css') }}?v={{ asset_version() }}">{% endblock %}
+
+{% macro heartbeat(css) %}
+{% set beat = "h90q10-14 20 0h18l8 8l12-58l14 82l10-32h20q16-22 32 0h96" %}
+<svg class="{{ css }}" viewBox="0 0 1920 120" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+  {% set d = "M0 70" ~ beat * 6 ~ "h40" %}
+  <path class="beat-base" d="{{ d }}"/>
+  {% for len in (300, 140, 50) %}<path class="beat-run" style="--len: {{ len }}" pathLength="1000" d="{{ d }}"/>{% endfor %}
+  <circle class="beat-dot" r="5" style="offset-path: path('{{ d }}')"/>
+</svg>
+{% endmacro %}
+
+{% block main %}
   <main>
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">For general practitioners in Australia</p>
-          <h1>Prepare with confidence for the RACGP Fellowship exams</h1>
-          <p class="lead">Exam-style questions for the Applied Knowledge Test (AKT) and the Key Feature Problem (KFP) exam, organised by subject and written for Australian general practice.</p>
+          <h1>Know <span class="hl">why</span> every answer is right</h1>
+          <p class="lead">Practise real-style cases for the AKT and KFP. After each answer, you see why it is right, why the others are wrong, and what to remember.</p>
           <div class="hero-actions">
-            <a href="#subjects" class="btn btn-primary btn-lg">Browse subjects</a>
-            <button type="button" class="btn btn-outline btn-lg">Start a practice set</button>
+            <a href="/login" class="btn btn-light btn-lg">Get started</a>
+            <a href="#how" class="btn btn-outline btn-lg">See how it works</a>
           </div>
         </div>
-        <div class="hero-cards">
-          <div class="info-card">
-            <span class="info-tag">AKT</span>
-            <h3>Applied Knowledge Test</h3>
-            <p>Single best answer questions on short clinical scenarios.</p>
+
+        {# One sample question in four parts. home.js plays it; without JavaScript the solved question shows. #}
+        <div class="play picked checked why" role="group" aria-label="Sample question, shown in four parts">
+          <ol class="play-tabs" hidden>
+            {% for name in ("Read", "Choose", "See why", "Remember") %}
+            <li><button type="button" data-stage="{{ loop.index0 }}">{{ name }}<i></i></button></li>
+            {% endfor %}
+          </ol>
+          <div class="play-card tilt">
+            <div class="scene-q">
+              <p class="play-top"><span class="play-tag">AKT</span> Sample question</p>
+              <p class="play-stem">Maya, 16, has migraine. For four months she has taken ibuprofen on <mark>about 20 days each month</mark>. Her headaches now come on most days. Her examination is normal.</p>
+              <p class="play-ask">What is the most likely cause?</p>
+              <ul class="play-options">
+                <li><b>A</b><div>Tension-type headache<p>Her attacks were already migraine. Something new has changed them.</p></div></li>
+                <li class="key"><b>B</b><div>Medication overuse headache<p>Pain relief on 15 or more days a month can cause more headaches.</p></div></li>
+                <li><b>C</b><div>Sinusitis<p>Nothing here suggests it, such as fever or facial pain.</p></div></li>
+              </ul>
+              <p class="play-foot"><span class="play-check">Check answer</span><span class="play-score">Correct</span></p>
+            </div>
+            <div class="scene-learn">
+              <p class="play-top">Case study</p>
+              <p class="learn-title">Medication overuse headache</p>
+              <div class="learn-chart">
+                <p>Days of pain relief each month</p>
+                <div class="learn-track"><span class="learn-bar"><b>Maya: 20</b></span><span class="learn-limit"></span></div>
+                <p class="learn-key">Dashed line: the limit of 15 days</p>
+              </div>
+              <ul class="learn-points">
+                <li><strong>What went wrong</strong>The pain relief itself is now adding to her headaches.</li>
+                <li><strong>What to do</strong>Keep simple pain relief under 15 days a month and review her migraine plan.</li>
+              </ul>
+              <p class="learn-remember"><strong>Remember</strong>Count the days of pain relief, not only the headaches.</p>
+            </div>
+            <svg class="cursor" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#13304d" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
           </div>
-          <div class="info-card">
-            <span class="info-tag tag-alt">KFP</span>
-            <h3>Key Feature Problem</h3>
-            <p>Case-based questions on the critical decisions in patient care.</p>
-          </div>
-          <div class="info-card">
-            <span class="info-tag tag-muted">Mock</span>
-            <h3>Timed Mock Exams</h3>
-            <p>Full-length papers under exam conditions.</p>
-          </div>
+          <button type="button" class="play-pause" hidden>Pause</button>
+        </div>
+      </div>
+      {{ heartbeat("beat") }}
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <div class="how-head">
+          <h2 class="big-title">How it works</h2>
+          <p>Four simple steps, from your first question to exam day.</p>
+        </div>
+        <div class="how-grid">
+          <ol class="how-steps">
+            <li class="how-step">
+              <div class="how-text"><span class="how-no">1</span><h3>Choose your exam and topic</h3><p>Pick AKT, KFP or both. Then open one topic or practise a whole subject.</p></div>
+              <div class="scene" aria-hidden="true"><div class="scene-in tilt s-pick">
+                <p class="s-switch"><span class="on">AKT</span><span>KFP</span><span>Both</span></p>
+                <ul><li>Respiratory</li><li>Paediatrics</li><li class="chosen">Neurology</li><li>Mental Health</li><li>Heart &amp; Cancer</li><li>Dermatology</li></ul>
+              </div></div>
+            </li>
+            <li class="how-step">
+              <div class="how-text"><span class="how-no">2</span><h3>Answer at exam speed</h3><p>A timer shows how long you would have in the real exam. You can hide it at any time.</p></div>
+              <div class="scene" aria-hidden="true"><div class="scene-in tilt s-time">
+                <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="68" pathLength="100"/><circle class="fill" cx="80" cy="80" r="68" pathLength="100"/><text x="80" y="86" data-clock="72">1:12</text><text class="small" x="80" y="108">of 1:36</text></svg>
+                <ul><li><b>A</b><i style="--w: 78%"></i></li><li class="chosen"><b>B</b><i style="--w: 92%"></i></li><li><b>C</b><i style="--w: 60%"></i></li></ul>
+              </div></div>
+            </li>
+            <li class="how-step">
+              <div class="how-text"><span class="how-no">3</span><h3>See why, for every option</h3><p>The key clues light up in the case. Each option has its own reason, and a short case study explains the topic.</p></div>
+              <div class="scene" aria-hidden="true"><div class="scene-in tilt s-why">
+                <p class="s-stem">She has taken ibuprofen on <mark>about 20 days each month</mark>. <mark>Her examination is normal</mark>.</p>
+                <ul>
+                  <li class="no"><b>A</b><span><strong>Not this one</strong>It does not explain the change</span></li>
+                  <li class="yes"><b>B</b><span><strong>Correct</strong>Too many days of pain relief</span></li>
+                  <li class="no"><b>C</b><span><strong>Not this one</strong>No fever or facial pain</span></li>
+                </ul>
+              </div></div>
+            </li>
+            <li class="how-step">
+              <div class="how-text"><span class="how-no">4</span><h3>Know what to study next</h3><p>Your dashboard finds your weakest subject and counts down to your exam.</p></div>
+              <div class="scene" aria-hidden="true"><div class="scene-in tilt s-dash">
+                <div class="s-tiles"><p><b data-count="64">64</b>days to exam</p><p><b data-count="72">72</b>of 100 this week</p></div>
+                <ul><li><span>Neurology</span><i style="--w: 45%"></i><b>45%</b></li><li><span>Paediatrics</span><i style="--w: 57%"></i><b>57%</b></li><li><span>Respiratory</span><i style="--w: 75%"></i><b>75%</b></li></ul>
+                <p class="s-next">Study next: <strong>Neurology</strong></p>
+              </div></div>
+            </li>
+          </ol>
+          <div class="how-stage" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <section class="subjects-section" id="subjects">
+    <section class="exams-section" id="exams">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2>Subjects</h2>
-            <p>Choose a subject to see its topics.</p>
-          </div>
-          <div class="section-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-action="expand">Expand all</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-action="collapse">Collapse all</button>
-          </div>
+        <div class="how-head">
+          <h2 class="big-title">What is in each exam?</h2>
+          <p>Both are written exams for GPs. They test you in different ways.</p>
         </div>
-
-        <div class="subject-list">
-          {% for subject in subjects %}
-          <details class="subject" id="{{ subject.id }}">
-            <summary>
-              <span class="subject-num">{{ "%02d"|format(loop.index) }}</span>
-              <span class="subject-name">{{ subject.name }}</span>
-              {% if subject.topics %}
-              <span class="subject-count">{{ subject.topics|length }} topic{{ "" if subject.topics|length == 1 else "s" }}</span>
-              {% else %}
-              <span class="subject-count soon">Coming soon</span>
-              {% endif %}
-              <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </summary>
-            <div class="subject-body">
-              {% if subject.topics %}
-              <div class="topic-grid">
-                {% for topic in subject.topics %}
-                <button type="button" class="topic-btn">{{ topic }}</button>
-                {% endfor %}
-              </div>
-              {% else %}
-              <p class="topics-empty">Topics for this subject will be available soon.</p>
-              {% endif %}
-            </div>
-          </details>
-          {% endfor %}
+        <div class="exam-pair">
+          <article class="exam-info info-akt reveal tilt">
+            <h3>AKT <span>Applied Knowledge Test</span></h3>
+            <p class="exam-what">Tests what you know. Choose the <strong>one best answer</strong>.</p>
+            <p class="exam-big"><b data-count="150">150</b> questions</p>
+            <div class="dots" aria-hidden="true">{% for n in range(150) %}<i style="--n: {{ n }}"></i>{% endfor %}</div>
+            <dl><div><dt>Total time</dt><dd>4 hours</dd></div><div><dt>Each question</dt><dd>About 1&nbsp;min 36&nbsp;s</dd></div></dl>
+          </article>
+          <article class="exam-info info-kfp reveal tilt">
+            <h3>KFP <span>Key Feature Problem</span></h3>
+            <p class="exam-what">Tests what you would do. Choose the <strong>key steps</strong> for the patient.</p>
+            <p class="exam-big"><b data-count="70">70</b> cases</p>
+            <div class="dots" aria-hidden="true">{% for n in range(70) %}<i style="--n: {{ n }}"></i>{% endfor %}</div>
+            <dl><div><dt>Total time</dt><dd>4 hours</dd></div><div><dt>Each case</dt><dd>About 3&nbsp;min 26&nbsp;s</dd></div></dl>
+          </article>
         </div>
+        <p class="exam-source">Each square is one question or case. Exam format from the <a href="https://www.racgp.org.au/education/fracgp-exams/fellowship-exams/akt-and-kfp-exams" target="_blank" rel="noopener">RACGP</a>.</p>
       </div>
+    </section>
+
+    <section class="covers" id="subjects">
+      <div class="wrap">
+        <div class="how-head">
+          <h2 class="big-title">Subjects</h2>
+          <p>{{ subjects|length }} subjects for the AKT and KFP. Log in to practise them.</p>
+        </div>
+        <ul class="cover-grid">
+          {% for s in subjects %}
+          <li class="cover reveal" style="--n: {{ loop.index0 % 4 }}"><div class="cover-in tilt">
+            <svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ url_for('static', path='img/subjects.svg').path }}?v={{ asset_version() }}#{{ s.id }}"/></svg>
+            <h3>{{ s.name }}</h3>
+            <p>{% if s.topics %}{{ s.topics|length }} topics{% else %}Coming soon{% endif %}</p>
+          </div></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="last-call">
+      <div class="wrap">
+        <h2 class="big-title">Ready to start?</h2>
+        <p>Log in to open your subjects, quizzes and results.</p>
+        <a class="btn btn-light btn-lg" href="/login">Get started</a>
+      </div>
+      {{ heartbeat("beat") }}
     </section>
   </main>
+{% endblock %}
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <span class="footer-brand">{{ site_name }}</span>
-        <p>Exam preparation for general practitioners in Australia.</p>
-      </div>
-      <p class="disclaimer">Not affiliated with or endorsed by the Royal Australian College of General Practitioners.</p>
-    </div>
-  </footer>
-
-  <script src="{{ url_for('static', path='js/app.js') }}?v={{ v }}"></script>
-</body>
-</html>
+{% block scripts %}<script src="{{ url_for('static', path='js/home.js') }}?v={{ asset_version() }}"></script>{% endblock %}

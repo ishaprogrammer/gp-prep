@@ -1,0 +1,70 @@
+{% set v = asset_version() %}
+{% set student = current_student(request) %}
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }} | RACGP AKT &amp; KFP Exam Preparation{% endblock %}</title>
+  <meta name="description" content="{{ site_tagline }}">
+  <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}?v={{ v }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v={{ v }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ "/dashboard" if student else "/" }}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">{{ site_name }}</span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        {% if student %}
+        <a href="/dashboard"{% if request.url.path == "/dashboard" %} class="active" aria-current="page"{% endif %}>Dashboard</a>
+        <a href="/practice/all/both"{% if request.url.path.startswith("/practice/all/") %} class="active" aria-current="page"{% endif %}>Quick quiz</a>
+        {% else %}
+        <a href="/"{% if request.url.path == "/" %} class="active"{% endif %}>Home</a>
+        <a href="/#how">How it works</a>
+        <a href="/#exams">The exams</a>
+        <a href="/#subjects">Subjects</a>
+        {% endif %}
+      </nav>
+      <div class="header-actions">
+        {% if student %}
+        <details class="me">
+          <summary><span class="avatar" aria-hidden="true">{{ student.name.split()|map("first")|join|upper }}</span> {{ student.name }}</summary>
+          <div class="me-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/practice/all/both">Quick quiz</a>
+            <form method="post" action="/logout"><button>Log out</button></form>
+          </div>
+        </details>
+        {% else %}
+        <a class="btn btn-ghost" href="/login">Log in</a>
+        <a class="btn btn-primary" href="/login">Get started</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% block main %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <span class="footer-brand">{{ site_name }}</span>
+        <p>Exam preparation for general practitioners in Australia.</p>
+      </div>
+      <p class="disclaimer">Not affiliated with or endorsed by the Royal Australian College of General Practitioners.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', path='js/app.js') }}?v={{ v }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

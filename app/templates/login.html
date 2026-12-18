@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Log in | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}?v={{ asset_version() }}">{% endblock %}
+
+{% block main %}
+  <main class="login">
+    <div class="login-card">
+      <h1>Log in</h1>
+      <p>This is a demo, so no password is needed. Choose which student to open.</p>
+      <form method="post">
+        <button class="login-choice" formaction="/login?student=sample&amp;next={{ next|urlencode }}">
+          <strong>A student six weeks into study</strong>
+          <span>Invented results that show the full dashboard</span>
+        </button>
+        <button class="login-choice" formaction="/login?student=new&amp;next={{ next|urlencode }}">
+          <strong>A brand new student</strong>
+          <span>Starts empty and fills in as you answer questions</span>
+        </button>
+      </form>
+    </div>
+  </main>
+{% endblock %}
