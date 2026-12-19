@@ -1,0 +1,24 @@
+{# What a quiz costs. Shown in a pop-up by app.js, or as a page when a quiz link is opened directly. #}
+<div class="start-box">
+  {{ icon("coin") }}
+  {% if price.total <= student.credits %}
+  <h2>Use {{ price.total|plural("credit") }}?</h2>
+  <p class="start-what">{{ topic or subject.name }}</p>
+  <dl class="start-cost"><div><dt>Current balance</dt><dd>{{ student.credits }} credits</dd></div>
+    {% for line in price.lines %}<div><dt>{{ line.count|plural(line.exam ~ " question") }}</dt><dd>{{ line.credits|plural("credit") }}</dd></div>{% endfor %}
+    <div class="start-left"><dt>Credits left after this</dt><dd>{{ student.credits - price.total }}</dd></div>
+  </dl>
+  <div class="start-actions">
+    <form method="post" action="/practice/{{ subject.id }}/{{ exam }}/start{{ topic_query }}"><button class="btn btn-primary btn-lg">Start quiz · {{ price.total|plural("credit") }}</button></form>
+    <a class="btn btn-ghost btn-lg start-close" href="/dashboard">Not now</a>
+  </div>
+  {% else %}
+  <h2>Not enough credits</h2>
+  <p class="start-what">This quiz uses {{ price.total|plural("credit") }} and you have {{ student.credits }}. Log out and log in again to get {{ credit_start }}.</p>
+  <div class="start-actions">
+    <form method="post" action="/logout"><button class="btn btn-primary btn-lg">Log out</button></form>
+    <a class="btn btn-ghost btn-lg start-close" href="/dashboard">Not now</a>
+  </div>
+  {% endif %}
+  <p class="start-demo"><strong>Demonstration only.</strong> No money changes hands. Log out and back in to reset your balance to {{ credit_start }}.</p>
+</div>

@@ -1,23 +1,38 @@
 {% extends "base.html" %}
 
 {% block title %}Log in | {{ site_name }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}?v={{ asset_version() }}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/login.css') }}?v={{ asset_version() }}">{% endblock %}
 
 {% block main %}
   <main class="login">
-    <div class="login-card">
-      <h1>Log in</h1>
-      <p>This is a demo, so no password is needed. Choose which student to open.</p>
-      <form method="post">
-        <button class="login-choice" formaction="/login?student=sample&amp;next={{ next|urlencode }}">
-          <strong>A student six weeks into study</strong>
-          <span>Invented results that show the full dashboard</span>
-        </button>
-        <button class="login-choice" formaction="/login?student=new&amp;next={{ next|urlencode }}">
-          <strong>A brand new student</strong>
-          <span>Starts empty and fills in as you answer questions</span>
-        </button>
+    <section class="login-side" aria-label="One to remember">
+      <div class="login-tip">
+        <p class="tip-from">One to remember from {{ tip_subject }}</p>
+        <p class="tip-text">{{ tip }}</p>
+      </div>
+      {# the same beat as the home page, drawn once across the panel and then travelling #}
+      {% set beat = "M0 60h60q10-14 20 0h18l8 8 12-52 14 74 10-30h20q16-22 32 0h66" %}
+      <svg viewBox="0 0 260 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ beat }}"/><path class="run" pathLength="100" d="{{ beat }}"/></svg>
+    </section>
+
+    <section class="login-main">
+      <form class="login-form" method="post" action="/login?next={{ next|urlencode }}">
+        <h1 class="page-title">Log in to GP Prep</h1>
+        <p class="login-lead">Use your invitation details to continue.</p>
+        {% if error %}<p class="login-error" role="alert">{{ error }}</p>{% endif %}
+        <label for="username">Username</label>
+        <input id="username" name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required{% if not username %} autofocus{% endif %}>
+        <label for="password">Password</label>
+        <div class="password-box">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" aria-describedby="caps" required{% if username %} autofocus{% endif %}>
+          <button type="button" class="show-password" aria-controls="password" hidden>Show</button>
+        </div>
+        <p class="caps" id="caps" hidden>Caps Lock is on</p>
+        <button class="btn btn-primary btn-lg">Log in</button>
+        <p class="login-note">Accounts are by invitation for now.</p>
       </form>
-    </div>
+    </section>
   </main>
 {% endblock %}
+
+{% block footer %}{% endblock %}

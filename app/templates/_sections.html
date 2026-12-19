@@ -1,0 +1,19 @@
+{# Headings, paragraphs, tables and lists. Used by the study notes and by the case study after each question. #}
+{% for s in sections %}
+<h{{ level }}{% if anchors %} id="part-{{ loop.index }}"{% endif %}>{{ s.heading }}</h{{ level }}>
+{% for p in s.paragraphs or [] %}<p>{{ p }}</p>{% endfor %}
+{% if s.table %}
+{% set t = s.table %}
+<div class="table-box" tabindex="0" role="group" aria-label="{{ s.heading }}">
+  <table>
+    <thead><tr>{% for c in t.columns %}<th scope="col"{% if t.highlight_column == loop.index0 %} class="hot"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in t.rows %}
+      <tr{% if t.highlight_row == loop.index0 %} class="hot"{% endif %}>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td{% if t.highlight_column == loop.index0 %} class="hot"{% endif %}>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% if s.list %}<ul>{% for item in s.list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+{% endfor %}

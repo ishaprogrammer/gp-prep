@@ -1,52 +1,76 @@
 {% set v = asset_version() %}
 {% set student = current_student(request) %}
+{% set path = request.url.path %}
+{# name, link, icon and whether this is the page on screen #}
+{% set pages = [
+  ("Dashboard", "/dashboard", "dashboard", path == "/dashboard"),
+  ("Study notes", "/study", "study", path.startswith("/study")),
+  ("Progress", "/progress", "progress", path == "/progress"),
+  ("Quick quiz", "/practice/all/both", "quiz", path.startswith("/practice/all/")),
+] %}
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}{{ site_name }} | RACGP AKT &amp; KFP Exam Preparation{% endblock %}</title>
   <meta name="description" content="{{ site_tagline }}">
+  <meta name="theme-color" content="#ffffff">
+  {# Runs before the page is drawn, so the chosen theme never flashes #}
+  <script>try { if (localStorage.getItem("gp-prep-theme") === "dark") { document.documentElement.dataset.theme = "dark"; document.querySelector("[name=theme-color]").content = "#101e2a"; } } catch (e) {}</script>
+  {# The browser may skip the fade between pages when it is busy. That is fine, so do not report it as an error #}
+  <script>addEventListener("unhandledrejection", function (e) { if (e.reason && /transition/i.test(e.reason.message)) e.preventDefault(); });</script>
   <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}?v={{ v }}" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  {% for font in ("inter", "source-serif-4") %}<link rel="preload" href="/static/fonts/{{ font }}.woff2" as="font" type="font/woff2" crossorigin>{% endfor %}
   <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v={{ v }}">
   {% block head %}{% endblock %}
-</head>
-<body>
+<link rel="stylesheet" href="/static/css/refinements.css?v={{ asset_version() }}"></head>
+<body{% if student %} class="has-tabs"{% endif %}>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ "/dashboard" if student else "/" }}">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>
-        </span>
-        <span class="brand-text">{{ site_name }}</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg></span>
+        <span>GP Prep<span class="brand-more"> Australia</span></span>
       </a>
       <nav class="header-nav" aria-label="Main">
         {% if student %}
-        <a href="/dashboard"{% if request.url.path == "/dashboard" %} class="active" aria-current="page"{% endif %}>Dashboard</a>
-        <a href="/practice/all/both"{% if request.url.path.startswith("/practice/all/") %} class="active" aria-current="page"{% endif %}>Quick quiz</a>
-        {% else %}
-        <a href="/"{% if request.url.path == "/" %} class="active"{% endif %}>Home</a>
-        <a href="/#how">How it works</a>
-        <a href="/#exams">The exams</a>
-        <a href="/#subjects">Subjects</a>
+        {% for name, url, _, on in pages %}<a href="{{ url }}"{% if on %} class="active" aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}
+        {% elif path == "/" %}
+        <a href="#how">How it works</a>
+        <a href="#exams">The exams</a>
+        <a href="#subjects">Subjects</a>
         {% endif %}
       </nav>
       <div class="header-actions">
         {% if student %}
-        <details class="me">
-          <summary><span class="avatar" aria-hidden="true">{{ student.name.split()|map("first")|join|upper }}</span> {{ student.name }}</summary>
-          <div class="me-menu">
-            <a href="/dashboard">Dashboard</a>
-            <a href="/practice/all/both">Quick quiz</a>
-            <form method="post" action="/logout"><button>Log out</button></form>
+        <details class="credits">
+          <summary aria-label="{{ student.credits }} credits. How credits work">{{ icon("coin") }}<b class="credits-left">{{ student.credits }}</b><span>demo credits</span></summary>
+          <div class="credits-info">
+            <p class="me-name">How credits work</p>
+            <dl>{% for exam, cost in credit_cost.items() %}<div><dt>One {{ exam }} question</dt><dd>{{ cost|plural("credit") }}</dd></div>{% endfor %}<div><dt>Solutions, notes and progress</dt><dd>Free</dd></div></dl>
+            <p><strong>Demonstration only.</strong> You get {{ credit_start }} credits each time you log in. Nothing is charged.</p>
           </div>
         </details>
-        {% else %}
-        <a class="btn btn-ghost" href="/login">Log in</a>
-        <a class="btn btn-primary" href="/login">Get started</a>
+        <button type="button" class="search-btn" aria-label="Search topics and notes">{{ icon("search") }}<span>Search topics</span><kbd>Ctrl K</kbd></button>
+        {% endif %}
+        <button type="button" class="icon-btn theme-btn" aria-label="Dark theme" aria-pressed="false">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <mask id="bite"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="bite" cx="21" cy="4" r="4.4"/></mask>
+            <g mask="url(#bite)"><circle class="sun" cx="12" cy="12" r="5"/></g>
+            <path class="rays" d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4l1.4-1.4M18 6l1.4-1.4"/>
+          </svg>
+        </button>
+        {% if student %}
+        <details class="me">
+          <summary aria-label="Your account"><span class="avatar" aria-hidden="true">{{ student.name.split()|map("first")|join|upper }}</span></summary>
+          <div class="me-menu">
+            <p class="me-name">{{ student.name }}</p>
+            {% for name, url, picture, _ in pages %}<a href="{{ url }}">{{ icon(picture) }}{{ name }}</a>{% endfor %}
+            <form method="post" action="/logout"><button>{{ icon("logout") }}Log out</button></form>
+          </div>
+        </details>
+        {% elif path != "/login" %}
+        <a class="btn btn-primary" href="/login">Log in</a>
         {% endif %}
       </div>
     </div>
@@ -54,15 +78,30 @@
 
   {% block main %}{% endblock %}
 
+  {% block footer %}
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>
-        <span class="footer-brand">{{ site_name }}</span>
-        <p>Exam preparation for general practitioners in Australia.</p>
-      </div>
-      <p class="disclaimer">Not affiliated with or endorsed by the Royal Australian College of General Practitioners.</p>
+      <p><strong>{{ site_name }}</strong>: exam preparation for general practitioners.</p>
+      <p>Not affiliated with or endorsed by the Royal Australian College of General Practitioners.</p>
     </div>
   </footer>
+  {% endblock %}
+
+  {% if student %}
+  <nav class="tab-bar" aria-label="Main pages">
+    {% for name, url, picture, on in pages %}<a href="{{ url }}"{% if on %} class="active" aria-current="page"{% endif %}>{{ icon(picture) }}{{ name }}</a>{% endfor %}
+  </nav>
+  <dialog class="search" aria-label="Search topics and notes">
+    <div class="search-top">
+      {{ icon("search") }}
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Try vertigo, asthma or skin" autocomplete="off" spellcheck="false">
+      <button type="button" class="icon-btn search-close" aria-label="Close search">{{ icon("close") }}</button>
+    </div>
+    <ul class="search-list" id="search-list" role="listbox" aria-label="Results"></ul>
+    <p class="search-none" role="status" hidden></p>
+  </dialog>
+  <dialog class="start" aria-label="Use credits"></dialog>
+  {% endif %}
 
   <script src="{{ url_for('static', path='js/app.js') }}?v={{ v }}"></script>
   {% block scripts %}{% endblock %}

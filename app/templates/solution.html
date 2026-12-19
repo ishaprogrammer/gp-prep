@@ -8,29 +8,13 @@
   </ol>
 </section>
 
-<article class="sol-card case">
+<article class="sol-card case prose">
   <p class="case-label">Case study</p>
   <h3>{{ q.case_study.title }}</h3>
-  {% for s in q.case_study.sections %}
-  <h4>{{ s.heading }}</h4>
-  {% for p in s.paragraphs or [] %}<p>{{ p }}</p>{% endfor %}
-  {% if s.table %}
-  {% set t = s.table %}
-  <div class="case-scroll" tabindex="0" role="group" aria-label="{{ s.heading }}">
-    <table>
-      <thead><tr>{% for c in t.columns %}<th scope="col"{% if t.highlight_column == loop.index0 %} class="hot"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
-      <tbody>
-        {% for row in t.rows %}
-        <tr{% if t.highlight_row == loop.index0 %} class="hot"{% endif %}>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td{% if t.highlight_column == loop.index0 %} class="hot"{% endif %}>{{ cell }}</td>{% endif %}{% endfor %}</tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% endif %}
-  {% if s.list %}<ul>{% for item in s.list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
-  {% endfor %}
+  {% with sections = q.case_study.sections, level = 4, anchors = false %}{% include "_sections.html" %}{% endwith %}
 
   <div class="remember"><strong>Remember</strong><p>{{ q.key_point }}</p></div>
+  {% if note %}<a class="to-note" href="{{ note.url }}">{{ icon("study") }}<span><strong>Study notes: {{ note.title }}</strong>{{ note.minutes }} min read</span>{{ icon("arrow") }}</a>{% endif %}
 
   <div class="refs">
     <h4>References</h4>

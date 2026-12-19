@@ -4,7 +4,7 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/practice.css') }}?v={{ asset_version() }}">{% endblock %}
 
 {% block main %}
-  <main class="practice" data-current-exam="{{ exam }}" data-quiz="{{ quiz_id }}">
+  <main class="practice" data-current-exam="{{ exam }}" data-quiz="{{ quiz_id or "" }}">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/dashboard">Dashboard</a> <span>/</span>
@@ -12,22 +12,22 @@
       </nav>
 
       <div class="practice-head">
-        <div>
-          <h1>{{ topic or subject.name }}</h1>
-          <p>{{ exams[exam].name }} &middot; {{ exams[exam].hint }}</p>
-        </div>
+        <h1 class="page-title">{{ topic or subject.name }}</h1>
+        {% if note %}<a class="notes-first" href="{{ note.url }}">{{ icon("study") }}Study notes</a>{% endif %}
         <div class="exam-switch" role="group" aria-label="Choose exam">
           {% for key, e in exams.items() %}
-          <a href="/practice/{{ subject.id }}/{{ key }}{{ topic_query }}"{% if key == exam %} class="active" aria-current="page"{% endif %}>{{ e.code }} <span>{{ counts[key] }}</span></a>
+          <a href="/practice/{{ subject.id }}/{{ key }}{{ topic_query }}" title="{{ e.name }}"{% if key == exam %} class="active" aria-current="page"{% endif %}>{{ e.code }} <span>{{ counts[key] }}</span></a>
           {% endfor %}
         </div>
       </div>
 
-      {% if questions %}
+      {% if questions and not quiz_id %}
+      {% with student = current_student(request) %}{% include "_start.html" %}{% endwith %}
+      {% elif questions %}
       {% if questions|length > 1 %}
       <ol class="steps" aria-label="Questions in this quiz">
         {% for q in questions %}
-        <li><button type="button" data-step="{{ loop.index0 }}"><span class="sr-only">Question </span>{{ loop.index }}<span class="sr-only step-state"></span></button></li>
+        <li><button type="button" data-step="{{ loop.index0 }}"><span class="sr">Question </span>{{ loop.index }}<span class="sr step-state"></span></button></li>
         {% endfor %}
       </ol>
       {% endif %}
@@ -36,18 +36,21 @@
         {% for q in questions %}
         <article class="q" data-id="{{ q.id }}" data-select="{{ q.select }}" data-exam="{{ q.exam }}" data-pace="{{ exam_seconds[q.exam]|round|int }}" data-topic="{{ q.topic }}"{% if not loop.first %} hidden{% endif %}>
           <div class="q-card">
-            <header class="q-meta">
+            <div class="reading" aria-hidden="true"><i style="width:{{ loop.index / questions|length * 100 }}%"></i></div>
+<div class="case-column"><header class="q-meta">
               <span class="q-count">Question {{ loop.index }} of {{ questions|length }}</span>
               <span class="q-tags">
                 {% if exam == "both" %}<span class="q-exam q-exam-{{ q.exam|lower }}">{{ q.exam }}</span>{% endif %}
                 {% if not topic %}<span class="q-topic">{{ q.topic }}</span>{% endif %}
+                {% if questions|length > 1 %}<button type="button" class="q-flag" aria-pressed="false">{{ icon("flag") }}<span>Flag</span></button>{% endif %}
               </span>
             </header>
 
             <div class="q-stems">{% for para in q.stem %}<p class="q-stem">{{ para }}</p>{% endfor %}</div>
             <h2 class="q-ask" id="ask-{{ q.id }}">{{ q.question }}</h2>
 
-            <div class="q-options" role="{{ 'radiogroup' if q.select == 1 else 'group' }}" aria-labelledby="ask-{{ q.id }}">
+            </div><div class="answer-column"><div class="guide">{% if q.select == 1 %}Choose the single best answer{% else %}Select {{ q.select }} answers{% endif %}</div>
+<div class="q-options" role="{{ 'radiogroup' if q.select == 1 else 'group' }}" aria-labelledby="ask-{{ q.id }}">
               {% for letter, text in q.options.items() %}
               <label class="q-option">
                 <input type="{{ 'radio' if q.select == 1 else 'checkbox' }}" name="{{ q.id }}" value="{{ letter }}">
@@ -63,10 +66,10 @@
             </div>
           </div>
 
-          <div class="q-solution" hidden>
+          </div><div class="q-solution" hidden>
             <section class="score" tabindex="-1">
               <div>
-                <h2 class="q-score"></h2>
+                <h2 class="q-score"><svg class="score-tick" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15"/><path pathLength="1" d="M10 17.5l5 5 9.5-11"/></svg><span></span></h2>
                 <p class="q-time"></p>
               </div>
               <div class="score-actions">
@@ -98,6 +101,10 @@
             <h2>Answering KFP questions</h2>
             <p>Choose exactly the number asked for. Look for the steps that matter most for this patient.</p>
           </div>
+          <ul class="keys" aria-label="Keyboard shortcuts">
+            <li>Choose an answer <span><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd></span></li>
+            <li>Check, then next <span><kbd>Enter</kbd></span></li>
+          </ul>
         </aside>
       </div>
 

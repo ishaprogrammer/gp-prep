@@ -10,9 +10,10 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from app.config import EXAMS, templates
-from app.data import count_by_exam, load_questions, load_subjects, topic_slug
+from app.credits import price
+from app.data import count_by_exam, load_questions, load_subjects, note_for_topic, topic_slug
 from app.stats import EXAM_PACE
-from app.students import current_student, open_quiz, record_answer
+from app.students import current_student, is_open, open_quiz, record_answer
 
 router = APIRouter(prefix="/practice")
 
@@ -26,13 +27,8 @@ class Answer(BaseModel):
     seconds: int = Field(0, ge=0)
 
 
-@router.get("/{subject_id}/{exam}", response_class=HTMLResponse)
-def practice(request: Request, subject_id: str, exam: str, topic: str | None = None):
-    student = current_student(request)
-    if student is None:
-        page = request.url.path + (f"?{request.url.query}" if request.url.query else "")
-        return RedirectResponse("/login?next=" + quote(page), status_code=303)
-
+def find_quiz(subject_id: str, exam: str, topic: str | None) -> dict:
+    """The subject, topic and questions for one practice page."""
     subject = QUICK_QUIZ if subject_id == "all" else next((s for s in load_subjects() if s["id"] == subject_id), None)
     if subject is None or exam not in EXAMS:
         raise HTTPException(status_code=404, detail="Page not found")
@@ -45,21 +41,47 @@ def practice(request: Request, subject_id: str, exam: str, topic: str | None = N
             raise HTTPException(status_code=404, detail="Page not found")
         in_scope = [q for q in in_subject if q["topic"] == topic_name]
 
-    return templates.TemplateResponse(
-        request,
-        "practice.html",
-        {
-            "quiz_id": open_quiz(student, topic_name or subject["name"]),
-            "exam_seconds": EXAM_PACE,
-            "subject": subject,
-            "topic": topic_name,
-            "topic_query": f"?topic={topic}" if topic else "",
-            "exam": exam,
-            "questions": [q for q in in_scope if exam in ("both", q["exam"].lower())],
-            "counts": count_by_exam(in_scope),
-            "subject_total": count_by_exam(in_subject)[exam],
-        },
-    )
+    questions = [q for q in in_scope if exam in ("both", q["exam"].lower())]
+    return {
+        "subject": subject,
+        "topic": topic_name,
+        "topic_query": f"?topic={topic}" if topic else "",
+        "exam": exam,
+        "questions": questions,
+        "price": price(questions),
+        "counts": count_by_exam(in_scope),
+        "subject_total": count_by_exam(in_subject)[exam],
+    }
+
+
+@router.get("/{subject_id}/{exam}", response_class=HTMLResponse)
+def practice(request: Request, subject_id: str, exam: str, topic: str | None = None, quiz: str = ""):
+    """The quiz, once it has been started. Before that, the page asks to use the credits."""
+    student = current_student(request)
+    if student is None:
+        page = request.url.path + (f"?{request.url.query}" if request.url.query else "")
+        return RedirectResponse("/login?next=" + quote(page), status_code=303)
+    page = find_quiz(subject_id, exam, topic)
+    page["quiz_id"] = quiz if is_open(student, quiz, (subject_id, exam, topic)) else None
+    page["exam_seconds"] = EXAM_PACE
+    page["note"] = note_for_topic(subject_id, page["topic"]) if topic else None
+    return templates.TemplateResponse(request, "practice.html", page)
+
+
+@router.post("/{subject_id}/{exam}/start")
+def start(request: Request, subject_id: str, exam: str, topic: str | None = None):
+    """Use the credits and open the quiz."""
+    student = current_student(request)
+    if student is None:
+        return RedirectResponse("/login", status_code=303)
+    page = find_quiz(subject_id, exam, topic)
+    address = f"/practice/{subject_id}/{exam}{page['topic_query']}"
+    quiz_id = None
+    if page["questions"]:
+        quiz_id = open_quiz(student, page["topic"] or page["subject"]["name"], (subject_id, exam, topic), page["price"]["total"])
+    if quiz_id:
+        address += ("&" if topic else "?") + f"quiz={quiz_id}"
+    return RedirectResponse(address, status_code=303)
 
 
 @router.post("/check")
@@ -82,5 +104,5 @@ def check(request: Request, answer: Answer):
         "correct": q["correct"],
         "explanations": q["explanations"],
         "clues": [c["text"] for c in q["clues"]],
-        "solution": templates.get_template("solution.html").render(q=q),
+        "solution": templates.get_template("solution.html").render(q=q, note=note_for_topic(q["subject_id"], q["topic"])),
     }

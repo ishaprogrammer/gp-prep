@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% set student = current_student(request) %}
+
+{% block title %}Progress | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}?v={{ asset_version() }}">{% endblock %}
+
+{% macro quiz_row(r) %}
+<tr>
+  <td>{{ r.day }} <span class="muted nowrap">{{ r.clock }}</span></td>
+  <th scope="row">{{ r.title }}</th>
+  <td>{% for e in r.exams %}<span class="exam-tag exam-tag-{{ e|lower }}">{{ e }}</span> {% endfor %}</td>
+  <td class="num">{{ r.questions }}</td>
+  <td class="num"><strong>{{ r.score }}%</strong></td>
+  <td class="num nowrap">{{ r.time }}</td>
+  <td class="num nowrap muted">{{ r.pace }}</td>
+</tr>
+{% endmacro %}
+
+{% block main %}
+  <main class="dash">
+    <div class="wrap">
+      <header class="dash-head">
+        <h1 class="page-title">Your progress</h1>
+        {% if student.sample %}<p class="sample-note">Sample results for demonstration</p>{% endif %}
+      </header>
+
+      {% if d.empty %}
+      <section class="card nothing">
+        <h2>Nothing to show yet</h2>
+        <p>Answer some questions first. Your scores, speed and quizzes will then appear here.</p>
+        <a class="btn btn-primary" href="/practice/all/both">Start quick quiz</a>
+      </section>
+      {% else %}
+      <dl class="totals">
+        {% for t in d.tiles %}<div><dt>{{ t.label }}</dt><dd class="total-value">{{ t.value }}</dd><dd class="total-note">{{ t.note }}</dd></div>{% endfor %}
+      </dl>
+
+      <div class="progress-grid">
+        <section class="card" aria-labelledby="trend-title">
+          <div class="card-head">
+            <h2 id="trend-title">Score each week</h2>
+            <ul class="legend"><li><i class="key-akt"></i>AKT</li><li><i class="key-kfp"></i>KFP</li></ul>
+          </div>
+          <div class="trend" id="trend" tabindex="0" role="img" aria-label="Line chart of weekly AKT and KFP scores. The same numbers are in the table below."></div>
+          <script type="application/json" id="trend-data">{{ d.weeks|tojson }}</script>
+          <details class="as-table">
+            <summary>Show as a table</summary>
+            <div class="table-scroll"><table class="data">
+              <thead><tr><th scope="col">Week</th><th scope="col" class="num">AKT score</th><th scope="col" class="num">AKT questions</th><th scope="col" class="num">KFP score</th><th scope="col" class="num">KFP questions</th></tr></thead>
+              <tbody>
+                {% for w in d.weeks|reverse %}
+                <tr><th scope="row">{{ w.range }}</th>{% for e in ("AKT", "KFP") %}<td class="num">{{ "-" if w[e].score is none else w[e].score ~ "%" }}</td><td class="num muted">{{ w[e].questions }}</td>{% endfor %}</tr>
+                {% endfor %}
+              </tbody>
+            </table></div>
+          </details>
+        </section>
+
+        <section class="card" aria-labelledby="pace-title">
+          <div class="card-head"><h2 id="pace-title">Time for each question</h2></div>
+          {% for p in d.paces %}
+          <div class="pace">
+            <p class="pace-top"><span class="exam-tag exam-tag-{{ p.exam|lower }}">{{ p.exam }}</span> <strong>{{ p.mine or "No answers yet" }}</strong></p>
+            <div class="pace-track">
+              {% if p.seconds %}<span class="pace-fill fill-{{ p.exam|lower }}" style="width: {{ (100 * p.seconds / d.pace_scale)|round(1) }}%"></span>{% endif %}
+              <span class="pace-mark" style="left: {{ (100 * p.target_seconds / d.pace_scale)|round(1) }}%"></span>
+            </div>
+            <p class="pace-note">{% if p.verdict %}{{ p.verdict }}. {% endif %}Exam time is <span class="nowrap">{{ p.target }}.</span></p>
+          </div>
+          {% endfor %}
+          <p class="source-note">The dashed line is exam time: 4 hours for 150 AKT or 70 KFP questions (RACGP).</p>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="recent-title">
+        <div class="card-head"><h2 id="recent-title">Recent quizzes</h2><p>Only your first try at each question counts</p></div>
+        <div class="table-scroll"><table class="data quiz-table">
+          <thead><tr><th scope="col">When</th><th scope="col">Quiz</th><th scope="col">Exam</th><th scope="col" class="num">Questions</th><th scope="col" class="num">Score</th><th scope="col" class="num">Time taken</th><th scope="col" class="num">Per question</th></tr></thead>
+          <tbody>{% for r in d.recent[:8] %}{{ quiz_row(r) }}{% endfor %}</tbody>
+          {% if d.recent|length > 8 %}<tbody id="more-quizzes" hidden>{% for r in d.recent[8:] %}{{ quiz_row(r) }}{% endfor %}</tbody>{% endif %}
+        </table></div>
+        {% if d.recent|length > 8 %}<button type="button" class="show-more" data-more="more-quizzes" aria-expanded="false">Show {{ d.recent|length - 8 }} more quizzes</button>{% endif %}
+      </section>
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', path='js/dashboard.js') }}?v={{ asset_version() }}"></script>{% endblock %}

@@ -8,12 +8,15 @@
   var steps = Array.from(document.querySelectorAll(".steps button"));
   var panel = document.querySelector(".panel");
   var summary = document.querySelector(".summary");
-  var state = cards.map(function () { return { ms: 0, result: null }; });
+  var state = cards.map(function () { return { ms: 0, result: null, flag: false }; });
   var current = 0;
   var runningSince = null; // the clock runs only while an unanswered question is on screen
 
   function asTime(s) { return s < 60 ? s + " s" : Math.floor(s / 60) + " min " + (s % 60) + " s"; }
   function asClock(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+  // Where to scroll so that the page title sits just below the fixed header
+  function pageTop() { return document.querySelector(".practice-head").getBoundingClientRect().top + window.scrollY - 74; }
 
   // ---- Clock ----
   function seconds(i) {
@@ -69,17 +72,17 @@
     showSteps();
     startClock();
     showClock();
-    if (scroll) window.scrollTo({ top: page.offsetTop, behavior: "smooth" });
+    if (scroll) window.scrollTo({ top: pageTop(), behavior: "smooth" });
   }
 
   function showSteps() {
     steps.forEach(function (b, i) {
       var r = state[i].result;
       var look = !r ? "" : r.score === r.outOf ? "right" : r.score ? "part" : "wrong";
-      b.className = look;
+      b.className = look + (state[i].flag ? " flagged" : "");
       if (i === current && summary.hidden) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
-      b.querySelector(".step-state").textContent = look ? { right: ", correct", part: ", partly correct", wrong: ", incorrect" }[look] : ", not answered";
+      b.querySelector(".step-state").textContent = (look ? { right: ", correct", part: ", partly correct", wrong: ", incorrect" }[look] : ", not answered") + (state[i].flag ? ", flagged" : "");
     });
     var last = nextOpen() === -1;
     document.querySelectorAll(".q-forward").forEach(function (b) { b.textContent = last ? "Finish quiz" : "Next question"; });
@@ -109,6 +112,14 @@
       var li = document.createElement("li"), name = document.createElement("span"), got = document.createElement("span"), took = document.createElement("span"), btn = document.createElement("button");
       name.className = "sum-name";
       name.textContent = cards[i].dataset.topic + " (" + cards[i].dataset.exam + ")";
+      if (s.flag) {
+        var flag = document.createElement("span"), said = document.createElement("span");
+        flag.className = "sum-flag";
+        said.className = "sr";
+        said.textContent = "Flagged";
+        flag.append(cards[i].querySelector(".q-flag .icon").cloneNode(true), said);
+        name.appendChild(flag);
+      }
       got.className = "sum-got";
       got.textContent = s.result.score + " of " + s.result.outOf;
       took.className = "sum-took";
@@ -123,7 +134,7 @@
     summary.querySelector(".sum-score").textContent = Math.round(100 * marks / state.length) + "%";
     summary.querySelector(".sum-right").textContent = right + " of " + state.length;
     summary.querySelector(".sum-time").textContent = asTime(time);
-    window.scrollTo({ top: page.offsetTop, behavior: "smooth" });
+    window.scrollTo({ top: pageTop(), behavior: "smooth" });
     summary.focus({ preventScroll: true });
   }
 
@@ -207,7 +218,8 @@
       var full = data.score === data.out_of, pace = Number(card.dataset.pace);
       var score = card.querySelector(".q-score");
       card.querySelector(".score").className = "score " + (full ? "good" : data.score ? "part" : "bad");
-      score.textContent = need === 1 ? (full ? "Correct" : "Not this time") : data.score + " of " + data.out_of + " key answers";
+      score.querySelector(".score-tick").style.display = full ? "" : "none";
+      score.querySelector("span").textContent = need === 1 ? (full ? "Correct" : "Not this time") : data.score + " of " + data.out_of + " key answers";
       card.querySelector(".q-time").textContent = "You took " + asTime(took) + ". Exam time is about " + asTime(pace) + ".";
       // data.solution is our own template, filled in and escaped by the server
       card.querySelector(".q-full").innerHTML = data.solution;
@@ -218,7 +230,7 @@
       card.querySelector(".score").focus({ preventScroll: true });
       // side by side on wide screens, so go to the top; on phones go to the score below the options
       var wide = window.matchMedia("(min-width: 1025px)").matches;
-      window.scrollTo({ top: wide ? page.offsetTop : solution.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" });
+      window.scrollTo({ top: wide ? pageTop() : solution.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" });
     }
 
     inputs.forEach(function (i) { i.addEventListener("change", refresh); });
@@ -255,15 +267,38 @@
         row.querySelector(".q-why").hidden = true;
       });
       stems.forEach(function (p, k) { p.textContent = plain[k]; });
-      state[index] = { ms: 0, result: null };
+      state[index].ms = 0;
+      state[index].result = null;
       solution.hidden = true;
       actions.hidden = false;
       refresh();
       open(index, true);
     });
 
+    var flagBtn = card.querySelector(".q-flag");
+    if (flagBtn) flagBtn.addEventListener("click", function () {
+      state[index].flag = !state[index].flag;
+      flagBtn.setAttribute("aria-pressed", String(state[index].flag));
+      flagBtn.querySelector("span").textContent = state[index].flag ? "Flagged" : "Flag";
+      showSteps();
+    });
+
     card.querySelectorAll(".q-forward").forEach(function (b) { b.addEventListener("click", forward); });
     refresh(); // browsers can restore ticked boxes after a page reload
+  });
+
+  // ---- Keyboard: a letter chooses an option, Enter checks the answer and then moves on ----
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || quiz.hidden || document.querySelector("dialog[open]")) return;
+    var card = cards[current];
+    if (e.key === "Enter") {
+      if (/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return; // Enter already presses these
+      var next = state[current].result ? card.querySelector(".score .q-forward") : card.querySelector(".q-check:not(:disabled)");
+      if (next) { e.preventDefault(); next.click(); }
+    } else if (/^[a-z]$/i.test(e.key) && !state[current].result) {
+      var option = card.querySelector('input[value="' + e.key.toUpperCase() + '"]');
+      if (option && !option.disabled) option.click();
+    }
   });
 
   open(0, false);

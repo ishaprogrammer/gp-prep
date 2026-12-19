@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Study notes | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/study.css') }}?v={{ asset_version() }}">{% endblock %}
+
+{% block main %}
+  <main class="study">
+    <div class="wrap">
+      <header class="study-head">
+        <h1 class="page-title">Study notes</h1>
+        <p>Short notes for each topic, written from Australian sources. Read one, then test yourself with questions on the same topic.</p>
+      </header>
+
+      {% for s in ready %}
+      <section class="note-group" id="{{ s.id }}" aria-labelledby="group-{{ s.id }}">
+        <h2 id="group-{{ s.id }}"><span class="group-icon">{{ icon(s.id, "subjects") }}</span>{{ s.name }}</h2>
+        <ul>
+          {% for n in s.notes %}
+          <li><a class="note-link" href="{{ n.url }}">
+            <span class="note-topic">{{ n.topic }}</span>
+            <strong>{{ n.title }}</strong>
+            <span class="note-summary">{{ n.summary }}</span>
+            <span class="note-foot">{{ icon("clock") }}{{ n.minutes }} min read{% if n.id in read %}<span class="note-read">{{ icon("check") }}Read</span>{% endif %}</span>
+          </a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+
+      <section class="planned" aria-labelledby="planned-title">
+        <h2 id="planned-title">Planned next</h2>
+        <p>Notes for these {{ planned|length }} subjects will be added here.</p>
+        <ul>{% for s in planned %}<li>{{ icon(s.id, "subjects") }}{{ s.name }}</li>{% endfor %}</ul>
+      </section>
+    </div>
+  </main>
+{% endblock %}

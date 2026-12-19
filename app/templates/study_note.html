@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note.title }} | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='css/study.css') }}?v={{ asset_version() }}">{% endblock %}
+
+{% block main %}
+  <main class="study">
+    <div class="read-line" aria-hidden="true"><span></span></div>
+    <div class="wrap note-page">
+      <nav class="note-side" aria-label="In this note">
+        <a class="back" href="/study">All study notes</a>
+        <ol>
+          {% for s in note.sections %}<li><a href="#part-{{ loop.index }}">{{ s.heading }}</a></li>{% endfor %}
+          <li><a href="#remember">Remember</a></li>
+        </ol>
+      </nav>
+
+      <article class="note prose" data-note="{{ note.url }}">
+        <header>
+          <p class="note-where">{{ subject.name }}, {{ note.topic }}</p>
+          <h1>{{ note.title }}</h1>
+          <p class="note-intro">{{ note.summary }}</p>
+          <p class="note-foot">{{ icon("clock") }}{{ note.minutes }} min read</p>
+        </header>
+
+        {% with sections = note.sections, level = 2, anchors = true %}{% include "_sections.html" %}{% endwith %}
+
+        <div class="remember" id="remember"><strong>Remember</strong><p>{{ note.key_point }}</p></div>
+
+        <div class="note-next">
+          {% if questions %}<a class="btn btn-primary btn-lg" href="{{ practice_url }}">Test yourself: {{ questions|plural("question") }}</a>{% endif %}
+          <button type="button" class="btn btn-ghost btn-lg mark-read" aria-pressed="{{ "true" if is_read else "false" }}">{{ icon("check") }}<span>{{ "Read" if is_read else "Mark as read" }}</span></button>
+        </div>
+
+        <div class="refs">
+          <h2>References</h2>
+          <ul>{% for s in note.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>, {{ s.publisher }}</li>{% endfor %}</ul>
+        </div>
+
+        {% if others %}
+        <div class="more-notes">
+          <h2>More in {{ subject.name }}</h2>
+          {% for n in others %}<a class="more-note" href="{{ n.url }}"><span><strong>{{ n.title }}</strong>{{ n.minutes }} min read</span>{{ icon("arrow") }}</a>{% endfor %}
+        </div>
+        {% endif %}
+      </article>
+    </div>
+  </main>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', path='js/study.js') }}?v={{ asset_version() }}"></script>{% endblock %}

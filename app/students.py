@@ -1,8 +1,8 @@
-"""Demo student accounts.
+"""Who is logged in, and each student's answers.
 
-There is no password or database yet. Each visitor who logs in gets a private copy of a student,
-kept in memory and found by a random cookie. It is cleared when the server restarts.
-To move to real accounts, replace the functions below and keep the same student dictionary.
+There is no database yet. Answers are kept in memory, so they are cleared when the server restarts,
+and the server must run one worker. To add a database, replace the functions below and keep the
+same student dictionary. Usernames and passwords are in accounts.py.
 """
 
 import json
@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import Request
 
+from app import credits
 from app.config import DATA_DIR, templates
 
 COOKIE = "gp_session"
@@ -23,7 +24,8 @@ try:
 except ZoneInfoNotFoundError:  # Windows without time zone data: use the computer's own time
     SYDNEY = None
 
-_sessions: dict[str, dict] = {}
+_sessions: dict[str, str] = {}  # cookie value -> username
+_students: dict[str, dict] = {}  # username -> student
 
 
 def now() -> datetime:
@@ -31,7 +33,16 @@ def now() -> datetime:
 
 
 def _new_student() -> dict:
-    return {"name": "New student", "sample": False, "weekly_goal": 100, "exam_date": None, "entries": [], "open_quizzes": {}}
+    return {
+        "name": "",
+        "sample": False,
+        "credits": credits.START,
+        "weekly_goal": 100,
+        "exam_date": None,
+        "entries": [],
+        "open_quizzes": {},
+        "notes_read": set(),
+    }
 
 
 def _sample_student() -> dict:
@@ -45,7 +56,6 @@ def _sample_student() -> dict:
         entries.append({**q, "quiz": f"sample-{i}", "when": when, "seconds": q["minutes"] * 60, "title": None})
     return {
         **_new_student(),
-        "name": sample["name"],
         "sample": True,
         "weekly_goal": sample["weekly_goal"],
         "exam_date": today + timedelta(days=sample["exam_in_days"]),
@@ -53,12 +63,21 @@ def _sample_student() -> dict:
     }
 
 
-def log_in(kind: str) -> str:
-    """Start a session and return its cookie value."""
+def log_in(account: dict) -> str:
+    """Start a session and return its cookie value. Answers from earlier logins are kept, credits start again."""
+    student = _sample_student() if account["sample"] else _new_student()
+    student["name"] = account["name"]
+    earlier = _students.get(account["username"])
+    if earlier:
+        student["entries"] += [e for e in earlier["entries"] if not e["quiz"].startswith("sample-")]
+        student["open_quizzes"] = earlier["open_quizzes"]
+        student["notes_read"] = earlier["notes_read"]
+        student["exam_date"] = earlier["exam_date"]
+    _students[account["username"]] = student
     while len(_sessions) >= MAX_SESSIONS:
         _sessions.pop(next(iter(_sessions)), None)
     token = secrets.token_urlsafe(32)
-    _sessions[token] = _sample_student() if kind == "sample" else _new_student()
+    _sessions[token] = account["username"]
     return token
 
 
@@ -67,17 +86,26 @@ def log_out(request: Request) -> None:
 
 
 def current_student(request: Request) -> dict | None:
-    return _sessions.get(request.cookies.get(COOKIE, ""))
+    return _students.get(_sessions.get(request.cookies.get(COOKIE, ""), ""))
 
 
-def open_quiz(student: dict, title: str) -> str:
-    """Called when a practice page is opened. Only answers from an opened quiz are recorded."""
+def open_quiz(student: dict, title: str, page: tuple, cost: int) -> str | None:
+    """Pay for a quiz and return its id, or None without enough credits. Only answers from an opened quiz are recorded."""
+    if cost > student["credits"]:
+        return None
+    student["credits"] -= cost
     quizzes = student["open_quizzes"]
     while len(quizzes) >= MAX_QUIZZES:
         quizzes.pop(next(iter(quizzes)), None)
     quiz_id = secrets.token_hex(8)
-    quizzes[quiz_id] = {"title": title, "answered": set()}
+    quizzes[quiz_id] = {"title": title, "page": page, "answered": set()}
     return quiz_id
+
+
+def is_open(student: dict, quiz_id: str, page: tuple) -> bool:
+    """Whether this quiz has been paid for, so that reloading its page is free."""
+    quiz = student["open_quizzes"].get(quiz_id)
+    return quiz is not None and quiz["page"] == page
 
 
 def record_answer(student: dict, quiz_id: str, question: dict, marks: float, seconds: int) -> None:

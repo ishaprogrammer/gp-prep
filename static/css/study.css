@@ -1,0 +1,65 @@
+/* Study notes: the list, and one note. Text styles for a note (.prose) are in style.css. */
+
+.study { padding: 32px 0 72px; }
+.study-head { margin-bottom: 36px; }
+.study-head p { max-width: 60ch; margin: 8px 0 0; color: var(--muted); }
+
+.note-group { margin-bottom: 40px; scroll-margin-top: 88px; }
+.note-group h2, .planned h2 { font-family: var(--serif); display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 1.2rem; font-weight: 700; }
+.group-icon { display: grid; color: var(--link); }
+.note-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.note-link { display: flex; flex-direction: column; height: 100%; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.2s ease; }
+.note-link:hover { border-color: var(--ring); box-shadow: 0 10px 28px rgb(var(--shade) / 0.12); }
+.note-topic { font-size: 0.93rem; color: var(--link); }
+.note-link strong { margin: 4px 0 6px; font-size: 1.15rem; font-weight: 600; line-height: 1.35; color: var(--heading); text-wrap: balance; }
+.note-summary { margin-bottom: 16px; color: var(--soft); }
+.note-foot { display: flex; align-items: center; gap: 7px; margin: auto 0 0; font-size: 0.93rem; color: var(--muted); }
+.note-foot .icon { width: 16px; height: 16px; }
+.note-read { display: inline-flex; align-items: center; gap: 5px; margin-left: 12px; font-weight: 600; color: var(--ok-text); }
+
+.planned { padding-top: 28px; border-top: 1px solid var(--line); }
+.planned h2 { margin-bottom: 2px; }
+.planned p { margin: 0 0 18px; color: var(--muted); }
+.planned ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px 24px; margin: 0; padding: 0; list-style: none; color: var(--soft); }
+.planned li { display: flex; align-items: center; gap: 12px; }
+.planned .icon { color: var(--muted); }
+
+/* ---------- One note ---------- */
+.read-line { position: sticky; top: 65px; z-index: 5; height: 3px; margin: -32px 0 29px; }
+.read-line span { display: block; height: 100%; background: var(--akt); transform: scaleX(0); transform-origin: left; }
+.note-page { display: grid; grid-template-columns: 230px minmax(0, 720px); gap: 72px; align-items: start; }
+.note-side { position: sticky; top: 100px; font-size: 0.95rem; }
+.note-side a { color: var(--muted); text-decoration: none; }
+.note-side a:hover { color: var(--heading); }
+.note-side .back { display: inline-block; margin-bottom: 22px; font-weight: 600; color: var(--link); }
+.note-side .back:hover { text-decoration: underline; }
+.note-side ol { margin: 0; padding: 0; border-left: 2px solid var(--line); list-style: none; }
+.note-side ol a { display: block; margin-left: -2px; padding: 6px 0 6px 16px; border-left: 2px solid transparent; line-height: 1.4; transition: border-color 0.2s ease, color 0.2s ease; }
+.note-side [aria-current] { border-color: var(--ring); font-weight: 600; color: var(--heading); }
+
+.note-where { margin: 0 0 6px !important; color: var(--link); }
+.note h1 { font-family: var(--serif); margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.note .note-intro { margin: 12px 0 14px; font-size: 1.15rem; line-height: 1.55; color: var(--soft); }
+.note header { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.note-next { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
+.mark-read .icon { opacity: 0.4; }
+.mark-read[aria-pressed="true"] { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok-text); }
+.mark-read[aria-pressed="true"] .icon { opacity: 1; }
+.more-notes { margin-top: 32px; }
+.note .refs h2, .note .more-notes h2 { margin: 0 0 8px; font-size: 1rem; }
+.more-note { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.95rem; color: var(--muted); text-decoration: none; }
+.more-note strong { display: block; font-size: 1.05rem; font-weight: 600; color: var(--heading); }
+.more-note:hover { border-color: var(--ring); }
+.more-note .icon { color: var(--link); }
+
+@media (max-width: 960px) {
+  .note-page { grid-template-columns: minmax(0, 720px); gap: 0; justify-content: center; }
+  .note-side { position: static; }
+  .note-side ol { display: none; }
+  .note h1 { font-size: 1.65rem; }
+}
+@media (max-width: 600px) {
+  .study { padding-top: 24px; }
+  .read-line { margin: -24px 0 21px; }
+  .note-next .btn { width: 100%; }
+}

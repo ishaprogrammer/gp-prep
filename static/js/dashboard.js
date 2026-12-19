@@ -1,4 +1,4 @@
-// Dashboard: weekly score chart, "show more" buttons and the exam date form.
+// Dashboard and progress page: weekly score chart, "show more" button, sorting and the exam date form.
 
 // ---- Weekly score chart ----
 (function () {
@@ -149,19 +149,14 @@ document.querySelectorAll("[data-more]").forEach(function (btn) {
   });
 });
 
-// ---- Subjects: sort, and open or close all ----
+// ---- Sort the subjects ----
 (function () {
   var list = document.querySelector(".subject-list");
+  if (!list) return;
   var all = Array.from(list.children);
   document.getElementById("sort-subjects").addEventListener("change", function () {
     var by = this.value;
     all.sort(function (a, b) { return a.dataset[by] - b.dataset[by]; }).forEach(function (s) { list.appendChild(s); });
-  });
-  var button = document.querySelector(".open-all");
-  button.addEventListener("click", function () {
-    var open = button.textContent === "Open all";
-    all.forEach(function (s) { s.open = open; });
-    button.textContent = open ? "Close all" : "Open all";
   });
 })();
 

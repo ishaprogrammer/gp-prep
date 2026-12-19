@@ -1,0 +1,148 @@
+{
+  "note": "Short study notes. Every fact comes from the sources listed under each note. Waiting for review by a GP.",
+  "notes": [
+    {
+      "id": "testicular-torsion",
+      "subject_id": "urology-sexual-travel",
+      "topic": "Urology & Sexual Health",
+      "title": "Acute scrotal pain: rule out torsion first",
+      "summary": "How to recognise testicular torsion, and what to do in the first hours.",
+      "sections": [
+        {"heading": "Why time matters", "paragraphs": [
+          "In testicular torsion, the spermatic cord twists and the testis loses its blood supply. When torsion is treated within 4 to 6 hours, 80 to 100% of testes survive.",
+          "Fewer testes survive after a long delay, but the plan does not change. Still ask for an urgent surgical opinion."]},
+        {"heading": "Clues that point to torsion", "list": [
+          "Severe pain that usually starts suddenly, most often around puberty.",
+          "Nausea or vomiting. About 90% of boys with torsion have one or the other.",
+          "A testis that rides high or lies on its side.",
+          "A cremasteric reflex that is absent.",
+          "A light knock in the history does not explain these signs, so do not let it reassure you."]},
+        {"heading": "Telling the causes apart", "table": {
+          "columns": ["", "Testicular torsion", "Torsion of the appendix testis", "Epididymo-orchitis"], "highlight_column": 1,
+          "rows": [
+            ["Usual age", "Around puberty", "7 to 12 years", "Under 2, or after puberty"],
+            ["Pain", "Severe, usually sudden", "Usually sudden, little at rest", "Sudden or gradual"],
+            ["Vomiting", "Common", "Uncommon", "Uncommon"],
+            ["Fever", "Unusual", "Unusual", "Common"],
+            ["Dysuria or discharge", "No", "No", "Common"],
+            ["Cremasteric reflex", "Usually absent", "Usually present", "Usually present"]]}},
+        {"heading": "What to do in your clinic", "list": [
+          "Arrange urgent surgical review, even if you are not certain. Torsion only has to be possible.",
+          "Keep him fasted until the surgeon has seen him.",
+          "Give enough pain relief.",
+          "Do not wait for blood tests or an ultrasound. Scans have been negative in boys who did have torsion."]}
+      ],
+      "key_point": "Sudden testicular pain with vomiting and a high or horizontal testis is torsion until proven otherwise. Do not let tests delay surgical review.",
+      "sources": [{"title": "Acute scrotal pain or swelling", "publisher": "The Royal Children's Hospital Melbourne", "url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_scrotal_pain_or_swelling/"}]
+    },
+    {
+      "id": "urinary-symptoms-in-men",
+      "on_login_page": true,
+      "subject_id": "urology-sexual-travel",
+      "topic": "Urinary Disorders",
+      "title": "Urinary symptoms in older men: start with habits",
+      "summary": "Simple changes to offer first when there are no warning signs.",
+      "sections": [
+        {"heading": "What is happening", "paragraphs": [
+          "As the prostate grows, it can narrow the urethra and slow the stream. Hesitancy, a slow stream and dribbling with a mildly enlarged prostate fit benign prostatic enlargement.",
+          "Habits add to the problem. Caffeine and alcohol can irritate the bladder, and a drink before bed means more urine to pass overnight."]},
+        {"heading": "Match the advice to the symptom", "table": {
+          "columns": ["Symptom", "What to suggest", "Why it helps"],
+          "rows": [
+            ["Getting up at night", "Stop drinking about 2 hours before bed", "Less urine to pass overnight"],
+            ["Dribbling, or not feeling empty", "Double voiding: pass urine, wait a moment, relax and try again", "Helps to empty the bladder"],
+            ["Going often or urgently", "Less caffeine and alcohol, and bladder training", "Less irritation, and longer gaps between visits"]]}},
+        {"heading": "The common mistake", "paragraphs": [
+          "Do not tell him to drink very little all day. Cutting daytime fluids can cause dehydration, constipation and more urgency. Move his fluids earlier in the day instead."]},
+        {"heading": "Before he leaves", "list": [
+          "Review his medicines, including any from the pharmacy, as some can make symptoms worse.",
+          "Ask about constipation and treat it.",
+          "Ask him to come back promptly if he sees blood in his urine, has pain or cannot pass urine.",
+          "If symptoms still bother him, talk about prescription medicines and their side effects, such as low blood pressure."]}
+      ],
+      "key_point": "For men with uncomplicated urinary symptoms, start with simple changes: less caffeine and alcohol, less fluid in the evening, double voiding and bladder retraining.",
+      "sources": [
+        {"title": "Self-management for lower urinary tract symptoms (HANDI)", "publisher": "RACGP", "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/conditions/luts/self-management-for-lower-urinary-tract-symptoms"},
+        {"title": "Benign prostatic hypertrophy", "publisher": "healthdirect", "url": "https://www.healthdirect.gov.au/conditions/male-health/benign-prostate-hypertrophy"},
+        {"title": "Nocturia: going to the toilet at night", "publisher": "Continence Health Australia", "url": "https://www.continence.org.au/about-incontinence/urinary-incontinence/nocturia/"}]
+    },
+    {
+      "id": "vertigo",
+      "on_login_page": true,
+      "subject_id": "neurology",
+      "topic": "Neurology A",
+      "title": "Vertigo: use the clock first",
+      "summary": "How long each attack lasts narrows the cause. Then confirm and treat BPPV.",
+      "sections": [
+        {"heading": "How long does each attack last?", "table": {
+          "columns": ["Attack lasts", "Think of", "What helps you decide"], "highlight_row": 0,
+          "rows": [
+            ["Less than 1 minute", "BPPV", "Set off by head position, with a positive Dix-Hallpike test"],
+            ["Minutes", "Transient ischaemic attack", "Other neurological symptoms and vascular risk"],
+            ["Minutes to hours", "Migraine or Ménière's syndrome", "Migraine features, or hearing loss and tinnitus"],
+            ["More than 24 hours", "Vestibular neuritis or posterior circulation stroke", "The head impulse test is positive in neuritis and negative in a cerebellar infarct"]]}},
+        {"heading": "Recognising BPPV", "paragraphs": [
+          "In benign paroxysmal positional vertigo (BPPV), tiny calcium crystals come loose in the inner ear and move into a semicircular canal. When the head moves, the crystals move too, and the brain is told that the person is spinning."],
+         "list": [
+          "Rolling over in bed or looking up sets off the vertigo.",
+          "There is no hearing loss or ringing in the ears.",
+          "The neurological examination and walking are normal.",
+          "The Dix-Hallpike test brings on vertigo after a few seconds, with brief rotational nystagmus."]},
+        {"heading": "Treat it with the Epley manoeuvre", "paragraphs": [
+          "BPPV is a mechanical problem, so it needs a mechanical treatment. Moving the crystals back works for 80 to 90% of patients after one manoeuvre. Without treatment, only about half recover over six weeks.",
+          "Prochlorperazine can settle nausea for a short time. It does not move the crystals, and longer use may slow the balance system's own recovery."]},
+        {"heading": "When to think again", "list": [
+          "The nystagmus is purely vertical, or changes direction when the patient looks the other way.",
+          "There are new neurological signs.",
+          "The vertigo is constant and does not come in short attacks.",
+          "BPPV often comes back, so ask the patient to return if it does."]}
+      ],
+      "key_point": "Vertigo lasting seconds and set off by head movement suggests BPPV. Confirm it with the Dix-Hallpike test and treat it with the Epley manoeuvre.",
+      "sources": [
+        {"title": "The Epley manoeuvre: vertigo (HANDI)", "publisher": "RACGP", "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/handi-interventions/procedures/the-epley-manoeuvre-vertigo"},
+        {"title": "Vertigo, Australian Family Physician, April 2016", "publisher": "RACGP", "url": "https://www.racgp.org.au/FSDEDEV/media/documents/Publications/AFP-April-2016-Clinical-Dommaraju-Vertigo.pdf"},
+        {"title": "Dealing with dizziness", "publisher": "Australian Prescriber", "url": "https://australianprescriber.tg.org.au/articles/dealing-with-dizziness.html"},
+        {"title": "Benign paroxysmal positional vertigo (BPPV)", "publisher": "Better Health Channel", "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/benign-paroxysmal-positional-vertigo-bppv"}]
+    },
+    {
+      "id": "migraine-in-teenagers",
+      "on_login_page": true,
+      "subject_id": "neurology",
+      "topic": "Neurology B",
+      "title": "Migraine in teenagers: find the triggers",
+      "summary": "Tell migraine from tension-type headache, then build a plan around daily habits.",
+      "sections": [
+        {"heading": "Migraine or tension-type headache?", "table": {
+          "columns": ["", "Migraine", "Tension-type"], "highlight_column": 1,
+          "rows": [
+            ["Where", "One side or both", "Both sides"],
+            ["Feels like", "Throbbing", "Pressing or tight"],
+            ["How bad", "Moderate to severe", "Mild to moderate"],
+            ["Normal activity", "Makes it worse", "Does not make it worse"],
+            ["Other symptoms", "Nausea, vomiting, dislike of light or sound", "None"],
+            ["How long", "Up to 72 hours in teenagers", "Hours to days"]]}},
+        {"heading": "Common triggers to ask about", "paragraphs": [
+          "Poor sleep and skipped meals are common triggers, and caffeine can be one too. Good hydration is part of first-line advice. Broad diet restrictions are not routine advice."]},
+        {"heading": "Build the plan together", "list": [
+          "Choose one or two habits to start with, such as breakfast and a set bedtime.",
+          "Use a headache diary or app to see which changes work.",
+          "Treat attacks early, then rest in a quiet, dark room.",
+          "Use simple pain relief on fewer than 15 days a month, to avoid medication overuse headache.",
+          "Encourage a healthy exercise pattern.",
+          "Ask about stress and offer support."]},
+        {"heading": "When to think again", "paragraphs": [
+          "Look for a secondary cause if the headache:"],
+         "list": [
+          "wakes the patient from sleep or comes early in the morning",
+          "starts suddenly and severely",
+          "gets worse with coughing or bending",
+          "keeps progressing",
+          "comes with new neurological signs or papilloedema, which need urgent attention."]}
+      ],
+      "key_point": "Regular sleep, meals, fluids and exercise are the base of migraine care in young people. A headache diary helps to find triggers and track progress.",
+      "sources": [
+        {"title": "Headache", "publisher": "The Royal Children's Hospital Melbourne", "url": "https://www.rch.org.au/clinicalguide/guideline_index/Headache/"},
+        {"title": "Migraine management", "publisher": "Australian Prescriber", "url": "https://australianprescriber.tg.org.au/articles/migraine-management.html"}]
+    }
+  ]
+}

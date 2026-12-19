@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 venv/
 .env
+accounts.json
 *.log
 .DS_Store
 
