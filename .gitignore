@@ -4,6 +4,7 @@ __pycache__/
 venv/
 .env
 accounts.json
+data/exams.sqlite3*
 *.log
 .DS_Store
 

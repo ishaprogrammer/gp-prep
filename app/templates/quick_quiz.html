@@ -1,0 +1,31 @@
+﻿{% extends "base.html" %}
+{% block title %}Quick quiz | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/quick.css?v={{ asset_version() }}">{% endblock %}
+{% block main %}
+<main class="wrap quick-page">
+  <h1 class="page-title">Quick quiz</h1>
+  <p>Practise up to {{ limit }} random questions at your own pace. See the reasoning after each answer.</p>
+  <div class="formats">
+    {% for key, label, title, description in [
+      ('akt','AKT','Applied Knowledge Test','Choose the single best answer for each case.'),
+      ('kfp','KFP','Key Feature Problem','Select the requested number of answers for each case.'),
+      ('both','Mixed','AKT and KFP','Switch between single-answer and multiple-answer cases.')
+    ] %}
+    {% set item = quick[key] %}
+    <section class="format {{ key }}">
+      <span class="format-tag">{{ label }}</span>
+      <h2>{{ title }}</h2>
+      <p>{{ description }}</p>
+      {% if item.count %}
+      <div class="format-info">
+        <strong>{% if key == 'both' %}{{ item.akt }} AKT + {{ item.kfp }} KFP{% else %}{{ item.count|plural('question') }}{% endif %}</strong>
+        <span>{{ icon('coin') }} {{ item.cost|plural('demo credit') }}</span>
+      </div>
+      <a class="btn btn-primary" href="/practice/all/{{ key }}">Choose {{ label }} {{ icon('arrow') }}</a>
+      {% else %}<strong>Coming soon</strong>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  <p class="quick-hint">You can review the cost before starting. Each question appears only once per quiz.</p>
+</main>
+{% endblock %}

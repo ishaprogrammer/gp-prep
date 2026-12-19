@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from app.config import EXAMS, templates
 from app.credits import price
 from app.data import count_by_exam, load_questions, load_subjects, note_for_topic, topic_slug
+from app.quick import sample
 from app.stats import EXAM_PACE
 from app.students import current_student, is_open, open_quiz, record_answer
 
@@ -27,7 +28,7 @@ class Answer(BaseModel):
     seconds: int = Field(0, ge=0)
 
 
-def find_quiz(subject_id: str, exam: str, topic: str | None) -> dict:
+def find_quiz(subject_id: str, exam: str, topic: str | None, saved_ids=None) -> dict:
     """The subject, topic and questions for one practice page."""
     subject = QUICK_QUIZ if subject_id == "all" else next((s for s in load_subjects() if s["id"] == subject_id), None)
     if subject is None or exam not in EXAMS:
@@ -41,7 +42,13 @@ def find_quiz(subject_id: str, exam: str, topic: str | None) -> dict:
             raise HTTPException(status_code=404, detail="Page not found")
         in_scope = [q for q in in_subject if q["topic"] == topic_name]
 
-    questions = [q for q in in_scope if exam in ("both", q["exam"].lower())]
+    if saved_ids is None:
+        questions = sample(in_scope, exam)
+    else:
+        by_id = {q["id"]: q for q in in_scope}
+        if not set(saved_ids) <= by_id.keys():
+            raise HTTPException(409, "A question in this quiz is no longer available.")
+        questions = [by_id[i] for i in saved_ids]
     return {
         "subject": subject,
         "topic": topic_name,
@@ -61,8 +68,10 @@ def practice(request: Request, subject_id: str, exam: str, topic: str | None = N
     if student is None:
         page = request.url.path + (f"?{request.url.query}" if request.url.query else "")
         return RedirectResponse("/login?next=" + quote(page), status_code=303)
-    page = find_quiz(subject_id, exam, topic)
-    page["quiz_id"] = quiz if is_open(student, quiz, (subject_id, exam, topic)) else None
+    opened = is_open(student, quiz, (subject_id, exam, topic))
+    saved = student["open_quizzes"][quiz]["ids"] if opened else None
+    page = find_quiz(subject_id, exam, topic, saved)
+    page["quiz_id"] = quiz if opened else None
     page["exam_seconds"] = EXAM_PACE
     page["note"] = note_for_topic(subject_id, page["topic"]) if topic else None
     return templates.TemplateResponse(request, "practice.html", page)
@@ -80,6 +89,7 @@ def start(request: Request, subject_id: str, exam: str, topic: str | None = None
     if page["questions"]:
         quiz_id = open_quiz(student, page["topic"] or page["subject"]["name"], (subject_id, exam, topic), page["price"]["total"])
     if quiz_id:
+        student["open_quizzes"][quiz_id]["ids"] = [q["id"] for q in page["questions"]]
         address += ("&" if topic else "?") + f"quiz={quiz_id}"
     return RedirectResponse(address, status_code=303)
 
@@ -90,6 +100,9 @@ def check(request: Request, answer: Answer):
     student = current_student(request)
     if student is None:
         raise HTTPException(status_code=401, detail="Please log in again")
+    opened = student["open_quizzes"].get(answer.quiz_id, {})
+    if answer.question_id not in opened.get("ids", ()):
+        raise HTTPException(403, "This question is not in the current quiz.")
     q = next((q for q in load_questions() if q["id"] == answer.question_id), None)
     if q is None:
         raise HTTPException(status_code=404, detail="Question not found")

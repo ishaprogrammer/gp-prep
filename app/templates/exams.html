@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Build an exam | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/exams.css?v={{ asset_version() }}">{% endblock %}
+{% block main %}
+<main class="wrap builder">
+<a href="/dashboard">← Dashboard</a>
+<header class="build-head"><h1 class="page-title">Build an exam</h1><a href="#papers">My papers ({{ papers|length }}) ↓</a></header>
+<div class="layout">
+<form id="builder" class="box">
+<h2>1. Choose your paper</h2>
+<div class="modes">{% for mode,label in [('both','Mixed'),('akt','AKT only'),('kfp','KFP only')] %}<button type="button" data-mode="{{ mode }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}</div>
+<div class="line"><label>Paper size<select id="size"><option value="custom">Custom</option><option value="akt">AKT · 150 questions</option><option value="kfp">KFP · 70 questions</option></select></label><label>Time (minutes)<input type="number" id="minutes" value="10" min="1" max="1440" required></label></div>
+<div class="line"><label>AKT questions<input id="akt" type="number" value="2" min="0" max="500" required></label><label>KFP questions<input id="kfp" type="number" value="2" min="0" max="500" required></label></div>
+<div class="build-head"><h2>2. Set subject percentages</h2><button type="button" id="even">Split evenly</button></div>
+<p class="hint">Enter 0 to leave a subject out. Counts round to whole questions. Each case appears once.</p>
+{% macro subject(s) %}
+<div class="weight" data-id="{{ s.id }}"><label for="w-{{ s.id }}">{{ s.name }}<small>Available · {{ s.AKT }} AKT / {{ s.KFP }} KFP</small></label><div><input type="number" id="w-{{ s.id }}" min="0" max="100" value="0" required> %</div><output>—</output></div>
+{% endmacro %}
+{% for s in subjects if s.AKT or s.KFP %}{{ subject(s) }}{% endfor %}
+<details><summary>Subjects awaiting questions</summary>{% for s in subjects if not s.AKT and not s.KFP %}{{ subject(s) }}{% endfor %}</details>
+<h2>3. Choose when to start</h2>
+<label>Start time<select id="when"><option value="now">Start now</option><option value="later">Schedule for later</option><option value="save">Save for later</option></select></label>
+<label id="dateField" hidden>Sydney date and time<input type="datetime-local" id="due"><small id="zone"></small></label>
+</form>
+<aside class="box estimate">
+<span class="eyeline">Paper preview</span>
+<h2 id="total"></h2><p id="mix"></p>
+<div class="bar"><i></i></div><strong id="percent"></strong>
+<div id="breakdown"></div>
+<p id="notice" role="status"></p>
+<div class="cost"><strong id="price"></strong><small>{{ current_student(request).credits }} demo credits available</small></div>
+<button class="btn btn-primary" form="builder" id="create" disabled>Review paper</button>
+<small>Only starting a paper uses credits. The timer runs continuously and results appear after submission.</small>
+</aside>
+</div>
+<section id="papers"><h2>My papers</h2>
+{% for p in papers %}
+<article class="box saved" data-key="{{ p.id }}"><div><strong>{{ p.plan.akt }} AKT · {{ p.plan.kfp }} KFP · {{ p.plan.minutes }} min</strong>
+<small>{% if p.finished %}Submitted · {{ p.score }}%{% elif p.end %}Ends {{ p.end|sydney_time }}{% elif p.plan.due %}Available from {{ p.plan.due|sydney_time }}{% else %}Saved plan{% endif %}{% if p.issues %} · Waiting for more questions{% endif %}</small>
+<details><summary>Subject mix</summary>{% for s in subjects if s.id in p.counts %}<small>{{ s.name }} · {{ p.plan.weights[s.id] }}% · {{ p.counts[s.id] }} questions</small>{% endfor %}</details></div>
+<div class="saved-actions"><button data-copy='{{ p.plan|tojson }}'>Use settings</button>
+{% if p.end %}<a class="btn btn-primary" href="/exams/{{ p.id }}" data-end="{{ p.end }}">{{ "Review" if p.finished else "Resume" }}</a>
+{% else %}<button data-remove>Remove</button><button class="btn btn-primary" data-start="{{ p.cost }}" data-due="{{ p.plan.due }}">Start</button>{% endif %}</div></article>
+{% else %}<p>Saved, scheduled and completed exams will appear here.</p>{% endfor %}</section>
+<dialog id="confirm"><h2>Start timed exam?</h2><p id="charge"></p><p class="hint">Demo credits only. No money is charged. You can return to the paper while time remains.</p><div class="line"><button class="btn btn-ghost" id="back">Cancel</button><button class="btn btn-primary" id="begin">Start exam</button></div></dialog>
+<p id="error" role="alert" hidden></p>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/exams.js?v={{ asset_version() }}"></script>{% endblock %}

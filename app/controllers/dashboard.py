@@ -8,6 +8,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app import accounts, students
+from app.controllers.exams import next_paper
+from app.quick import options, LIMIT
 from app.config import templates
 from app.data import load_notes, load_questions, load_subjects, subjects_with_counts
 from app.stats import build_dashboard, plural
@@ -19,7 +21,7 @@ PRIVATE = {"Cache-Control": "no-store"}
 
 def after_login(page: str) -> str:
     """Where to go after logging in: the page that was asked for, or the dashboard."""
-    return page if page.startswith(("/practice/", "/study", "/progress")) else "/dashboard"
+    return page if page.startswith(("/practice/", "/study", "/progress", "/exams", "/quick-quiz")) else "/dashboard"
 
 
 @router.get("/login", response_class=HTMLResponse)
@@ -77,12 +79,22 @@ def dashboard(request: Request):
     student = students.current_student(request)
     if student is None:
         return RedirectResponse("/login", status_code=303)
-    page = build_dashboard(student, load_subjects(), load_questions(), students.now())
+    upcoming = next_paper(student)
+    bank = load_questions()
+    page = build_dashboard(student, load_subjects(), bank, students.now())
     subjects = subjects_with_counts()
     # study notes for the subject to work on next, if there are any
     notes = next((s["notes"] for s in subjects if page["focus"] and s["id"] == page["focus"]["id"]), [])
-    page = {"d": page, "subjects": subjects, "focus_note": notes[0] if notes else None}
+    page = {"d": page, "upcoming": upcoming, "subjects": subjects, "focus_note": notes[0] if notes else None}
     return templates.TemplateResponse(request, "dashboard.html", page, headers=PRIVATE)
+
+
+@router.get("/quick-quiz", response_class=HTMLResponse)
+def quick_quiz(request: Request):
+    if not students.current_student(request):
+        return RedirectResponse("/login?next=/quick-quiz", 303)
+    context = {"quick": options(load_questions()), "limit": LIMIT}
+    return templates.TemplateResponse(request, "quick_quiz.html", context, headers=PRIVATE)
 
 
 @router.get("/progress", response_class=HTMLResponse)

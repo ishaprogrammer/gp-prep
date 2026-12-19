@@ -10,27 +10,18 @@
 .kicker,.guide,.tip-from{font:700 .75rem/1.5 Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#a6efcf}
 .hero .kicker{margin:0 0 20px}
 .hero-actions .btn-light,.next-actions .btn-light{background:#bbf2d6;color:#0b3537;border-color:transparent}
-.play-card,.login-form,.q-card,.launch,.start-box{box-shadow:0 12px 36px #0926360c}
+.play-card,.login-form,.q-card,.start-box{box-shadow:0 12px 36px #0926360c}
 .play-card{box-shadow:0 22px 60px #001b2540}
 .login-main{background:var(--bg)}
 .login-form{background:var(--surface);border:1px solid var(--line);padding:clamp(20px,3vw,40px);border-radius:22px;max-width:470px}
 .login-form small{text-align:center;color:var(--muted);margin-top:12px}
-.launch{display:grid;grid-template-columns:1.15fr repeat(3,1fr);padding:22px;gap:14px;align-items:center;background:var(--band);color:white;border-radius:20px;margin:0 0 26px}
-.launch h2{font:700 1.7rem var(--serif);margin:6px 0;color:white}
-.launch p{font-size:.9rem;margin:0;color:#d5e9e5}
-.launch a{background:var(--surface);border-radius:13px;display:grid;gap:6px;text-decoration:none;color:var(--soft);font-size:.86rem;padding:16px;transition:transform .18s}
-.launch a:hover{transform:translateY(-3px)}
-.launch strong{color:var(--heading);display:flex;align-items:center;justify-content:space-between;font-size:1.15rem}
-.launch small{font-size:.8rem;color:var(--link);font-weight:600}
-.launch .icon{width:20px;height:20px}
 .guide{color:var(--link);margin:16px 0 10px;letter-spacing:.08em}
 .reading{height:4px;border-radius:8px;overflow:hidden;background:var(--track);margin-bottom:18px}
 .reading i{height:100%;display:block;background:var(--akt)}
 .practice .q-stem{line-height:1.73}
 .practice .q-ask{font:700 1.32rem/1.35 var(--serif)}
 .q-option:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:3px}
-@media(max-width:940px){.launch{grid-template-columns:repeat(3,1fr)}.launch>div{grid-column:1/-1}.launch h2{margin:0}.launch .kicker{display:none}}
-@media(max-width:680px){.launch{grid-template-columns:1fr;padding:16px;gap:10px}.launch a{grid-template-columns:1fr auto;padding:10px 14px;gap:3px 10px}.launch strong{grid-column:1;grid-row:1;font-size:1rem}.launch strong svg{display:none}.launch small{grid-column:2;grid-row:1}.launch a{display:flex;flex-wrap:wrap;justify-content:space-between}.launch strong{order:-2}.launch small{order:-1}.launch a span{width:100%}.hero{padding:36px 0 70px}.hero .beat{height:46px}.hero .kicker{margin-bottom:12px}.login-main{padding:24px 12px}.hero h1{font-size:clamp(2rem,9vw,3rem)}}
+@media(max-width:680px){.hero{padding:36px 0 70px}.hero .beat{height:46px}.hero .kicker{margin-bottom:12px}.login-main{padding:24px 12px}.hero h1{font-size:clamp(2rem,9vw,3rem)}}
 
 
 /* Keep the vignette and choices in view together on laptop screens. */
@@ -76,3 +67,4 @@
   .practice .q-card { padding: 10px 18px; }
   .practice .q-option { padding: 5px 10px; }
 }
+.upcoming { display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;background:var(--teal-soft);border:1px solid var(--teal-line);padding:14px 18px;border-radius:14px;margin-bottom:16px;color:var(--link);text-decoration:none; }

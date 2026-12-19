@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Custom exam | {{ site_name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/practice.css?v={{ asset_version() }}"><link rel="stylesheet" href="/static/css/exams.css?v={{ asset_version() }}">{% endblock %}
+{% block main %}
+<main class="wrap builder practice" id="attempt" data-remaining="{{ remaining }}" data-finished="{{ p.finished|int }}">
+<div class="paper-head"><a href="/exams#papers">← My papers</a>
+<div class="build-head"><h1 class="page-title">{{ "Exam review" if p.finished else "Custom exam" }}</h1>
+{% if p.finished %}<strong>Score · {{ p.score }}%</strong>{% else %}<strong id="countdown" role="timer"></strong>{% endif %}</div>
+<div class="paper-tools"><span role="status" id="status"></span>{% if not p.finished %}<button class="btn btn-ghost" id="finish">Submit exam</button>{% endif %}</div>
+</div><ol class="steps">{% for q in bank %}<li><button aria-label="Question {{ loop.index }}" data-step="{{ loop.index0 }}">{{ loop.index }}</button></li>{% endfor %}</ol>
+{% for q in bank %}
+{% set a=p.answers.get(q.id,{}) %}{% set picked=a.get('choices',[]) %}
+<article class="question" data-id="{{ q.id }}" data-seconds="{{ a.get('seconds',0) }}" data-max="{{ q.select }}" {% if not loop.first %}hidden{% endif %}>
+<div class="box split">
+<div><div class="q-meta"><b>{{ loop.index }} of {{ bank|length }} · {{ q.exam }}</b><span class="q-topic">{{ q.topic }}</span></div>
+{% for para in q.stem %}<p class="q-stem">{{ para }}</p>{% endfor %}
+<h2 class="q-ask" id="ask{{ loop.index }}">{{ q.question }}</h2></div>
+<div><div class="guide">{% if p.finished %}Your answer · {{ picked|join(', ') or 'Unanswered' }} &nbsp; / &nbsp; Correct · {{ q.correct|join(', ') }}{% else %}Select {{ q.select }} {{ 'answer' if q.select==1 else 'answers' }}{% endif %}</div>
+<div class="q-options" role="group" aria-labelledby="ask{{ loop.index }}">
+{% for key,option in q.options.items() %}
+<label class="q-option{% if p.finished %} done {{ 'right' if key in q.correct else 'wrong' if key in picked else '' }}{% endif %}">
+<input name="{{ q.id }}" type="{{ 'radio' if q.select==1 else 'checkbox' }}" value="{{ key }}" {% if key in picked %}checked{% endif %} {% if p.finished %}disabled{% endif %}>
+<span class="q-letter">{{ key }}</span><span class="q-text">{{ option }}{% if p.finished %}<span class="q-why">{{ q.explanations[key] }}</span>{% endif %}</span></label>
+{% endfor %}</div></div></div>
+{% if p.finished %}{% with note=note_for_topic(q.subject_id,q.topic) %}{% include "solution.html" %}{% endwith %}{% endif %}
+</article>
+{% endfor %}
+<div class="paper-tools"><button id="prev" class="btn btn-ghost">Previous</button><button id="next" class="btn btn-primary">Next question</button></div>
+<p id="error" role="alert" hidden></p>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/paper.js?v={{ asset_version() }}"></script>{% endblock %}

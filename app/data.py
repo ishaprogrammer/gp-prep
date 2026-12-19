@@ -4,6 +4,7 @@ import json
 import re
 
 from app.config import DATA_DIR
+from app.quick import options
 
 READING_SPEED = 200  # words a minute
 
@@ -41,8 +42,7 @@ def topic_slug(name: str) -> str:
 
 
 def count_by_exam(questions: list[dict]) -> dict:
-    akt = sum(q["exam"] == "AKT" for q in questions)
-    return {"akt": akt, "kfp": len(questions) - akt, "both": len(questions)}
+    return {key: item["count"] for key, item in options(questions).items()}
 
 
 def subjects_with_counts() -> list[dict]:

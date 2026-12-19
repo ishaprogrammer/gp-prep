@@ -4,9 +4,10 @@
 {# name, link, icon and whether this is the page on screen #}
 {% set pages = [
   ("Dashboard", "/dashboard", "dashboard", path == "/dashboard"),
+  ("Quick quiz", "/quick-quiz", "quiz", path == "/quick-quiz" or path.startswith("/practice/")),
+  ("Build an exam", "/exams", "exam", path.startswith("/exams")),
   ("Study notes", "/study", "study", path.startswith("/study")),
   ("Progress", "/progress", "progress", path == "/progress"),
-  ("Quick quiz", "/practice/all/both", "quiz", path.startswith("/practice/all/")),
 ] %}
 <!DOCTYPE html>
 <html lang="en-AU">
@@ -89,7 +90,7 @@
 
   {% if student %}
   <nav class="tab-bar" aria-label="Main pages">
-    {% for name, url, picture, on in pages %}<a href="{{ url }}"{% if on %} class="active" aria-current="page"{% endif %}>{{ icon(picture) }}{{ name }}</a>{% endfor %}
+    {% for name, url, picture, on in pages %}<a href="{{ url }}"{% if on %} class="active" aria-current="page"{% endif %}>{{ icon(picture) }}{{ {"dashboard":"Home","quiz":"Quick quiz","exam":"Exams","study":"Notes"}.get(picture,name) }}</a>{% endfor %}
   </nav>
   <dialog class="search" aria-label="Search topics and notes">
     <div class="search-top">

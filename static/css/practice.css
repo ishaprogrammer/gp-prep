@@ -47,7 +47,7 @@
 .q-options { display: grid; gap: 10px; }
 .q-option { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
 .q-option:hover { border-color: var(--ring); background: var(--teal-soft); }
-.q-option input { position: absolute; opacity: 0; }
+.q-option input { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); opacity: 0; }
 .q-letter { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--chip); font-size: 0.93rem; font-weight: 700; color: var(--heading); flex-shrink: 0; transition: background 0.15s ease, color 0.15s ease; }
 .q-text { flex: 1; padding-top: 1px; }
 .q-option:has(input:checked):not(.done) { border-color: var(--ring); background: var(--teal-soft); }

@@ -222,3 +222,5 @@ a.prep-item:hover .icon { transform: translateX(4px); }
   .quiz-table td:nth-child(6) { order: 5; font-size: 0.93rem; color: var(--muted); }
   .quiz-table td:nth-child(4), .quiz-table td:nth-child(7) { display: none; }
 }
+.dash-head .sample-note { margin-top: 4px; }
+.dash-head .btn .icon { width:18px; height:18px; }

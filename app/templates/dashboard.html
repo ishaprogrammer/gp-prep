@@ -17,19 +17,18 @@
   <main class="dash">
     <div class="wrap">
       <header class="dash-head">
-        <h1 class="page-title">{{ "Welcome" if d.empty else d.greeting }}, {{ student.name.split()[0] }}</h1>
-        {% if student.sample %}<p class="sample-note">Sample results for demonstration</p>{% endif %}
+        <div><h1 class="page-title">{{ "Welcome" if d.empty else d.greeting }}, {{ student.name.split()[0] }}</h1>
+        {% if student.sample %}<p class="sample-note">Sample results for demonstration</p>{% endif %}</div>
+        {% if d.focus %}<a class="btn btn-ghost" href="/quick-quiz">{{ icon('quiz') }} Start quick quiz</a>{% endif %}
       </header>
 
-      <section class="launch" aria-label="Demo quizzes">
-<div><span class="kicker">Practice session</span><h2>Choose a quiz</h2><p>Review the cost before you start.</p></div>
-{% set akt = subjects|sum(attribute="counts.akt") %}
-{% set kfp = subjects|sum(attribute="counts.kfp") %}
-{% for key,label,count,kind,cost in [('akt','AKT',akt,'single-answer question',akt*credit_cost.AKT),('kfp','KFP',kfp,'multiple-answer question',kfp*credit_cost.KFP),('both','Mixed quiz',akt+kfp,'question',akt*credit_cost.AKT+kfp*credit_cost.KFP)] if count %}
-<a href="/practice/all/{{ key }}"><strong>{{ label }} {{ icon('arrow') }}</strong><span>{{ 'All ' if key == 'both' else '' }}{{ count|plural(kind) }}</span><small>{{ cost|plural('demo credit') }}</small></a>
-{% endfor %}
-</section>
-<div class="dash-grid">
+      {% if upcoming %}
+      <a class="upcoming" href="{{ '/exams/' ~ upcoming.id if upcoming.end else '/exams#papers' }}">
+        <strong>{{ 'Resume exam' if upcoming.end else 'Scheduled exam' }} · {{ upcoming.plan.akt + upcoming.plan.kfp }} questions</strong>
+        <span>{{ 'Ends' if upcoming.end else 'Available from' }} {{ (upcoming.end or upcoming.plan.due)|sydney_time }} →</span>
+      </a>
+      {% endif %}
+      <div class="dash-grid">
         <section class="my-subjects" id="subjects" aria-labelledby="subjects-title">
           <div class="subjects-head">
             <h2 id="subjects-title">By subject</h2>
@@ -60,7 +59,7 @@
                 {% if subject.topics %}
                 <div class="subject-top">
                   <p>{% if p.questions %}{{ p.questions|plural("question") }} answered, average score {{ p.score }}%{% else %}{{ subject.topics|length }} topics{% endif %}</p>
-                  {{ question_link("whole-btn", "Practise all", "/practice/" ~ subject.id ~ "/", "", subject.counts) }}
+                  {{ question_link("whole-btn", "Practise subject", "/practice/" ~ subject.id ~ "/", "", subject.counts) }}
                 </div>
                 <ul class="topics">
                   {% for topic in subject.topics %}
@@ -91,8 +90,8 @@
             </div>
             {% else %}
             <h2 id="next-title">{{ "Start with a quick quiz" if d.empty else "Keep going with a quick quiz" }}</h2>
-            <p>{% if d.empty %}Answer {{ d.live_total|plural("mixed question") }}. Your scores and weak subjects will then appear here.{% else %}Answer {{ d.min_to_rank }} questions in a subject to see if it needs more work.{% endif %}</p>
-            <div class="next-actions"><a class="btn btn-light" href="/practice/all/both">Start quick quiz</a></div>
+            <p>{% if d.empty %}Choose a format and answer a few questions. Your scores and weak subjects will then appear here.{% else %}Answer {{ d.min_to_rank }} questions in a subject to see if it needs more work.{% endif %}</p>
+            <div class="next-actions"><a class="btn btn-light" href="/quick-quiz">Start quick quiz</a></div>
             {% endif %}
           </section>
 
@@ -128,11 +127,6 @@
               </details>
             </section>
 
-            <section aria-labelledby="prep-title">
-              <h2 id="prep-title">Exam prep</h2>
-              <a class="prep-item" href="/practice/all/both"><span><strong>Quick quiz</strong>{{ d.live_total|plural("question") }} from mixed subjects</span>{{ icon("arrow") }}</a>
-              <div class="prep-item off"><span><strong>Timed mock exam</strong>Full AKT or KFP paper, coming soon</span></div>
-            </section>
           </div>
         </aside>
       </div>

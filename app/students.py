@@ -8,7 +8,7 @@ same student dictionary. Usernames and passwords are in accounts.py.
 import json
 import secrets
 from datetime import date, datetime, time, timedelta
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from zoneinfo import ZoneInfo
 
 from fastapi import Request
 
@@ -19,10 +19,7 @@ COOKIE = "gp_session"
 MAX_SESSIONS = 500
 MAX_QUIZZES = 200
 
-try:
-    SYDNEY = ZoneInfo("Australia/Sydney")
-except ZoneInfoNotFoundError:  # Windows without time zone data: use the computer's own time
-    SYDNEY = None
+SYDNEY = ZoneInfo("Australia/Sydney")
 
 _sessions: dict[str, str] = {}  # cookie value -> username
 _students: dict[str, dict] = {}  # username -> student
@@ -66,6 +63,7 @@ def _sample_student() -> dict:
 def log_in(account: dict) -> str:
     """Start a session and return its cookie value. Answers from earlier logins are kept, credits start again."""
     student = _sample_student() if account["sample"] else _new_student()
+    student["username"] = account["username"]
     student["name"] = account["name"]
     earlier = _students.get(account["username"])
     if earlier:
