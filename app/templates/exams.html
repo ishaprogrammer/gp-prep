@@ -13,9 +13,9 @@
 <div class="line"><label>Paper size<select id="size"><option value="custom">Custom</option><option value="akt">AKT · 150 questions</option><option value="kfp">KFP · 70 questions</option></select></label><label>Time (minutes)<input type="number" id="minutes" value="10" min="1" max="1440" required></label></div>
 <div class="line"><label>AKT questions<input id="akt" type="number" value="2" min="0" max="500" required></label><label>KFP questions<input id="kfp" type="number" value="2" min="0" max="500" required></label></div>
 <div class="build-head"><h2>2. Set subject percentages</h2><button type="button" id="even">Split evenly</button></div>
-<p class="hint">Enter 0 to leave a subject out. Counts round to whole questions. Each case appears once.</p>
+<p class="hint">Choose 0% to leave a subject out. Counts round to whole questions. Each case appears once.</p>
 {% macro subject(s) %}
-<div class="weight" data-id="{{ s.id }}"><label for="w-{{ s.id }}">{{ s.name }}<small>Available · {{ s.AKT }} AKT / {{ s.KFP }} KFP</small></label><div><input type="number" id="w-{{ s.id }}" min="0" max="100" value="0" required> %</div><output>—</output></div>
+<div class="weight" data-id="{{ s.id }}"><label for="w-{{ s.id }}">{{ s.name }}<small>Available · {{ s.AKT }} AKT / {{ s.KFP }} KFP</small></label><div><select id="w-{{ s.id }}" class="pct">{% for v in range(0, 101, 5) %}<option value="{{ v }}">{{ v }}%</option>{% endfor %}</select></div><output>—</output></div>
 {% endmacro %}
 {% for s in subjects if s.AKT or s.KFP %}{{ subject(s) }}{% endfor %}
 <details><summary>Subjects awaiting questions</summary>{% for s in subjects if not s.AKT and not s.KFP %}{{ subject(s) }}{% endfor %}</details>

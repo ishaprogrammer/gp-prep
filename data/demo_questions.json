@@ -1,576 +1,2919 @@
 {
-  "note": "Demonstration questions written for GP Prep Australia. Patients are fictional. Not yet reviewed by a GP.",
-  "questions": [
+ "note": "Demonstration questions only. Each is a reworded version of an internal reference question (demo_source) and must be removed before launch (remove_before_launch). Patients are fictional. Not yet reviewed by a GP.",
+ "questions": [
+  {
+   "id": "DEMO-AKT-0001",
+   "exam": "AKT",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urology & Sexual Health",
+   "stem": [
+    "Liam Carter, a 15-year-old boy, is brought to your clinic by his father. He woke two hours ago with sudden, severe pain in his right testicle and has vomited twice since. He remembers a light knock to the groin at basketball training last night. He has no urinary symptoms or discharge.",
+    "Liam is afebrile and his observations are normal. The right testis is swollen and very tender. It sits higher than the left and lies horizontally. The cremasteric reflex is absent on the right."
+   ],
+   "question": "What is the MOST appropriate next step?",
+   "select": 1,
+   "options": {
+    "A": "Arrange a Doppler ultrasound today and review him with the result",
+    "B": "Collect a first-pass urine sample and start antibiotics",
+    "C": "Give pain relief and review him tomorrow if the pain has not settled",
+    "D": "Send him to the emergency department now for urgent surgical review",
+    "E": "Refer him to a urology outpatient clinic within the week"
+   },
+   "correct": [
+    "D"
+   ],
+   "explanations": {
+    "A": "An ultrasound can delay surgery, and a normal scan does not rule out torsion. Surgical review comes first.",
+    "B": "This would suit epididymo-orchitis. Sudden pain, vomiting and a high, horizontal testis point to torsion instead.",
+    "C": "Waiting risks losing the testis. A minor knock should not reassure you when the examination suggests torsion.",
+    "D": "This is testicular torsion until proven otherwise. The testis is most likely to be saved when torsion is treated within 4 to 6 hours.",
+    "E": "Torsion is a surgical emergency measured in hours, so an outpatient referral is far too slow."
+   },
+   "key_point": "Sudden testicular pain with vomiting and a high or horizontal testis is torsion until proven otherwise. Do not let tests delay surgical review.",
+   "sources": [
     {
-      "id": "DEMO-AKT-0001",
-      "exam": "AKT",
-      "subject_id": "urology-sexual-travel",
-      "topic": "Urology & Sexual Health",
-      "stem": [
-        "Liam Carter, a 15-year-old boy, is brought to your clinic by his father. He woke two hours ago with sudden, severe pain in his right testicle and has vomited twice since. He remembers a light knock to the groin at basketball training last night. He has no urinary symptoms or discharge.",
-        "Liam is afebrile and his observations are normal. The right testis is swollen and very tender. It sits higher than the left and lies horizontally. The cremasteric reflex is absent on the right."
-      ],
-      "question": "What is the MOST appropriate next step?",
-      "select": 1,
-      "options": {
-        "A": "Arrange a Doppler ultrasound today and review him with the result",
-        "B": "Collect a first-pass urine sample and start antibiotics",
-        "C": "Give pain relief and review him tomorrow if the pain has not settled",
-        "D": "Send him to the emergency department now for urgent surgical review",
-        "E": "Refer him to a urology outpatient clinic within the week"
-      },
-      "correct": [
-        "D"
-      ],
-      "explanations": {
-        "A": "An ultrasound can delay surgery, and a normal scan does not rule out torsion. Surgical review comes first.",
-        "B": "This would suit epididymo-orchitis. Sudden pain, vomiting and a high, horizontal testis point to torsion instead.",
-        "C": "Waiting risks losing the testis. A minor knock should not reassure you when the examination suggests torsion.",
-        "D": "This is testicular torsion until proven otherwise. The testis is most likely to be saved when torsion is treated within 4 to 6 hours.",
-        "E": "Torsion is a surgical emergency measured in hours, so an outpatient referral is far too slow."
-      },
-      "key_point": "Sudden testicular pain with vomiting and a high or horizontal testis is torsion until proven otherwise. Do not let tests delay surgical review.",
-      "sources": [
-        {
-          "title": "Acute scrotal pain or swelling",
-          "publisher": "The Royal Children's Hospital Melbourne",
-          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_scrotal_pain_or_swelling/"
-        }
-      ],
-      "clues": [
-        {
-          "text": "sudden, severe pain",
-          "meaning": "Torsion usually starts suddenly and the pain is severe."
-        },
-        {
-          "text": "vomited twice",
-          "meaning": "About 90% of boys with torsion have nausea or vomiting. It is uncommon in epididymo-orchitis."
-        },
-        {
-          "text": "a light knock to the groin",
-          "meaning": "A distractor. A minor knock does not explain a high, horizontal testis."
-        },
-        {
-          "text": "no urinary symptoms or discharge",
-          "meaning": "This makes epididymo-orchitis less likely."
-        },
-        {
-          "text": "sits higher than the left and lies horizontally",
-          "meaning": "The testis can ride high or lie on its side when the cord is twisted."
-        },
-        {
-          "text": "cremasteric reflex is absent",
-          "meaning": "Usually absent in torsion and usually present in the other causes."
-        }
-      ],
-      "case_study": {
-        "title": "Acute scrotal pain: is it torsion?",
-        "sections": [
-          {
-            "heading": "What is happening",
-            "paragraphs": [
-              "Liam's spermatic cord has twisted, and the testis is losing its blood supply. Time decides the outcome. When torsion is treated within 4 to 6 hours, 80 to 100% of testes survive.",
-              "His pain began two hours ago. He can still keep this testis, but only if he leaves your clinic for surgical review now."
-            ]
-          },
-          {
-            "heading": "Telling the causes apart",
-            "table": {
-              "columns": [
-                "",
-                "Testicular torsion",
-                "Torsion of the appendix testis",
-                "Epididymo-orchitis"
-              ],
-              "highlight_column": 1,
-              "rows": [
-                [
-                  "Usual age",
-                  "Around puberty",
-                  "7 to 12 years",
-                  "Under 2, or after puberty"
-                ],
-                [
-                  "Pain",
-                  "Severe, usually sudden",
-                  "Usually sudden, little at rest",
-                  "Sudden or gradual"
-                ],
-                [
-                  "Vomiting",
-                  "Common",
-                  "Uncommon",
-                  "Uncommon"
-                ],
-                [
-                  "Fever",
-                  "Unusual",
-                  "Unusual",
-                  "Common"
-                ],
-                [
-                  "Dysuria or discharge",
-                  "No",
-                  "No",
-                  "Common"
-                ],
-                [
-                  "Cremasteric reflex",
-                  "Usually absent",
-                  "Usually present",
-                  "Usually present"
-                ]
-              ]
-            }
-          },
-          {
-            "heading": "What to do in your clinic",
-            "list": [
-              "Arrange urgent surgical review, even if you are not certain. Torsion only has to be possible.",
-              "Keep him fasted until the surgeon has seen him.",
-              "Give enough pain relief.",
-              "Do not wait for blood tests or an ultrasound. Scans have been negative in boys who did have torsion."
-            ]
-          },
-          {
-            "heading": "If he had come in late",
-            "paragraphs": [
-              "Fewer testes survive after a long delay, but the answer does not change. Still ask for an urgent surgical opinion."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "DEMO-KFP-0001",
-      "exam": "KFP",
-      "subject_id": "urology-sexual-travel",
-      "topic": "Urinary Disorders",
-      "stem": [
-        "George Papadakis, a 66-year-old retired bus driver, has had a slow urine stream, hesitancy and dribbling after passing urine for eight months. He also gets up two or three times a night to pass urine. He drinks four coffees a day, two glasses of wine with dinner and a large mug of tea before bed.",
-        "He has no pain, blood in the urine or weight loss, and takes no regular medicines. His bladder is not palpable. His prostate is smooth, mildly enlarged and non-tender. Urinalysis and kidney function are normal. George would like to try managing his symptoms without medicines first."
-      ],
-      "question": "What self-management advice is MOST appropriate for George? Select THREE (3) options.",
-      "select": 3,
-      "options": {
-        "A": "Avoid drinking any fluids after midday",
-        "B": "Cut back on coffee and alcohol",
-        "C": "Strain to push out the last of the urine",
-        "D": "Go to the toilet every hour, even without the urge",
-        "E": "Pass urine, wait a few minutes, then try again",
-        "F": "Swap coffee for energy drinks",
-        "G": "Drink less in the evening",
-        "H": "Hold on until the bladder is painful",
-        "I": "Keep total fluids under 500 mL a day"
-      },
-      "correct": [
-        "B",
-        "E",
-        "G"
-      ],
-      "explanations": {
-        "A": "Too strict. He needs a sensible daily fluid intake, with less in the evening.",
-        "B": "Caffeine and alcohol can make urinary symptoms worse. Decaffeinated drinks and less alcohol, especially in the evening, can help.",
-        "C": "Straining is not part of the recommended advice. Double voiding is a better way to empty the bladder.",
-        "D": "Going 'just in case' works against bladder retraining, which aims to slowly lengthen the time between visits.",
-        "E": "This is double voiding. It is recommended to help with dribbling after passing urine.",
-        "F": "Energy drinks also contain caffeine, so this does not solve the problem.",
-        "G": "Drinking less in the evening is recommended to reduce getting up at night.",
-        "H": "Bladder retraining increases the time between visits gradually. It does not mean holding on until it hurts.",
-        "I": "This is unsafe advice. He should drink an appropriate amount through the day."
-      },
-      "key_point": "For men with uncomplicated urinary symptoms, start with simple changes: less caffeine and alcohol, less fluid in the evening, double voiding and bladder retraining.",
-      "sources": [
-        {
-          "title": "Self-management for lower urinary tract symptoms (HANDI)",
-          "publisher": "RACGP",
-          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/conditions/luts/self-management-for-lower-urinary-tract-symptoms"
-        },
-        {
-          "title": "Benign prostatic hypertrophy",
-          "publisher": "healthdirect",
-          "url": "https://www.healthdirect.gov.au/conditions/male-health/benign-prostate-hypertrophy"
-        },
-        {
-          "title": "Nocturia: going to the toilet at night",
-          "publisher": "Continence Health Australia",
-          "url": "https://www.continence.org.au/about-incontinence/urinary-incontinence/nocturia/"
-        }
-      ],
-      "clues": [
-        {
-          "text": "a slow urine stream, hesitancy",
-          "meaning": "Voiding symptoms. With a mildly enlarged prostate, they fit benign prostatic enlargement."
-        },
-        {
-          "text": "dribbling after passing urine",
-          "meaning": "Double voiding is the advice aimed at this symptom."
-        },
-        {
-          "text": "gets up two or three times a night",
-          "meaning": "Nocturia. Ask what he drinks in the evening."
-        },
-        {
-          "text": "four coffees a day, two glasses of wine with dinner",
-          "meaning": "Caffeine and alcohol can irritate the bladder."
-        },
-        {
-          "text": "a large mug of tea before bed",
-          "meaning": "More fluid and more caffeine, just before he sleeps."
-        },
-        {
-          "text": "no pain, blood in the urine or weight loss",
-          "meaning": "No warning signs, so there is time to try simple changes."
-        },
-        {
-          "text": "without medicines first",
-          "meaning": "His choice matters, and it is a safe one here."
-        }
-      ],
-      "case_study": {
-        "title": "Urinary symptoms in an older man: start with habits",
-        "sections": [
-          {
-            "heading": "What is happening",
-            "paragraphs": [
-              "As the prostate grows, it can narrow the urethra and slow the stream. That is only half of George's story. His coffee, wine and bedtime tea are adding to the problem, and he can change those today."
-            ]
-          },
-          {
-            "heading": "Match the advice to the symptom",
-            "table": {
-              "columns": [
-                "Symptom",
-                "What to suggest",
-                "Why it helps"
-              ],
-              "rows": [
-                [
-                  "Getting up at night",
-                  "Stop drinking about 2 hours before bed",
-                  "Less urine to pass overnight"
-                ],
-                [
-                  "Dribbling, or not feeling empty",
-                  "Double voiding: pass urine, wait a moment, relax and try again",
-                  "Helps to empty the bladder"
-                ],
-                [
-                  "Going often or urgently",
-                  "Less caffeine and alcohol, and bladder training",
-                  "Less irritation, and longer gaps between visits"
-                ]
-              ]
-            }
-          },
-          {
-            "heading": "The common mistake",
-            "paragraphs": [
-              "Do not tell him to drink very little all day. Cutting daytime fluids can cause dehydration, constipation and more urgency. Move his fluids earlier in the day instead.",
-              "That is why \"Avoid any fluids after midday\" and \"Under 500 mL a day\" are wrong, while \"Drink less in the evening\" is right."
-            ]
-          },
-          {
-            "heading": "Before he leaves",
-            "list": [
-              "Review his medicines, including any from the pharmacy, as some can make symptoms worse.",
-              "Ask about constipation and treat it.",
-              "Ask him to come back promptly if he sees blood in his urine, has pain or cannot pass urine.",
-              "If symptoms still bother him, talk about prescription medicines and their side effects, such as low blood pressure."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "DEMO-AKT-0002",
-      "exam": "AKT",
-      "subject_id": "neurology",
-      "topic": "Neurology A",
-      "stem": [
-        "Margaret Doyle, a 63-year-old librarian, has had short spells of spinning for three days. Each one lasts less than 30 seconds. They come on when she rolls over in bed or looks up at a high shelf, and she feels well in between. She has no hearing loss, ringing in the ears, headache, weakness or trouble speaking.",
-        "Her neurological examination and walking are normal, and she has no neck problems. The Dix-Hallpike test on the right brings on her vertigo after a few seconds, with brief rotational nystagmus."
-      ],
-      "question": "What is the MOST appropriate management?",
-      "select": 1,
-      "options": {
-        "A": "Regular prochlorperazine for two weeks",
-        "B": "Urgent CT scan of the brain",
-        "C": "The Epley manoeuvre",
-        "D": "A course of oral prednisolone",
-        "E": "Hearing tests before any treatment"
-      },
-      "correct": [
-        "C"
-      ],
-      "explanations": {
-        "A": "Medicine may ease nausea, but it does not move the loose crystals in the inner ear that cause the vertigo.",
-        "B": "Short, position-related attacks with a normal neurological examination and a typical Dix-Hallpike test do not suggest a central cause.",
-        "C": "This is benign paroxysmal positional vertigo (BPPV). The Epley manoeuvre moves the loose crystals out of the semicircular canal and can be done in the clinic.",
-        "D": "Steroids do not treat BPPV, which is a mechanical problem and not an inflammatory one.",
-        "E": "She has no hearing symptoms, and the Dix-Hallpike test has already supported the diagnosis. Treatment should not wait."
-      },
-      "key_point": "Vertigo lasting seconds and set off by head movement suggests BPPV. Confirm it with the Dix-Hallpike test and treat it with the Epley manoeuvre.",
-      "sources": [
-        {
-          "title": "The Epley manoeuvre: vertigo (HANDI)",
-          "publisher": "RACGP",
-          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/handi-interventions/procedures/the-epley-manoeuvre-vertigo"
-        },
-        {
-          "title": "Vertigo, Australian Family Physician, April 2016",
-          "publisher": "RACGP",
-          "url": "https://www.racgp.org.au/FSDEDEV/media/documents/Publications/AFP-April-2016-Clinical-Dommaraju-Vertigo.pdf"
-        },
-        {
-          "title": "Dealing with dizziness",
-          "publisher": "Australian Prescriber",
-          "url": "https://australianprescriber.tg.org.au/articles/dealing-with-dizziness.html"
-        },
-        {
-          "title": "Benign paroxysmal positional vertigo (BPPV)",
-          "publisher": "Better Health Channel",
-          "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/benign-paroxysmal-positional-vertigo-bppv"
-        }
-      ],
-      "clues": [
-        {
-          "text": "lasts less than 30 seconds",
-          "meaning": "Attacks of under a minute point to BPPV."
-        },
-        {
-          "text": "rolls over in bed or looks up at a high shelf",
-          "meaning": "Both are classic triggers. The head is changing position."
-        },
-        {
-          "text": "no hearing loss, ringing in the ears",
-          "meaning": "This makes Ménière's syndrome less likely."
-        },
-        {
-          "text": "neurological examination and walking are normal",
-          "meaning": "Nothing here suggests a problem in the brainstem or cerebellum."
-        },
-        {
-          "text": "brings on her vertigo after a few seconds, with brief rotational nystagmus",
-          "meaning": "A short delay, then vertigo with nystagmus, is the typical positive test."
-        }
-      ],
-      "case_study": {
-        "title": "Vertigo: use the clock first",
-        "sections": [
-          {
-            "heading": "What is happening",
-            "paragraphs": [
-              "Tiny calcium crystals have come loose inside Margaret's inner ear and moved into a semicircular canal. When her head moves, the crystals move too, and her brain is told that she is spinning.",
-              "This is a mechanical problem, so it needs a mechanical treatment."
-            ]
-          },
-          {
-            "heading": "How long does each attack last?",
-            "table": {
-              "columns": [
-                "Attack lasts",
-                "Think of",
-                "What helps you decide"
-              ],
-              "highlight_row": 0,
-              "rows": [
-                [
-                  "Less than 1 minute",
-                  "BPPV",
-                  "Set off by head position, with a positive Dix-Hallpike test"
-                ],
-                [
-                  "Minutes",
-                  "Transient ischaemic attack",
-                  "Other neurological symptoms and vascular risk"
-                ],
-                [
-                  "Minutes to hours",
-                  "Migraine or Ménière's syndrome",
-                  "Migraine features, or hearing loss and tinnitus"
-                ],
-                [
-                  "More than 24 hours",
-                  "Vestibular neuritis or posterior circulation stroke",
-                  "The head impulse test is positive in neuritis and negative in a cerebellar infarct"
-                ]
-              ]
-            }
-          },
-          {
-            "heading": "Why the Epley manoeuvre wins",
-            "paragraphs": [
-              "Moving the crystals back works for 80 to 90% of patients after one manoeuvre. Without treatment, only about half recover over six weeks.",
-              "Prochlorperazine can settle nausea for a short time. It does not move the crystals, and longer use may slow the balance system's own recovery."
-            ]
-          },
-          {
-            "heading": "When to think again",
-            "list": [
-              "The nystagmus is purely vertical, or changes direction when she looks the other way.",
-              "There are new neurological signs.",
-              "The vertigo is constant and does not come in short attacks.",
-              "BPPV often comes back, so ask her to return if it does."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "DEMO-KFP-0002",
-      "exam": "KFP",
-      "subject_id": "neurology",
-      "topic": "Neurology B",
-      "stem": [
-        "Aisha Rahman, a 15-year-old student, comes in with her mother. For five months she has had about three headaches a month. They are throbbing, on one side, and come with nausea and sensitivity to light. Each lasts most of the day, and she has to lie down in a dark room.",
-        "It is exam term. Aisha sleeps about five hours on school nights, often skips breakfast and drinks very little water at school. Ibuprofen helps when she takes it early. Her blood pressure, neurological examination and fundoscopy are normal. You diagnose migraine without aura."
-      ],
-      "question": "What non-medicine advice would you give to help reduce her migraines? Select FOUR (4) options.",
-      "select": 4,
-      "options": {
-        "A": "Keep a headache diary",
-        "B": "Stop all sport until the headaches settle",
-        "C": "Eat regular meals, including breakfast",
-        "D": "Use screens late at night to unwind",
-        "E": "Keep regular sleep hours and get enough sleep",
-        "F": "Cut out all dairy and gluten",
-        "G": "Drink enough water through the day",
-        "H": "Have an energy drink when she feels tired",
-        "I": "Stay home from school until exams are over",
-        "J": "Wait until the pain is severe before resting"
-      },
-      "correct": [
-        "A",
-        "C",
-        "E",
-        "G"
-      ],
-      "explanations": {
-        "A": "A diary helps to find her triggers and shows whether the changes are working.",
-        "B": "A healthy exercise pattern is encouraged. There is no reason to stop all sport.",
-        "C": "Skipped meals are a common migraine trigger, and Aisha often misses breakfast.",
-        "D": "Late screens are likely to cut into her sleep, and poor sleep is already a likely trigger.",
-        "E": "Poor sleep is a common trigger. Good sleep habits are part of first-line advice.",
-        "F": "Nothing in her history points to these foods. Broad diet restrictions are not routine advice.",
-        "G": "Staying well hydrated is part of the general advice for young people with migraine.",
-        "H": "Caffeine can trigger migraine, and it would also make her sleep worse.",
-        "I": "Missing school does not treat migraine and may add to her stress.",
-        "J": "Early rest in a quiet, dark room helps during an attack. Waiting does not prevent migraines."
-      },
-      "key_point": "Regular sleep, meals, fluids and exercise are the base of migraine care in young people. A headache diary helps to find triggers and track progress.",
-      "sources": [
-        {
-          "title": "Headache",
-          "publisher": "The Royal Children's Hospital Melbourne",
-          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Headache/"
-        },
-        {
-          "title": "Migraine management",
-          "publisher": "Australian Prescriber",
-          "url": "https://australianprescriber.tg.org.au/articles/migraine-management.html"
-        }
-      ],
-      "clues": [
-        {
-          "text": "throbbing, on one side, and come with nausea and sensitivity to light",
-          "meaning": "The typical pattern of migraine."
-        },
-        {
-          "text": "she has to lie down in a dark room",
-          "meaning": "Normal activity makes migraine worse. Tension-type headache does not usually stop activity."
-        },
-        {
-          "text": "sleeps about five hours on school nights",
-          "meaning": "Poor sleep is a common trigger."
-        },
-        {
-          "text": "often skips breakfast",
-          "meaning": "Skipped meals are another common trigger."
-        },
-        {
-          "text": "drinks very little water",
-          "meaning": "Good hydration is part of first-line advice."
-        },
-        {
-          "text": "Ibuprofen helps when she takes it early",
-          "meaning": "Keep this, but count the days she uses it."
-        },
-        {
-          "text": "neurological examination and fundoscopy are normal",
-          "meaning": "No red flags, so she does not need a scan."
-        }
-      ],
-      "case_study": {
-        "title": "Teenage migraine: the treatment is in the history",
-        "sections": [
-          {
-            "heading": "What is happening",
-            "paragraphs": [
-              "Aisha's history gives you the diagnosis and most of the plan. Exam stress, short sleep, missed breakfasts and too little water have all arrived in the same term. Each one can be changed without a prescription."
-            ]
-          },
-          {
-            "heading": "Migraine or tension-type headache?",
-            "table": {
-              "columns": [
-                "",
-                "Migraine",
-                "Tension-type"
-              ],
-              "highlight_column": 1,
-              "rows": [
-                [
-                  "Where",
-                  "One side or both",
-                  "Both sides"
-                ],
-                [
-                  "Feels like",
-                  "Throbbing",
-                  "Pressing or tight"
-                ],
-                [
-                  "How bad",
-                  "Moderate to severe",
-                  "Mild to moderate"
-                ],
-                [
-                  "Normal activity",
-                  "Makes it worse",
-                  "Does not make it worse"
-                ],
-                [
-                  "Other symptoms",
-                  "Nausea, vomiting, dislike of light or sound",
-                  "None"
-                ],
-                [
-                  "How long",
-                  "Up to 72 hours in teenagers",
-                  "Hours to days"
-                ]
-              ]
-            }
-          },
-          {
-            "heading": "Her plan",
-            "list": [
-              "Choose one or two habits to start with, such as breakfast and a set bedtime.",
-              "Use a headache diary or app to see which changes work.",
-              "Treat attacks early, then rest in a quiet, dark room.",
-              "Use simple pain relief on fewer than 15 days a month, to avoid medication overuse headache.",
-              "Ask about exam stress and offer support."
-            ]
-          },
-          {
-            "heading": "When to think again",
-            "paragraphs": [
-              "Look for a secondary cause if the headache wakes her from sleep, comes early in the morning, starts suddenly and severely, gets worse with coughing or bending, or keeps progressing. New neurological signs or papilloedema also need urgent attention."
-            ]
-          }
-        ]
-      }
+     "title": "Acute scrotal pain or swelling",
+     "publisher": "The Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_scrotal_pain_or_swelling/"
     }
-  ]
+   ],
+   "clues": [
+    {
+     "text": "sudden, severe pain",
+     "meaning": "Torsion usually starts suddenly and the pain is severe."
+    },
+    {
+     "text": "vomited twice",
+     "meaning": "About 90% of boys with torsion have nausea or vomiting. It is uncommon in epididymo-orchitis."
+    },
+    {
+     "text": "a light knock to the groin",
+     "meaning": "A distractor. A minor knock does not explain a high, horizontal testis."
+    },
+    {
+     "text": "no urinary symptoms or discharge",
+     "meaning": "This makes epididymo-orchitis less likely."
+    },
+    {
+     "text": "sits higher than the left and lies horizontally",
+     "meaning": "The testis can ride high or lie on its side when the cord is twisted."
+    },
+    {
+     "text": "cremasteric reflex is absent",
+     "meaning": "Usually absent in torsion and usually present in the other causes."
+    }
+   ],
+   "case_study": {
+    "title": "Acute scrotal pain: is it torsion?",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Liam's spermatic cord has twisted, and the testis is losing its blood supply. Time decides the outcome. When torsion is treated within 4 to 6 hours, 80 to 100% of testes survive.",
+       "His pain began two hours ago. He can still keep this testis, but only if he leaves your clinic for surgical review now."
+      ]
+     },
+     {
+      "heading": "Telling the causes apart",
+      "table": {
+       "columns": [
+        "",
+        "Testicular torsion",
+        "Torsion of the appendix testis",
+        "Epididymo-orchitis"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Usual age",
+         "Around puberty",
+         "7 to 12 years",
+         "Under 2, or after puberty"
+        ],
+        [
+         "Pain",
+         "Severe, usually sudden",
+         "Usually sudden, little at rest",
+         "Sudden or gradual"
+        ],
+        [
+         "Vomiting",
+         "Common",
+         "Uncommon",
+         "Uncommon"
+        ],
+        [
+         "Fever",
+         "Unusual",
+         "Unusual",
+         "Common"
+        ],
+        [
+         "Dysuria or discharge",
+         "No",
+         "No",
+         "Common"
+        ],
+        [
+         "Cremasteric reflex",
+         "Usually absent",
+         "Usually present",
+         "Usually present"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "What to do in your clinic",
+      "list": [
+       "Arrange urgent surgical review, even if you are not certain. Torsion only has to be possible.",
+       "Keep him fasted until the surgeon has seen him.",
+       "Give enough pain relief.",
+       "Do not wait for blood tests or an ultrasound. Scans have been negative in boys who did have torsion."
+      ]
+     },
+     {
+      "heading": "If he had come in late",
+      "paragraphs": [
+       "Fewer testes survive after a long delay, but the answer does not change. Still ask for an urgent surgical opinion."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0048",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0003",
+   "exam": "AKT",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Sexual Difficulties & Infertility",
+   "stem": [
+    "Rohan Pillai, a 62-year-old forklift driver, asks for a prescription to help with his erections. Erections have been a problem for him for about 4 years. Over the last 3 months he has also stopped waking with morning erections. He says the problem is causing tension with his wife.",
+    "He has type 2 diabetes, treated with metformin 1 g twice daily and sitagliptin 100 mg once daily. He gets angina when he walks uphill and uses a glyceryl trinitrate spray under the tongue when it happens.",
+    "A cousin told him about alprostadil injections into the penis. He is worried they could cause a prolonged, painful erection, so he does not want to try them. His workmates have told him about a 'blue pill' that works well, and he asks if he can have it."
+   ],
+   "question": "Which advice is MOST appropriate for Rohan today?",
+   "select": 1,
+   "options": {
+    "A": "He should have counselling first, as psychological therapy is the first-line treatment",
+    "B": "Sildenafil causes priapism about as often as penile injections do",
+    "C": "Sildenafil is ruled out because he has ischaemic heart disease",
+    "D": "Sildenafil must not be used because he uses glyceryl trinitrate",
+    "E": "He can take sildenafil every day if he is able to walk 20 steps"
+   },
+   "correct": [
+    "D"
+   ],
+   "explanations": {
+    "A": "His diabetes and the loss of morning erections point to a physical cause. A tablet is first-line unless something rules it out, and counselling can be offered alongside.",
+    "B": "Penile injections carry a much higher risk of priapism than tablets such as sildenafil.",
+    "C": "Stable coronary heart disease on its own does not rule out sildenafil. His fitness for sexual activity should still be checked.",
+    "D": "Sildenafil and nitrates both widen blood vessels. Taken together they can cause a sudden, life-threatening fall in blood pressure, so the combination is never allowed.",
+    "E": "Walking 20 steps is far too low a bar. Sex needs about 4 METs, roughly climbing 2 flights of stairs briskly without chest pain or breathlessness."
+   },
+   "key_point": "Never give a PDE5 inhibitor such as sildenafil to a man who uses any nitrate, even a glyceryl trinitrate spray taken only now and then. Together they can cause dangerous hypotension.",
+   "sources": [
+    {
+     "title": "Erectile dysfunction: causes, assessment and management options",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/erectile-dysfunction-causes-assessment-and-management-options.html"
+    },
+    {
+     "title": "Much more than prescribing a pill: assessment and treatment of erectile dysfunction by the general practitioner, Australian Family Physician, September 2017",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/getattachment/4cef4bea-d36a-4fc8-bcf8-1065f9d2c425/Much-more-than-prescribing-a-pill.aspx"
+    }
+   ],
+   "clues": [
+    {
+     "text": "stopped waking with morning erections",
+     "meaning": "Losing morning erections points to a physical cause, not a purely psychological one."
+    },
+    {
+     "text": "causing tension with his wife",
+     "meaning": "Offer support for the relationship as well as treatment."
+    },
+    {
+     "text": "He has type 2 diabetes",
+     "meaning": "Diabetes damages blood vessels and nerves and is a common cause of erectile dysfunction."
+    },
+    {
+     "text": "gets angina when he walks uphill",
+     "meaning": "Stable angina on exertion. Check his fitness for sex, but this alone does not rule out a tablet."
+    },
+    {
+     "text": "a glyceryl trinitrate spray under the tongue",
+     "meaning": "Any nitrate, even one used only when needed, rules out sildenafil."
+    },
+    {
+     "text": "prolonged, painful erection",
+     "meaning": "Priapism is a real risk with injections and much less likely with tablets."
+    }
+   ],
+   "case_study": {
+    "title": "Erectile dysfunction: check the medicine list first",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Rohan has diabetes, angina and no morning erections. Together these point to a physical cause, most likely damage to small blood vessels. In most men a PDE5 inhibitor such as sildenafil would be the first treatment.",
+       "His glyceryl trinitrate spray changes the plan. Both drugs relax blood vessels, and together they can drop the blood pressure far enough to cause collapse, heart attack or death. It does not matter how rarely he uses the spray."
+      ]
+     },
+     {
+      "heading": "Treatment options for Rohan",
+      "table": {
+       "columns": [
+        "Treatment",
+        "Usual place",
+        "For Rohan"
+       ],
+       "highlight_row": 0,
+       "rows": [
+        [
+         "PDE5 inhibitor, such as sildenafil or tadalafil",
+         "First line for most men",
+         "Not while he uses any nitrate"
+        ],
+        [
+         "Penile injection, such as alprostadil",
+         "Second line, often with a urologist",
+         "Possible, with teaching and a plan for priapism"
+        ],
+        [
+         "Vacuum erection device",
+         "Second line",
+         "Possible, with no drug interactions"
+        ],
+        [
+         "Counselling, alone or as a couple",
+         "Alongside any physical treatment",
+         "Helpful for the strain at home"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Before any treatment",
+      "list": [
+       "Ask about every nitrate, including amyl nitrite ('poppers').",
+       "Check that he can manage about 4 METs of activity without symptoms.",
+       "Check HbA1c, lipids and a morning testosterone level.",
+       "Treat erectile dysfunction as a warning sign of vascular disease and review his heart risk."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Angina at rest, with sex or getting worse needs urgent heart review first.",
+       "A man who has taken a PDE5 inhibitor must not be given a nitrate for chest pain. Tell the ambulance or emergency team what he took and when.",
+       "An erection lasting more than 4 hours needs the emergency department now.",
+       "If first-line options are not possible or do not work, refer to a urologist or sexual health physician."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0233",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0004",
+   "exam": "AKT",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urology & Sexual Health",
+   "stem": [
+    "Malcolm Hendry, a 64-year-old land surveyor, asks to be tested for prostate cancer because a neighbour was diagnosed last month. He has no urinary symptoms and feels well. No one in his family has had prostate cancer, and you expect him to live well beyond another 7 years.",
+    "You discuss the possible benefits and harms of PSA testing, and he decides to go ahead. A week later he returns for the result. His PSA is 4.3 µg/L (reference range below 3.0 µg/L)."
+   ],
+   "question": "What is the MOST appropriate next step?",
+   "select": 1,
+   "options": {
+    "A": "Request a multiparametric MRI of the prostate now",
+    "B": "Reassure him that this level is normal for his age",
+    "C": "Arrange an urgent surgical opinion from a urologist",
+    "D": "Plan the next PSA in 2 years, the usual interval for a normal result",
+    "E": "Do a digital rectal examination before deciding anything further",
+    "F": "Repeat the PSA, with a free-to-total PSA ratio, in 6 weeks",
+    "G": "Arrange an ultrasound of the prostate through the rectum",
+    "H": "Repeat the PSA in the next few days to confirm it",
+    "I": "Make a routine referral to a urologist now",
+    "J": "Reassure him and review only if urinary symptoms appear"
+   },
+   "correct": [
+    "F"
+   ],
+   "explanations": {
+    "A": "Too early after one unconfirmed result. A Medicare-rebated prostate MRI is requested by a specialist, usually once a raised PSA has been confirmed.",
+    "B": "Age-based ranges are no longer used. Any level above 3.0 µg/L counts as raised and needs a repeat test.",
+    "C": "A mildly raised PSA in a well man with no red flags is not urgent.",
+    "D": "The 2-year interval is for a PSA of 3.0 µg/L or less. His result is raised.",
+    "E": "A rectal examination is not a routine part of PSA testing in general practice. It adds little and is not the next step here.",
+    "F": "PSA can rise for a short time and settle, and lab results vary. Repeating it within 1 to 3 months, with a free-to-total ratio, shows whether the rise is real before any referral.",
+    "G": "Ultrasound is not used to decide who needs a biopsy. MRI has taken over that role.",
+    "H": "The right test, but too soon. A short-lived rise needs some weeks to settle.",
+    "I": "Too early. Referral follows a PSA that is still raised on the repeat test.",
+    "J": "Early prostate cancer rarely causes symptoms. Waiting for them defeats the purpose of the test he chose."
+   },
+   "key_point": "A first PSA above 3.0 µg/L in a well man should be repeated, ideally with a free-to-total ratio, within 1 to 3 months. Refer him only if it stays raised.",
+   "sources": [
+    {
+     "title": "Prostate-specific antigen testing for prostate cancer: Time to reconsider the approach to screening",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/ajgp/2023/march/prostate-specific-antigen-psa-testing-for-prostate"
+    },
+    {
+     "title": "About the Red Book (Guidelines for preventive activities in general practice)",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/preventive-activities-in-general-practice/about-the-red-book"
+    }
+   ],
+   "clues": [
+    {
+     "text": "He has no urinary symptoms and feels well",
+     "meaning": "This is testing in a well man, not a work-up of symptoms, so nothing is urgent."
+    },
+    {
+     "text": "No one in his family has had prostate cancer",
+     "meaning": "He is at average risk, so the standard pathway applies."
+    },
+    {
+     "text": "live well beyond another 7 years",
+     "meaning": "He is likely to live long enough to benefit from early detection."
+    },
+    {
+     "text": "he decides to go ahead",
+     "meaning": "He made an informed choice, so the result needs a clear plan."
+    },
+    {
+     "text": "4.3 µg/L (reference range below 3.0 µg/L)",
+     "meaning": "One mildly raised result. Confirm it before anything else."
+    }
+   ],
+   "case_study": {
+    "title": "A raised PSA: confirm it before you refer",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "A man's PSA can vary by around 15% from one day to the next. Ejaculation, a urinary infection or lab variation can push it up for a while, so a result just above 3.0 µg/L may fall back below it on a second test.",
+       "Acting on one result leads to scans, biopsies and worry that a repeat test might have avoided."
+      ]
+     },
+     {
+      "heading": "What to do with the PSA result",
+      "table": {
+       "columns": [
+        "PSA result",
+        "What it means",
+        "Next step"
+       ],
+       "highlight_row": 1,
+       "rows": [
+        [
+         "3.0 µg/L or lower",
+         "Not raised",
+         "Offer another test in 2 years if he wishes"
+        ],
+        [
+         "Above 3.0 µg/L for the first time, no red flags",
+         "Raised, but may be a short-lived rise",
+         "Repeat with a free-to-total ratio in 1 to 3 months"
+        ],
+        [
+         "Still above 3.0 µg/L on the repeat",
+         "Persistently raised",
+         "Refer to a urologist, who will decide on MRI and biopsy"
+        ],
+        [
+         "Any level with red flags",
+         "Possible advanced disease",
+         "Refer promptly"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Why MRI comes later",
+      "paragraphs": [
+       "MRI has replaced ultrasound for deciding who needs a biopsy. It finds more significant cancers and spares some men a biopsy. It is used once the raised PSA is confirmed, and the rebated scan is requested by the specialist.",
+       "Most biopsies are now done through the perineum, which lowers the risk of infection."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "The repeat PSA is still above 3.0 µg/L: refer him to a urologist.",
+       "He develops bone pain, weight loss, blood in the urine or trouble passing urine.",
+       "He has a urinary infection: treat it first and repeat the PSA once it has cleared."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0379",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0001",
+   "exam": "KFP",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urinary Disorders",
+   "stem": [
+    "George Papadakis, a 66-year-old retired bus driver, has had a slow urine stream, hesitancy and dribbling after passing urine for eight months. He also gets up two or three times a night to pass urine. He drinks four coffees a day, two glasses of wine with dinner and a large mug of tea before bed.",
+    "He has no pain, blood in the urine or weight loss, and takes no regular medicines. His bladder is not palpable. His prostate is smooth, mildly enlarged and non-tender. Urinalysis and kidney function are normal. George would like to try managing his symptoms without medicines first."
+   ],
+   "question": "What self-management advice is MOST appropriate for George? Select THREE (3) options.",
+   "select": 3,
+   "options": {
+    "A": "Avoid drinking any fluids after midday",
+    "B": "Cut back on coffee and alcohol",
+    "C": "Strain to push out the last of the urine",
+    "D": "Go to the toilet every hour, even without the urge",
+    "E": "Pass urine, wait a few minutes, then try again",
+    "F": "Swap coffee for energy drinks",
+    "G": "Drink less in the evening",
+    "H": "Hold on until the bladder is painful",
+    "I": "Keep total fluids under 500 mL a day"
+   },
+   "correct": [
+    "B",
+    "E",
+    "G"
+   ],
+   "explanations": {
+    "A": "Too strict. He needs a sensible daily fluid intake, with less in the evening.",
+    "B": "Caffeine and alcohol can make urinary symptoms worse. Decaffeinated drinks and less alcohol, especially in the evening, can help.",
+    "C": "Straining is not part of the recommended advice. Double voiding is a better way to empty the bladder.",
+    "D": "Going 'just in case' works against bladder retraining, which aims to slowly lengthen the time between visits.",
+    "E": "This is double voiding. It is recommended to help with dribbling after passing urine.",
+    "F": "Energy drinks also contain caffeine, so this does not solve the problem.",
+    "G": "Drinking less in the evening is recommended to reduce getting up at night.",
+    "H": "Bladder retraining increases the time between visits gradually. It does not mean holding on until it hurts.",
+    "I": "This is unsafe advice. He should drink an appropriate amount through the day."
+   },
+   "key_point": "For men with uncomplicated urinary symptoms, start with simple changes: less caffeine and alcohol, less fluid in the evening, double voiding and bladder retraining.",
+   "sources": [
+    {
+     "title": "Self-management for lower urinary tract symptoms (HANDI)",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/conditions/luts/self-management-for-lower-urinary-tract-symptoms"
+    },
+    {
+     "title": "Benign prostatic hypertrophy",
+     "publisher": "healthdirect",
+     "url": "https://www.healthdirect.gov.au/conditions/male-health/benign-prostate-hypertrophy"
+    },
+    {
+     "title": "Nocturia: going to the toilet at night",
+     "publisher": "Continence Health Australia",
+     "url": "https://www.continence.org.au/about-incontinence/urinary-incontinence/nocturia/"
+    }
+   ],
+   "clues": [
+    {
+     "text": "a slow urine stream, hesitancy",
+     "meaning": "Voiding symptoms. With a mildly enlarged prostate, they fit benign prostatic enlargement."
+    },
+    {
+     "text": "dribbling after passing urine",
+     "meaning": "Double voiding is the advice aimed at this symptom."
+    },
+    {
+     "text": "gets up two or three times a night",
+     "meaning": "Nocturia. Ask what he drinks in the evening."
+    },
+    {
+     "text": "four coffees a day, two glasses of wine with dinner",
+     "meaning": "Caffeine and alcohol can irritate the bladder."
+    },
+    {
+     "text": "a large mug of tea before bed",
+     "meaning": "More fluid and more caffeine, just before he sleeps."
+    },
+    {
+     "text": "no pain, blood in the urine or weight loss",
+     "meaning": "No warning signs, so there is time to try simple changes."
+    },
+    {
+     "text": "without medicines first",
+     "meaning": "His choice matters, and it is a safe one here."
+    }
+   ],
+   "case_study": {
+    "title": "Urinary symptoms in an older man: start with habits",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "As the prostate grows, it can narrow the urethra and slow the stream. That is only half of George's story. His coffee, wine and bedtime tea are adding to the problem, and he can change those today."
+      ]
+     },
+     {
+      "heading": "Match the advice to the symptom",
+      "table": {
+       "columns": [
+        "Symptom",
+        "What to suggest",
+        "Why it helps"
+       ],
+       "rows": [
+        [
+         "Getting up at night",
+         "Stop drinking about 2 hours before bed",
+         "Less urine to pass overnight"
+        ],
+        [
+         "Dribbling, or not feeling empty",
+         "Double voiding: pass urine, wait a moment, relax and try again",
+         "Helps to empty the bladder"
+        ],
+        [
+         "Going often or urgently",
+         "Less caffeine and alcohol, and bladder training",
+         "Less irritation, and longer gaps between visits"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "The common mistake",
+      "paragraphs": [
+       "Do not tell him to drink very little all day. Cutting daytime fluids can cause dehydration, constipation and more urgency. Move his fluids earlier in the day instead.",
+       "That is why \"Avoid any fluids after midday\" and \"Under 500 mL a day\" are wrong, while \"Drink less in the evening\" is right."
+      ]
+     },
+     {
+      "heading": "Before he leaves",
+      "list": [
+       "Review his medicines, including any from the pharmacy, as some can make symptoms worse.",
+       "Ask about constipation and treat it.",
+       "Ask him to come back promptly if he sees blood in his urine, has pain or cannot pass urine.",
+       "If symptoms still bother him, talk about prescription medicines and their side effects, such as low blood pressure."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0206",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0003",
+   "exam": "KFP",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urology & Sexual Health",
+   "stem": [
+    "Lachlan Brooks, a 31-year-old radio producer, comes in because the right side of his scrotum is swollen. It began 3 weeks ago and has slowly got bigger, and for the last 2 days it has been moderately tender. He has had no injury to the area. He has no pain or blood when passing urine, no discharge from the penis and no diarrhoea.",
+    "Lachlan had syphilis more than 10 years ago, which was treated successfully, and he takes no regular medicines. He lives alone. For 3 months he has been in a monogamous relationship with a woman, and they do not always use condoms. He does not smoke or drink alcohol. He lifts heavy weights 4 days a week at his local gym, just for fitness.",
+    "He is afebrile, his observations are normal and he is comfortable. The right side of the scrotum is swollen, with no change in skin colour. The swelling is soft and tender when you press on it."
+   ],
+   "question": "Which diagnoses are MOST plausible for Lachlan? Select THREE (3) options.",
+   "select": 3,
+   "options": {
+    "A": "Tuberculosis of the epididymis",
+    "B": "Varicocele",
+    "C": "Testicular torsion",
+    "D": "Fournier's gangrene",
+    "E": "Torsion of the appendix testis",
+    "F": "Kidney stones",
+    "G": "Hydrocele",
+    "H": "Direct inguinal hernia",
+    "I": "Shingles affecting the scrotum",
+    "J": "Testicular cancer",
+    "K": "Haematocele",
+    "L": "Prostatitis",
+    "M": "Indirect inguinal hernia",
+    "N": "Vasculitis of the testis",
+    "O": "Injury to the testis"
+   },
+   "correct": [
+    "B",
+    "G",
+    "M"
+   ],
+   "explanations": {
+    "A": "Tuberculosis of the epididymis is a slow, chronic illness, often with fever, sweats or weight loss. Nothing in his story suggests it.",
+    "B": "A varicocele is a swelling of the veins above the testis. It is usually painless but can cause a dull ache and a soft swelling.",
+    "C": "Torsion starts suddenly with severe pain, often with vomiting. A swelling that grew over 3 weeks in a comfortable man does not fit.",
+    "D": "Fournier's gangrene causes severe pain, red or dark skin and a very unwell patient. He is well and his skin is normal.",
+    "E": "This is mostly seen in boys before puberty, with sudden pain and sometimes a 'blue dot' under the skin.",
+    "F": "Kidney stones cause loin pain that can spread to the groin, but they do not cause a scrotal swelling.",
+    "G": "A hydrocele is fluid around the testis that grows slowly. It is usually painless, but a larger one can ache and feel tender.",
+    "H": "A direct hernia bulges through the back wall of the inguinal canal and rarely reaches the scrotum.",
+    "I": "Shingles causes pain with a band of blisters in one dermatome. He has no rash.",
+    "J": "Testicular cancer is usually a firm or hard, painless lump in the testis, not a soft, tender swelling. Ultrasound is still needed if there is any doubt.",
+    "K": "A haematocele is blood around the testis and usually follows an injury, which he denies.",
+    "L": "Prostatitis causes pelvic or perineal pain with urinary symptoms and often fever. He has none of these.",
+    "M": "An indirect hernia can follow the path the testis took and reach the scrotum. Tenderness may mean it is getting harder to push back.",
+    "N": "Vasculitis of the testis is rare and usually comes with signs of illness elsewhere in the body.",
+    "O": "He reports no injury, so trauma is unlikely."
+   },
+   "key_point": "A soft scrotal swelling that grows over weeks in a well man is most often a hydrocele, an indirect inguinal hernia or a varicocele. Sudden severe pain suggests torsion, and a hard lump in the testis suggests cancer.",
+   "sources": [
+    {
+     "title": "A general practitioner primer on groin hernias",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/ajgp/2018/august/general-practitioner-primer-on-groin-hernias"
+    },
+    {
+     "title": "Scrotal lumps (fact sheet)",
+     "publisher": "Healthy Male",
+     "url": "https://wp.healthymale.org.au/wp-content/uploads/2024/05/Scrotal-Lumps-Fact-Sheet-2019.pdf"
+    }
+   ],
+   "clues": [
+    {
+     "text": "began 3 weeks ago and has slowly got bigger",
+     "meaning": "A slow course points away from torsion and other emergencies."
+    },
+    {
+     "text": "He has had no injury to the area",
+     "meaning": "This makes a haematocele or testicular trauma unlikely."
+    },
+    {
+     "text": "no pain or blood when passing urine",
+     "meaning": "This points away from prostatitis and other urinary causes."
+    },
+    {
+     "text": "lifts heavy weights 4 days a week",
+     "meaning": "Straining raises the pressure in the abdomen and can make a hernia more obvious."
+    },
+    {
+     "text": "He is afebrile, his observations are normal",
+     "meaning": "He is not unwell, which argues against Fournier's gangrene, vasculitis or tuberculosis."
+    },
+    {
+     "text": "no change in skin colour",
+     "meaning": "No redness, darkening or bruising, so infection and bleeding are less likely."
+    },
+    {
+     "text": "soft and tender when you press on it",
+     "meaning": "A soft swelling suggests fluid, veins or a hernia rather than a solid tumour."
+    }
+   ],
+   "case_study": {
+    "title": "Scrotal swelling: let the speed of onset guide you",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Lachlan's swelling came on over weeks. He is well, has had no injury, has no urinary symptoms and his skin looks normal. This points to a structural cause, such as fluid, a hernia or swollen veins, rather than an emergency.",
+       "The new tenderness still needs attention. A hernia that is becoming hard to push back can feel tender, and a scrotal ultrasound will sort out which cause it is."
+      ]
+     },
+     {
+      "heading": "Telling the common swellings apart",
+      "table": {
+       "columns": [
+        "",
+        "Hydrocele",
+        "Indirect inguinal hernia",
+        "Varicocele"
+       ],
+       "rows": [
+        [
+         "What it is",
+         "Fluid around the testis",
+         "Bowel or fat coming down from the abdomen",
+         "Swollen veins above the testis"
+        ],
+        [
+         "Lights up with a torch",
+         "Yes",
+         "No",
+         "No"
+        ],
+        [
+         "Cough or position",
+         "No change",
+         "Cough impulse at the groin, may go back when lying down",
+         "Fuller when standing, smaller when lying down"
+        ],
+        [
+         "Usual side",
+         "Either",
+         "Either",
+         "Left in most men"
+        ],
+        [
+         "Next step",
+         "Ultrasound, then surgery if it is a nuisance",
+         "Surgical referral, urgent if it will not go back",
+         "Ultrasound, treat if painful or affecting fertility"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Next steps for Lachlan",
+      "list": [
+       "Examine him standing and lying down, and feel for a cough impulse at the groin.",
+       "Check whether the testis can be felt separately from the swelling.",
+       "Arrange a scrotal ultrasound, which also checks the testis itself.",
+       "Offer testing for sexually transmitted infections, as he has a new partner and does not always use condoms."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Sudden severe pain, vomiting or a high-riding testis: send him to the emergency department now.",
+       "A hernia that will not go back, or pain with vomiting: urgent surgical review.",
+       "A hard lump within the testis: urgent ultrasound and urology referral.",
+       "A varicocele only on the right, or one that does not empty when he lies down: image the abdomen and kidneys.",
+       "Fever, urinary symptoms or discharge: think of epididymo-orchitis and test for infection."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0213",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0004",
+   "exam": "KFP",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Travel Medicine",
+   "stem": [
+    "Daniel Ferreira, a 33-year-old graphic designer, books a visit before a 2-week holiday in Thailand next month. He will travel with a friend and stay in hotels in Bangkok and at a beach resort in the south. He plans no adventure activities and will avoid contact with animals.",
+    "Daniel is well and takes no regular medicines. He had chickenpox as a child. He received all his childhood and school vaccines under the National Immunisation Program, and his last tetanus vaccine was a booster in high school."
+   ],
+   "question": "Which travel vaccines would you recommend for Daniel? Select FOUR (4) options.",
+   "select": 4,
+   "options": {
+    "A": "Influenza vaccine",
+    "B": "Rabies vaccine before travel",
+    "C": "Cholera vaccine",
+    "D": "Hepatitis B vaccine",
+    "E": "Pneumococcal vaccine",
+    "F": "Dengue vaccine",
+    "G": "Typhoid vaccine",
+    "H": "Yellow fever vaccine",
+    "I": "Meningococcal ACWY vaccine",
+    "J": "Diphtheria, tetanus and whooping cough (dTpa) booster",
+    "K": "Measles, mumps and rubella vaccine",
+    "L": "Hepatitis A vaccine",
+    "M": "Shingles (zoster) vaccine",
+    "N": "Chickenpox (varicella) vaccine",
+    "O": "Schistosomiasis vaccine"
+   },
+   "correct": [
+    "A",
+    "G",
+    "J",
+    "L"
+   ],
+   "explanations": {
+    "A": "Everyone from 6 months of age should have a flu vaccine each year, and a travel visit is a good time to give it.",
+    "B": "Rabies vaccine before travel is for people with likely animal contact or long stays. He should still seek care the same day after any bite or scratch.",
+    "C": "Cholera vaccine is only for people at high risk, such as aid workers in outbreak areas.",
+    "D": "Extra hepatitis B vaccine is for long-stay or frequent travellers who are not already protected. He has completed his routine vaccines and is going for 2 weeks.",
+    "E": "Pneumococcal vaccine is not needed for a healthy adult of 33.",
+    "F": "Dengue vaccine is not routine for a short trip in someone who has never had dengue. Avoiding mosquito bites is the main protection.",
+    "G": "Typhoid occurs in Thailand and spreads through contaminated food and water, so the vaccine is recommended.",
+    "H": "Yellow fever does not occur in Thailand, and travellers from Australia do not need the vaccine to enter.",
+    "I": "This vaccine is for travel to high-risk places, like parts of sub-Saharan Africa, or for pilgrims going to the Hajj.",
+    "J": "A dTpa booster is advised for adult travellers when the last dose was more than 10 years ago. His was in high school.",
+    "K": "His completed routine schedule already protects him against measles, mumps and rubella.",
+    "L": "Hepatitis A is spread through food and water and is common in Thailand. Non-immune travellers should have the vaccine.",
+    "M": "Shingles vaccine is for older adults and some people with a weak immune system, not a healthy 33-year-old.",
+    "N": "He has had chickenpox, so he is already immune.",
+    "O": "There is no vaccine for schistosomiasis. Travellers prevent it by not swimming or wading in fresh water."
+   },
+   "key_point": "For a short holiday in South-East Asia, give the food and water vaccines (hepatitis A and typhoid) and bring routine ones up to date (influenza, and dTpa if the last dose was over 10 years ago). Rabies, dengue and hepatitis B depend on activities and length of stay.",
+   "sources": [
+    {
+     "title": "Travel vaccinations",
+     "publisher": "healthdirect",
+     "url": "https://www.healthdirect.gov.au/procedures/immunisation-and-vaccinations/travel-vaccinations"
+    }
+   ],
+   "clues": [
+    {
+     "text": "a 2-week holiday in Thailand",
+     "meaning": "A short stay, so vaccines for long stays are not needed."
+    },
+    {
+     "text": "stay in hotels in Bangkok and at a beach resort",
+     "meaning": "Tourist travel. Food and water risks remain, even in good hotels."
+    },
+    {
+     "text": "will avoid contact with animals",
+     "meaning": "Rabies vaccine before travel is not needed."
+    },
+    {
+     "text": "is well and takes no regular medicines",
+     "meaning": "No medical reason for pneumococcal or shingles vaccine."
+    },
+    {
+     "text": "He had chickenpox as a child",
+     "meaning": "He is immune, so no varicella vaccine is needed."
+    },
+    {
+     "text": "all his childhood and school vaccines",
+     "meaning": "His routine schedule is complete, including measles, mumps and rubella."
+    },
+    {
+     "text": "his last tetanus vaccine was a booster in high school",
+     "meaning": "That was more than 10 years ago, so a dTpa booster is due."
+    }
+   ],
+   "case_study": {
+    "title": "Travel vaccines: where, how long and what they will do",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "A travel visit is a chance to bring routine vaccines up to date and then add those for the destination. For a short tourist trip to Thailand, the main vaccine-preventable risks come from food and water.",
+       "Other vaccines depend on what the traveller will do and how long they will stay. Daniel's trip is short, and he will avoid animals and adventure activities."
+      ]
+     },
+     {
+      "heading": "Which vaccines for Daniel?",
+      "table": {
+       "columns": [
+        "Vaccine",
+        "Daniel",
+        "Why"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Hepatitis A",
+         "Yes",
+         "Spread by food and water in Thailand"
+        ],
+        [
+         "Typhoid",
+         "Yes",
+         "Spread by food and water in Thailand"
+        ],
+        [
+         "Influenza",
+         "Yes",
+         "Recommended every year for everyone from 6 months of age"
+        ],
+        [
+         "dTpa booster",
+         "Yes",
+         "Last dose more than 10 years ago"
+        ],
+        [
+         "Rabies",
+         "Not now",
+         "Short trip with no animal contact"
+        ],
+        [
+         "Dengue",
+         "Not now",
+         "No past dengue and a short stay"
+        ],
+        [
+         "Yellow fever",
+         "No",
+         "Not present in Thailand"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Advice beyond vaccines",
+      "list": [
+       "Prevent mosquito bites with repellent and covering clothes, day and night.",
+       "Take care with food, water and ice.",
+       "Wash any animal bite or scratch and get medical care the same day.",
+       "Do not swim or wade in fresh water."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "A longer stay, rural travel or work with animals: consider rabies and Japanese encephalitis vaccines.",
+       "Past dengue infection, or long or repeated stays: discuss the dengue vaccine.",
+       "Pregnancy or a weak immune system changes which vaccines are safe.",
+       "Fever during or after the trip needs prompt review for dengue, typhoid and malaria."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0317",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0002",
+   "exam": "AKT",
+   "subject_id": "neurology",
+   "topic": "Neurology A",
+   "stem": [
+    "Margaret Doyle, a 63-year-old librarian, has had short spells of spinning for three days. Each one lasts less than 30 seconds. They come on when she rolls over in bed or looks up at a high shelf, and she feels well in between. She has no hearing loss, ringing in the ears, headache, weakness or trouble speaking.",
+    "Her neurological examination and walking are normal, and she has no neck problems. The Dix-Hallpike test on the right brings on her vertigo after a few seconds, with brief rotational nystagmus."
+   ],
+   "question": "What is the MOST appropriate management?",
+   "select": 1,
+   "options": {
+    "A": "Regular prochlorperazine for two weeks",
+    "B": "Urgent CT scan of the brain",
+    "C": "The Epley manoeuvre",
+    "D": "A course of oral prednisolone",
+    "E": "Hearing tests before any treatment"
+   },
+   "correct": [
+    "C"
+   ],
+   "explanations": {
+    "A": "Medicine may ease nausea, but it does not move the loose crystals in the inner ear that cause the vertigo.",
+    "B": "Short, position-related attacks with a normal neurological examination and a typical Dix-Hallpike test do not suggest a central cause.",
+    "C": "This is benign paroxysmal positional vertigo (BPPV). The Epley manoeuvre moves the loose crystals out of the semicircular canal and can be done in the clinic.",
+    "D": "Steroids do not treat BPPV, which is a mechanical problem and not an inflammatory one.",
+    "E": "She has no hearing symptoms, and the Dix-Hallpike test has already supported the diagnosis. Treatment should not wait."
+   },
+   "key_point": "Vertigo lasting seconds and set off by head movement suggests BPPV. Confirm it with the Dix-Hallpike test and treat it with the Epley manoeuvre.",
+   "sources": [
+    {
+     "title": "The Epley manoeuvre: vertigo (HANDI)",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/handi-interventions/procedures/the-epley-manoeuvre-vertigo"
+    },
+    {
+     "title": "Vertigo, Australian Family Physician, April 2016",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/FSDEDEV/media/documents/Publications/AFP-April-2016-Clinical-Dommaraju-Vertigo.pdf"
+    },
+    {
+     "title": "Dealing with dizziness",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/dealing-with-dizziness.html"
+    },
+    {
+     "title": "Benign paroxysmal positional vertigo (BPPV)",
+     "publisher": "Better Health Channel",
+     "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/benign-paroxysmal-positional-vertigo-bppv"
+    }
+   ],
+   "clues": [
+    {
+     "text": "lasts less than 30 seconds",
+     "meaning": "Attacks of under a minute point to BPPV."
+    },
+    {
+     "text": "rolls over in bed or looks up at a high shelf",
+     "meaning": "Both are classic triggers. The head is changing position."
+    },
+    {
+     "text": "no hearing loss, ringing in the ears",
+     "meaning": "This makes Ménière's syndrome less likely."
+    },
+    {
+     "text": "neurological examination and walking are normal",
+     "meaning": "Nothing here suggests a problem in the brainstem or cerebellum."
+    },
+    {
+     "text": "brings on her vertigo after a few seconds, with brief rotational nystagmus",
+     "meaning": "A short delay, then vertigo with nystagmus, is the typical positive test."
+    }
+   ],
+   "case_study": {
+    "title": "Vertigo: use the clock first",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Tiny calcium crystals have come loose inside Margaret's inner ear and moved into a semicircular canal. When her head moves, the crystals move too, and her brain is told that she is spinning.",
+       "This is a mechanical problem, so it needs a mechanical treatment."
+      ]
+     },
+     {
+      "heading": "How long does each attack last?",
+      "table": {
+       "columns": [
+        "Attack lasts",
+        "Think of",
+        "What helps you decide"
+       ],
+       "highlight_row": 0,
+       "rows": [
+        [
+         "Less than 1 minute",
+         "BPPV",
+         "Set off by head position, with a positive Dix-Hallpike test"
+        ],
+        [
+         "Minutes",
+         "Transient ischaemic attack",
+         "Other neurological symptoms and vascular risk"
+        ],
+        [
+         "Minutes to hours",
+         "Migraine or Ménière's syndrome",
+         "Migraine features, or hearing loss and tinnitus"
+        ],
+        [
+         "More than 24 hours",
+         "Vestibular neuritis or posterior circulation stroke",
+         "The head impulse test is positive in neuritis and negative in a cerebellar infarct"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Why the Epley manoeuvre wins",
+      "paragraphs": [
+       "Moving the crystals back works for 80 to 90% of patients after one manoeuvre. Without treatment, only about half recover over six weeks.",
+       "Prochlorperazine can settle nausea for a short time. It does not move the crystals, and longer use may slow the balance system's own recovery."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "The nystagmus is purely vertical, or changes direction when she looks the other way.",
+       "There are new neurological signs.",
+       "The vertigo is constant and does not come in short attacks.",
+       "BPPV often comes back, so ask her to return if it does."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0324",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0005",
+   "exam": "AKT",
+   "subject_id": "neurology",
+   "topic": "Neurology C",
+   "stem": [
+    "Neville Hartigan, a 74-year-old retired plumber, has noticed his left hand shaking for some months. The shaking is worst when his hand rests on his lap while he watches television, and it settles when he picks up a cup. His daughter says he has become slow at everyday tasks, such as buttoning his shirt, and he now falls behind when they walk the dog together.",
+    "He has had constipation for several years and wears a hearing aid for mild hearing loss. He has never smoked and has 2 small glasses of red wine most evenings. On examination he has a resting tremor of the left hand and increased tone in both arms."
+   ],
+   "question": "Which treatment is MOST appropriate for his tremor?",
+   "select": 1,
+   "options": {
+    "A": "Propranolol 10 mg orally twice a day",
+    "B": "Rotigotine 2 mg patch applied once a day",
+    "C": "Primidone 62.5 mg orally at night",
+    "D": "Hand therapy referral for fine motor exercises",
+    "E": "Diazepam 5 mg orally twice a day when needed",
+    "F": "Levodopa/carbidopa 50/12.5 mg orally 3 times a day",
+    "G": "Pramipexole modified-release 0.375 mg orally once a day",
+    "H": "Neurosurgical referral to assess for deep brain stimulation",
+    "I": "Carbimazole 5 mg orally 3 times a day",
+    "J": "Pramipexole 0.125 mg orally 3 times a day"
+   },
+   "correct": [
+    "F"
+   ],
+   "explanations": {
+    "A": "Propranolol is a first-line choice for essential tremor, which is an action tremor. It does not treat the resting tremor of Parkinson's disease.",
+    "B": "Rotigotine is a dopamine agonist. Agonists are not the first choice at his age because they can cause confusion, hallucinations and impulse control problems.",
+    "C": "Primidone is a second-line treatment for essential tremor. It has no role in parkinsonian tremor.",
+    "D": "Hand therapy may help with daily tasks later, but it does not treat the cause of his symptoms.",
+    "E": "Diazepam has no effect on the tremor of Parkinson's disease. In older people it causes drowsiness and raises the risk of falls.",
+    "F": "A one-sided resting tremor, slowness, rigidity and long-standing constipation point to Parkinson's disease. Levodopa with carbidopa works best for motor symptoms and is the usual first choice in older patients.",
+    "G": "A once-daily dopamine agonist has the same drawbacks as other agonists. In older patients, levodopa is preferred.",
+    "H": "Deep brain stimulation is for advanced disease that medicines no longer control well. It is not a first step.",
+    "I": "Carbimazole treats an overactive thyroid, which causes a fine tremor during action, not a tremor at rest.",
+    "J": "Pramipexole can cause hallucinations, confusion and impulse control disorders such as gambling, so levodopa is preferred at his age."
+   },
+   "key_point": "A one-sided resting tremor with slowness and rigidity suggests Parkinson's disease. When motor symptoms affect daily life in an older patient, start levodopa with carbidopa at a low dose.",
+   "sources": [
+    {
+     "title": "Management of Parkinson's disease",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/management-of-parkinsons-disease.html"
+    },
+    {
+     "title": "Non-motor symptoms of Parkinson's disease, AJGP, November 2021",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/ajgp/2021/november/symptoms-of-parkinsons-disease"
+    },
+    {
+     "title": "Tremor: A systematic approach, AJGP, December 2024",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/getattachment/5bd0bcd4-c776-4a54-b99b-acd1b6d21986/Tremor.aspx"
+    }
+   ],
+   "clues": [
+    {
+     "text": "worst when his hand rests on his lap",
+     "meaning": "A tremor that is worst at rest is the typical tremor of Parkinson's disease."
+    },
+    {
+     "text": "settles when he picks up a cup",
+     "meaning": "Essential tremor does the opposite and gets worse when the hand is used."
+    },
+    {
+     "text": "slow at everyday tasks, such as buttoning his shirt",
+     "meaning": "Slowness of movement (bradykinesia) is the core sign needed for the diagnosis."
+    },
+    {
+     "text": "falls behind when they walk the dog together",
+     "meaning": "A slower walk is another sign of bradykinesia."
+    },
+    {
+     "text": "constipation for several years",
+     "meaning": "Non-motor symptoms such as constipation often come years before the tremor."
+    },
+    {
+     "text": "increased tone in both arms",
+     "meaning": "Rigidity completes the picture of parkinsonism."
+    }
+   ],
+   "case_study": {
+    "title": "A shaking hand: at rest or in action?",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Neville has the three motor signs of Parkinson's disease: slowness of movement, a resting tremor and rigidity. The tremor started on one side, which is typical. His long-standing constipation fits too, because non-motor symptoms often appear years before the tremor.",
+       "The problem is a loss of dopamine-producing cells deep in the brain. Treatment that replaces dopamine works best for his symptoms."
+      ]
+     },
+     {
+      "heading": "Parkinson's tremor or essential tremor?",
+      "table": {
+       "columns": [
+        "",
+        "Parkinson's disease",
+        "Essential tremor"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "When it shows",
+         "At rest, and eases when the hand is used",
+         "When holding a posture or using the hand"
+        ],
+        [
+         "Where it starts",
+         "Usually one hand",
+         "Usually both hands, and may involve the head or voice"
+        ],
+        [
+         "Other signs",
+         "Slowness, rigidity, reduced arm swing",
+         "Usually none"
+        ],
+        [
+         "Effect of alcohol",
+         "Little or none",
+         "Often settles for a short time"
+        ],
+        [
+         "First medicine",
+         "Levodopa with carbidopa",
+         "Propranolol, then primidone"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Choosing the first medicine",
+      "list": [
+       "Levodopa with a decarboxylase inhibitor such as carbidopa has the strongest effect on motor symptoms.",
+       "Start low, at 50 mg of levodopa 3 times a day, and increase slowly over weeks.",
+       "Dopamine agonists such as pramipexole and rotigotine are more likely to cause confusion, hallucinations and impulse control problems, so they suit older people less well.",
+       "Warn him about nausea and dizziness on standing, and refer him to a neurologist to confirm the diagnosis and share care."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Falls or poor balance early in the illness.",
+       "Little or no response to a fair trial of levodopa.",
+       "Early memory loss, hallucinations or a marked fall in blood pressure on standing.",
+       "Signs on both sides from the start, or recent use of antipsychotics or metoclopramide, which can cause drug-induced parkinsonism."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0258",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0006",
+   "exam": "AKT",
+   "subject_id": "neurology",
+   "topic": "Neurology A",
+   "stem": [
+    "Deborah Kwan, a 61-year-old bookkeeper, has had burning and tingling over the right side of her forehead for 2 days. This morning she noticed a few small spots near her right eyebrow and upper eyelid, and her right eye now feels gritty. Her vision has not changed. She has a mild headache but no fever, and she has not taken anything for it.",
+    "She takes irbesartan 150 mg daily for high blood pressure and atorvastatin 20 mg daily for high cholesterol. Her temperature is 36.9°C, pulse 72 beats per minute and blood pressure 132/80 mmHg.",
+    "Her face moves normally. Light touch on the right forehead is painful. There are 2 small blisters on a red base on the right upper eyelid and 2 more on the right forehead. She reads the eye chart normally with each eye, and the right cornea does not take up fluorescein. You have phoned the on-call eye team for advice."
+   ],
+   "question": "What is the MOST appropriate next step in her treatment?",
+   "select": 1,
+   "options": {
+    "A": "Mupirocin 2% ointment applied to the blisters 3 times a day for 7 to 10 days",
+    "B": "Valaciclovir 1 g orally 3 times a day for 7 days",
+    "C": "Carbamazepine controlled-release 100 mg twice a day",
+    "D": "Urgent CT brain scan via the emergency department",
+    "E": "Aciclovir 3% ointment into the right eye 5 times a day for 10 to 14 days",
+    "F": "Prednisone 1 mg/kg (maximum 75 mg) orally once a day for 5 days",
+    "G": "Amitriptyline 10 mg at bedtime"
+   },
+   "correct": [
+    "B"
+   ],
+   "explanations": {
+    "A": "Shingles is caused by a virus. An antibiotic ointment does not treat it.",
+    "B": "Pain, touch sensitivity and blisters in the first division of the trigeminal nerve, including the eyelid, mean herpes zoster ophthalmicus. An oral antiviral is needed now to protect her sight, with ophthalmology follow-up.",
+    "C": "Carbamazepine treats trigeminal neuralgia, which causes brief, shock-like pain and no rash.",
+    "D": "She has no focal neurological signs. Her symptoms follow one dermatome, which the shingles explains.",
+    "E": "Eye ointment alone does not reach the nerve infection. She needs an antiviral by mouth.",
+    "F": "A steroid can be added for severe pain, but only with an antiviral, never on its own.",
+    "G": "Amitriptyline is used for postherpetic neuralgia, which is pain lasting 3 months or more after the rash. Her rash is only 2 days old."
+   },
+   "key_point": "Shingles in the ophthalmic division of the trigeminal nerve can threaten sight. Start an oral antiviral straight away, even if more than 72 hours have passed, and arrange eye review.",
+   "sources": [
+    {
+     "title": "Herpes zoster: epidemiology, clinical features, treatment and prevention",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/herpes-zoster-epidemiology-clinical-features-treatment-and-prevention.html#clinical-features"
+    },
+    {
+     "title": "Shingles",
+     "publisher": "healthdirect",
+     "url": "https://www.healthdirect.gov.au/conditions/viral-infections/shingles"
+    },
+    {
+     "title": "Herpes zoster vaccination in Australia: what's available and who benefits?",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/herpes-zoster-vaccination-in-australia-whats-available-and-who-benefits.html"
+    }
+   ],
+   "clues": [
+    {
+     "text": "burning and tingling over the right side of her forehead",
+     "meaning": "Nerve pain in one dermatome often comes before the shingles rash."
+    },
+    {
+     "text": "her right eye now feels gritty",
+     "meaning": "Eye symptoms raise the chance that the eye itself is involved."
+    },
+    {
+     "text": "Light touch on the right forehead is painful",
+     "meaning": "Pain from light touch (allodynia) is typical of shingles."
+    },
+    {
+     "text": "2 small blisters on a red base on the right upper eyelid",
+     "meaning": "Blisters in the ophthalmic division confirm herpes zoster ophthalmicus."
+    },
+    {
+     "text": "Her face moves normally",
+     "meaning": "There is no facial palsy, so no sign of stroke or Ramsay Hunt syndrome."
+    },
+    {
+     "text": "the right cornea does not take up fluorescein",
+     "meaning": "No keratitis yet, but she still needs an antiviral and an eye review."
+    }
+   ],
+   "case_study": {
+    "title": "Shingles near the eye: treat now, check the eye",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "The varicella zoster virus has woken up in the ophthalmic division of Deborah's right trigeminal nerve. Burning and tingling often come a few days before the blisters appear.",
+       "Without antiviral treatment, about half of people with shingles in this area develop eye problems. Keratitis is the most common, but conjunctivitis, uveitis and glaucoma can also occur."
+      ]
+     },
+     {
+      "heading": "Facial pain: which nerve problem?",
+      "table": {
+       "columns": [
+        "",
+        "Herpes zoster ophthalmicus",
+        "Trigeminal neuralgia",
+        "Postherpetic neuralgia"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Rash",
+         "Blisters in one dermatome",
+         "None",
+         "Rash has healed, sometimes with scars"
+        ],
+        [
+         "Pain",
+         "Burning, tingling, skin sore to touch",
+         "Brief, electric-shock stabs",
+         "Ongoing burning, skin sore to touch"
+        ],
+        [
+         "Timing",
+         "Starts days before the rash",
+         "Seconds at a time, often set off by chewing or touch",
+         "Lasts 3 months or more after the rash"
+        ],
+        [
+         "Treatment",
+         "Oral antiviral now",
+         "Carbamazepine",
+         "Amitriptyline, gabapentin or pregabalin"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Valaciclovir 1 g 3 times a day for 7 days. Famciclovir is an alternative.",
+       "Paracetamol for pain. A short course of oral steroid can be added for severe pain, but only alongside the antiviral.",
+       "Eye review by an ophthalmologist for every patient with shingles in this area.",
+       "Once she has recovered, talk about shingles vaccination."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Blurred vision, a red painful eye or light sensitivity: arrange a same-day eye review.",
+       "Blisters on the tip or side of the nose (Hutchinson's sign): the eye is likely to be involved.",
+       "Severe headache, confusion, neck stiffness or new weakness: think of spread to the brain and send her to hospital.",
+       "A weakened immune system or a widespread rash: get specialist advice, as she may need intravenous aciclovir."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0229",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0002",
+   "exam": "KFP",
+   "subject_id": "neurology",
+   "topic": "Neurology B",
+   "stem": [
+    "Aisha Rahman, a 15-year-old student, comes in with her mother. For five months she has had about three headaches a month. They are throbbing, on one side, and come with nausea and sensitivity to light. Each lasts most of the day, and she has to lie down in a dark room.",
+    "It is exam term. Aisha sleeps about five hours on school nights, often skips breakfast and drinks very little water at school. Ibuprofen helps when she takes it early. Her blood pressure, neurological examination and fundoscopy are normal. You diagnose migraine without aura."
+   ],
+   "question": "What non-medicine advice would you give to help reduce her migraines? Select FOUR (4) options.",
+   "select": 4,
+   "options": {
+    "A": "Keep a headache diary",
+    "B": "Stop all sport until the headaches settle",
+    "C": "Eat regular meals, including breakfast",
+    "D": "Use screens late at night to unwind",
+    "E": "Keep regular sleep hours and get enough sleep",
+    "F": "Cut out all dairy and gluten",
+    "G": "Drink enough water through the day",
+    "H": "Have an energy drink when she feels tired",
+    "I": "Stay home from school until exams are over",
+    "J": "Wait until the pain is severe before resting"
+   },
+   "correct": [
+    "A",
+    "C",
+    "E",
+    "G"
+   ],
+   "explanations": {
+    "A": "A diary helps to find her triggers and shows whether the changes are working.",
+    "B": "A healthy exercise pattern is encouraged. There is no reason to stop all sport.",
+    "C": "Skipped meals are a common migraine trigger, and Aisha often misses breakfast.",
+    "D": "Late screens are likely to cut into her sleep, and poor sleep is already a likely trigger.",
+    "E": "Poor sleep is a common trigger. Good sleep habits are part of first-line advice.",
+    "F": "Nothing in her history points to these foods. Broad diet restrictions are not routine advice.",
+    "G": "Staying well hydrated is part of the general advice for young people with migraine.",
+    "H": "Caffeine can trigger migraine, and it would also make her sleep worse.",
+    "I": "Missing school does not treat migraine and may add to her stress.",
+    "J": "Early rest in a quiet, dark room helps during an attack. Waiting does not prevent migraines."
+   },
+   "key_point": "Regular sleep, meals, fluids and exercise are the base of migraine care in young people. A headache diary helps to find triggers and track progress.",
+   "sources": [
+    {
+     "title": "Headache",
+     "publisher": "The Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Headache/"
+    },
+    {
+     "title": "Migraine management",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/migraine-management.html"
+    }
+   ],
+   "clues": [
+    {
+     "text": "throbbing, on one side, and come with nausea and sensitivity to light",
+     "meaning": "The typical pattern of migraine."
+    },
+    {
+     "text": "she has to lie down in a dark room",
+     "meaning": "Normal activity makes migraine worse. Tension-type headache does not usually stop activity."
+    },
+    {
+     "text": "sleeps about five hours on school nights",
+     "meaning": "Poor sleep is a common trigger."
+    },
+    {
+     "text": "often skips breakfast",
+     "meaning": "Skipped meals are another common trigger."
+    },
+    {
+     "text": "drinks very little water",
+     "meaning": "Good hydration is part of first-line advice."
+    },
+    {
+     "text": "Ibuprofen helps when she takes it early",
+     "meaning": "Keep this, but count the days she uses it."
+    },
+    {
+     "text": "neurological examination and fundoscopy are normal",
+     "meaning": "No red flags, so she does not need a scan."
+    }
+   ],
+   "case_study": {
+    "title": "Teenage migraine: the treatment is in the history",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Aisha's history gives you the diagnosis and most of the plan. Exam stress, short sleep, missed breakfasts and too little water have all arrived in the same term. Each one can be changed without a prescription."
+      ]
+     },
+     {
+      "heading": "Migraine or tension-type headache?",
+      "table": {
+       "columns": [
+        "",
+        "Migraine",
+        "Tension-type"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Where",
+         "One side or both",
+         "Both sides"
+        ],
+        [
+         "Feels like",
+         "Throbbing",
+         "Pressing or tight"
+        ],
+        [
+         "How bad",
+         "Moderate to severe",
+         "Mild to moderate"
+        ],
+        [
+         "Normal activity",
+         "Makes it worse",
+         "Does not make it worse"
+        ],
+        [
+         "Other symptoms",
+         "Nausea, vomiting, dislike of light or sound",
+         "None"
+        ],
+        [
+         "How long",
+         "Up to 72 hours in teenagers",
+         "Hours to days"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Choose one or two habits to start with, such as breakfast and a set bedtime.",
+       "Use a headache diary or app to see which changes work.",
+       "Treat attacks early, then rest in a quiet, dark room.",
+       "Use simple pain relief on fewer than 15 days a month, to avoid medication overuse headache.",
+       "Ask about exam stress and offer support."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "paragraphs": [
+       "Look for a secondary cause if the headache wakes her from sleep, comes early in the morning, starts suddenly and severely, gets worse with coughing or bending, or keeps progressing. New neurological signs or papilloedema also need urgent attention."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0056",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0005",
+   "exam": "KFP",
+   "subject_id": "neurology",
+   "topic": "Neurology C",
+   "stem": [
+    "Tania Pereira, a 56-year-old school cleaner, says her legs have been getting weaker for 7 days. It began in her feet and has moved up to her knees. Now her grip is weak too, and she has mild pins and needles in her hands and feet. She had gastroenteritis with diarrhoea 2 weeks ago, after a family barbecue, and was well before that. She has had no injury, back pain, headache, eye symptoms or muscle aches.",
+    "On examination, she has symmetrical weakness in all four limbs, worse in the hands and feet. Her reflexes are absent throughout, and there is mild sensory loss. Her cranial nerves are normal and there is no rash.",
+    "In the past she had a left carpal tunnel release and a frozen right shoulder treated with hydrodilatation. Her cancer screening is up to date. She has smoked for 20 pack-years and does not drink alcohol."
+   ],
+   "question": "Which diagnoses should you consider for Tania at this stage? Select THREE (3) options.",
+   "select": 3,
+   "options": {
+    "A": "Lumbar canal stenosis",
+    "B": "Myasthenia gravis",
+    "C": "Vitamin B12 deficiency",
+    "D": "Guillain-Barré syndrome",
+    "E": "Acute ischaemic stroke",
+    "F": "Polymyositis",
+    "G": "Compression of the spinal cord",
+    "H": "Transverse myelitis",
+    "I": "Motor neurone disease",
+    "J": "Diabetes-related peripheral neuropathy",
+    "K": "Syringomyelia",
+    "L": "Lambert-Eaton syndrome",
+    "M": "Multiple sclerosis",
+    "N": "Chronic inflammatory demyelinating polyneuropathy",
+    "O": "Hypothyroidism",
+    "P": "Amyotrophic lateral sclerosis"
+   },
+   "correct": [
+    "D",
+    "H",
+    "N"
+   ],
+   "explanations": {
+    "A": "Lumbar canal stenosis causes leg pain or cramping on walking. It cannot explain weak hands.",
+    "B": "Myasthenia gravis causes weakness that worsens with use, often of the eyes or swallowing. Sensation and reflexes are normal.",
+    "C": "B12 deficiency causes numbness and unsteadiness that build up slowly. It does not cause weakness that climbs over a week.",
+    "D": "Weakness that rises from the feet on both sides, with lost reflexes, 2 weeks after gastroenteritis is the classic picture. Campylobacter is a well-known trigger.",
+    "E": "A stroke causes sudden weakness, usually on one side. It does not cause symmetrical weakness with absent reflexes.",
+    "F": "Polymyositis weakens the shoulder and hip muscles. Sensation and reflexes stay normal.",
+    "G": "Nothing points to compression: no injury, no back pain and no known cancer. Reflexes below a compressed cord are usually brisk, although they can be lost at first.",
+    "H": "Spinal cord inflammation can follow an infection and cause weakness and sensory change over days. Reflexes can be reduced at first, so ask about bladder and bowel symptoms.",
+    "I": "Motor neurone disease progresses over months and does not cause sensory loss or absent reflexes.",
+    "J": "Diabetes is not part of her history, and this neuropathy develops over years and mainly affects sensation.",
+    "K": "Syringomyelia causes a cape-like loss of pain and temperature sense over the shoulders, not a rising, symmetrical weakness.",
+    "L": "Her smoking is worth noting, but Lambert-Eaton syndrome weakens the hips and shoulders and improves briefly with effort. It does not start in the feet.",
+    "M": "Multiple sclerosis causes patchy episodes of neurological deficit, not a steady, symmetrical, rising weakness with absent reflexes.",
+    "N": "CIDP is an immune neuropathy like Guillain-Barré syndrome but progresses over more than 8 weeks. It stays on the list until the time course is clear.",
+    "O": "Hypothyroidism can cause a neuropathy, but it develops slowly and does not cause a week of rising weakness.",
+    "P": "ALS causes weakness with a mix of upper and lower motor neurone signs, without sensory loss."
+   },
+   "key_point": "Weakness that climbs from the feet, on both sides, with absent reflexes a few weeks after an infection is Guillain-Barré syndrome until proven otherwise. Keep transverse myelitis and CIDP on the list, and send her to hospital the same day.",
+   "sources": [
+    {
+     "title": "Rehabilitation in Guillain-Barré syndrome, Australian Family Physician, December 2004",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/getattachment/abb01d36-f6e5-4675-8f8b-218d744e324d/20041128khan.pdf"
+    },
+    {
+     "title": "Transverse myelitis",
+     "publisher": "healthdirect",
+     "url": "https://www.healthdirect.gov.au/conditions/back-and-spinal-disorders/transverse-myelitis"
+    }
+   ],
+   "clues": [
+    {
+     "text": "It began in her feet and has moved up to her knees",
+     "meaning": "Weakness that climbs from the feet is the typical pattern of Guillain-Barré syndrome."
+    },
+    {
+     "text": "gastroenteritis with diarrhoea",
+     "meaning": "A recent gut or chest infection is a common trigger for an immune attack on the nerves."
+    },
+    {
+     "text": "no injury, back pain",
+     "meaning": "This makes spinal cord compression less likely."
+    },
+    {
+     "text": "symmetrical weakness in all four limbs",
+     "meaning": "Both sides are equally affected, which points away from a stroke."
+    },
+    {
+     "text": "Her reflexes are absent throughout",
+     "meaning": "Lost reflexes suggest a nerve problem, or an early spinal cord problem."
+    },
+    {
+     "text": "Her cranial nerves are normal",
+     "meaning": "No facial or swallowing weakness yet, but this can change quickly."
+    },
+    {
+     "text": "smoked for 20 pack-years",
+     "meaning": "A link to Lambert-Eaton syndrome, but her pattern of weakness does not fit it."
+    }
+   ],
+   "case_study": {
+    "title": "Rising weakness after a gut infection",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "The pattern fits Guillain-Barré syndrome: weakness that climbs from the feet, affects both sides equally and takes away the reflexes, a couple of weeks after an infection. The immune response to the infection turns on the peripheral nerves.",
+       "About half of patients are at their weakest by 2 weeks and most by 3 weeks. Up to 3 in 10 develop breathing failure, so Tania needs hospital assessment today, not a review next week."
+      ]
+     },
+     {
+      "heading": "Three diagnoses to keep open",
+      "table": {
+       "columns": [
+        "",
+        "Guillain-Barré syndrome",
+        "Transverse myelitis",
+        "CIDP"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "How fast",
+         "Days, up to 4 weeks",
+         "Hours to weeks",
+         "More than 8 weeks"
+        ],
+        [
+         "Pattern of weakness",
+         "Rises from the feet, both sides",
+         "Below a level on the spinal cord",
+         "Both sides, near and far muscles"
+        ],
+        [
+         "Reflexes",
+         "Absent",
+         "Reduced at first, later brisk",
+         "Reduced or absent"
+        ],
+        [
+         "Sensation",
+         "Mild tingling",
+         "A sensory level on the trunk",
+         "Often reduced"
+        ],
+        [
+         "Bladder and bowel",
+         "Rarely affected",
+         "Often affected",
+         "Rarely affected"
+        ],
+        [
+         "Key test",
+         "Nerve conduction studies and lumbar puncture",
+         "MRI of the spine",
+         "Nerve conduction studies"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Arrange same-day transfer to the emergency department for neurology assessment.",
+       "Her breathing should be checked on arrival, including vital capacity, and repeated often.",
+       "Expect nerve conduction studies, a lumbar puncture and an MRI of the spine to separate nerve and spinal cord causes.",
+       "Guillain-Barré syndrome is treated with intravenous immunoglobulin or plasma exchange. Steroids do not help."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Weak cough, breathlessness, or trouble swallowing or speaking: she may need intensive care.",
+       "A clear sensory level or urinary retention: urgent spinal MRI for a cord cause.",
+       "Swings in heart rate or blood pressure: the autonomic nerves are involved.",
+       "Weakness that keeps getting worse after 8 weeks, or comes back: think of CIDP."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0059",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0006",
+   "exam": "KFP",
+   "subject_id": "neurology",
+   "topic": "Neurology B",
+   "stem": [
+    "Colin Bramley, a 62-year-old semi-retired electrician, has had burning and pins and needles in both feet for 3 weeks. It is worse at night and some nights stops him sleeping, so he rubs his feet to ease it. His legs do not feel weak.",
+    "Colin has had type 2 diabetes for 15 years, and his metformin dose has been stepped up over that time. He also has heart failure, ischaemic heart disease, high blood pressure, high cholesterol, seborrhoeic dermatitis and mild non-proliferative diabetic retinopathy. His tablets are metformin XR 2 g daily, perindopril/amlodipine 10/10 mg daily, bisoprolol 5 mg twice daily, spironolactone 12.5 mg daily, aspirin 100 mg daily, atorvastatin 40 mg daily and fenofibrate 96 mg daily. For his scalp he uses clobetasol propionate 0.05% twice a week and a ketoconazole shampoo on the remaining days. He is not allergic to any medicines.",
+    "Since his partner died last year he has lived alone. He admits he has stopped looking after himself and often misses meals. He asks whether one of his medicines could be to blame. Your examination confirms a peripheral neuropathy, and you think diabetes is the most likely cause."
+   ],
+   "question": "Which tests would you order first to look for other causes of his neuropathy? Select FIVE (5) options.",
+   "select": 5,
+   "options": {
+    "A": "Vitamin B12 level",
+    "B": "HbA1c",
+    "C": "Calcium, magnesium and phosphate",
+    "D": "Erythrocyte sedimentation rate",
+    "E": "Thyroid function tests",
+    "F": "Full blood count",
+    "G": "Biopsy of the sural nerve",
+    "H": "Urea, electrolytes and creatinine",
+    "I": "Liver function tests",
+    "J": "Pyridoxine (vitamin B6) level",
+    "K": "Fasting blood glucose",
+    "L": "C-reactive protein",
+    "M": "Thiamine (vitamin B1) level",
+    "N": "Vitamin A level",
+    "O": "Serum iron studies"
+   },
+   "correct": [
+    "A",
+    "E",
+    "H",
+    "J",
+    "M"
+   ],
+   "explanations": {
+    "A": "Long-term metformin can lower vitamin B12, and B12 deficiency causes a neuropathy that can be treated.",
+    "B": "HbA1c shows his glucose control and guides diabetes care, but it does not rule out another cause.",
+    "C": "These are not among the key first tests for a neuropathy.",
+    "D": "Nothing here points to an inflammatory cause, so this adds little.",
+    "E": "Hypothyroidism is a treatable cause of neuropathy and should be excluded.",
+    "F": "A full blood count is often done, but it is not one of the key tests here. A normal count does not rule out B12 deficiency.",
+    "G": "Nerve biopsy is a specialist test for unusual or complex neuropathy. It is not a first test.",
+    "H": "Kidney disease can cause a neuropathy, and his kidney function also guides his metformin dose.",
+    "I": "Liver tests are not among the key first tests to find another cause of his neuropathy.",
+    "J": "Too little or too much vitamin B6 can both damage nerves. Poor eating, or supplements bought over the counter, make this worth checking.",
+    "K": "A single fasting glucose says little about his long-term control and does not exclude another cause.",
+    "L": "There is nothing to suggest inflammation, so CRP is not needed.",
+    "M": "He often misses meals, and poor nutrition can cause thiamine deficiency, a treatable cause of neuropathy.",
+    "N": "Vitamin A is not linked to this kind of neuropathy and is not needed.",
+    "O": "Iron studies are not among the key first tests for a neuropathy."
+   },
+   "key_point": "Before blaming diabetes for a neuropathy, check for treatable causes: kidney disease, hypothyroidism and low vitamin B12, which is common with long-term metformin. If the diet is poor, add thiamine and vitamin B6.",
+   "sources": [
+    {
+     "title": "Diabetes-related neuropathy, Management of type 2 diabetes: A handbook for general practice",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/management-of-type-2-diabetes/complications/diabetes-related-neuropathy"
+    },
+    {
+     "title": "Paraesthesia and peripheral neuropathy, Australian Family Physician, March 2015",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2015/march/paraesthesia-and-peripheral-neuropathy"
+    }
+   ],
+   "clues": [
+    {
+     "text": "burning and pins and needles in both feet",
+     "meaning": "Symmetrical symptoms that start in the feet are typical of a length-dependent neuropathy."
+    },
+    {
+     "text": "His legs do not feel weak",
+     "meaning": "A mainly sensory picture fits diabetes. Weakness would widen the search."
+    },
+    {
+     "text": "his metformin dose has been stepped up over that time",
+     "meaning": "Years of high-dose metformin can lower vitamin B12."
+    },
+    {
+     "text": "often misses meals",
+     "meaning": "A poor diet raises the chance of thiamine or vitamin B6 deficiency."
+    },
+    {
+     "text": "whether one of his medicines could be to blame",
+     "meaning": "He may be right: metformin can cause neuropathy through low B12."
+    },
+    {
+     "text": "you think diabetes is the most likely cause",
+     "meaning": "Diabetes is likely, but other causes must still be ruled out first."
+    }
+   ],
+   "case_study": {
+    "title": "Neuropathy in diabetes: check the treatable causes first",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Diabetes is the most common cause of a burning, symmetrical neuropathy that starts in the feet. It is still a diagnosis of exclusion, so other causes should be looked for before treatment starts.",
+       "Colin has two extra risks. He has taken high-dose metformin for years, and he has been eating poorly since his partner died."
+      ]
+     },
+     {
+      "heading": "Which test, and why?",
+      "table": {
+       "columns": [
+        "Test",
+        "Looks for",
+        "Why it matters for Colin"
+       ],
+       "rows": [
+        [
+         "Vitamin B12",
+         "Deficiency",
+         "Years of high-dose metformin"
+        ],
+        [
+         "Urea, electrolytes and creatinine",
+         "Kidney disease",
+         "Diabetes and heart failure both put the kidneys at risk"
+        ],
+        [
+         "Thyroid function tests",
+         "Hypothyroidism",
+         "Common, treatable and easy to miss"
+        ],
+        [
+         "Thiamine (vitamin B1)",
+         "Deficiency",
+         "Missed meals and a poor diet"
+        ],
+        [
+         "Pyridoxine (vitamin B6)",
+         "Too little or too much",
+         "Poor diet, or supplements bought over the counter"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Easing his symptoms",
+      "list": [
+       "Treat any deficiency you find, and keep working on glucose control.",
+       "For painful neuropathy, pregabalin, gabapentin, amitriptyline or duloxetine can be used alone or together. Choose with his heart disease in mind.",
+       "Check his feet every year with a 10 g monofilament, and teach him to check his feet daily.",
+       "Ask about grief, mood and eating, and offer support, such as a dietitian or community meals."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Weakness, fast progression or one-sided symptoms: refer to a neurologist for nerve conduction studies.",
+       "Symptoms that start in the hands rather than the feet.",
+       "A foot ulcer, infection or a hot, swollen foot: urgent referral to a high-risk foot service.",
+       "Heavy alcohol use, weight loss or new medicines known to damage nerves: widen the search."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0029",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0007",
+   "exam": "AKT",
+   "subject_id": "respiratory",
+   "topic": "Asthma Handbook",
+   "stem": [
+    "Tanya Marchetti, a 42-year-old primary school teacher, comes in for a whooping cough booster because her sister is expecting a baby. Her asthma diagnosis is well documented in her file. Her preventer is fluticasone propionate 250 mcg inhaled once a day, but her last script for it was written more than a year ago.",
+    "When you ask, she says she stopped the preventer about 6 months ago because she felt fine. Over the last few months she has needed her salbutamol 100 mcg puffer at least once a week.",
+    "Her chest moves equally on both sides, her lungs are clear and the percussion note is normal. Her oxygen saturation is 98% on room air."
+   ],
+   "question": "Which treatment is MOST appropriate for her asthma now?",
+   "select": 1,
+   "options": {
+    "A": "Stop all asthma medicines until spirometry confirms the diagnosis",
+    "B": "Fluticasone propionate-salmeterol 250/25 mcg inhaler, two inhalations whenever symptoms occur",
+    "C": "Chest X-ray and a full respiratory work-up",
+    "D": "Budesonide-formoterol 100/3 mcg Rapihaler, two inhalations as needed for symptoms",
+    "E": "Advise her to use her salbutamol more often",
+    "F": "Aclidinium 322 mcg Genuair, one inhalation twice daily",
+    "G": "Stop salbutamol because her symptoms are continuing",
+    "H": "Fluticasone propionate 500 mcg Accuhaler, one inhalation twice daily"
+   },
+   "correct": [
+    "D"
+   ],
+   "explanations": {
+    "A": "Her asthma diagnosis is already on record. Stopping treatment while she has symptoms is unsafe and is not needed to confirm it.",
+    "B": "Salmeterol acts too slowly to relieve symptoms. Only budesonide-formoterol combinations are approved for as-needed use as an anti-inflammatory reliever.",
+    "C": "Her examination and oxygen level are normal, so a chest X-ray would not change her asthma treatment.",
+    "D": "As-needed low-dose budesonide-formoterol is the preferred starting treatment for adults with asthma. Each dose that relieves her symptoms also gives her an inhaled corticosteroid, which lowers her risk of a flare-up.",
+    "E": "Salbutamol does nothing for airway inflammation. Relying on it alone, or using more of it, raises the risk of a severe flare-up.",
+    "F": "Aclidinium is a long-acting muscarinic antagonist used for COPD. It has no place as a stand-alone asthma treatment.",
+    "G": "She still needs a reliever. The better step is to replace it with a reliever that also contains an inhaled corticosteroid.",
+    "H": "This is a high daily dose of inhaled corticosteroid. She has not been using her preventer at all, so a bigger dose does not fix the real problem and adds side-effect risk."
+   },
+   "key_point": "Adults with asthma should not use salbutamol on its own. For mild asthma, start as-needed low-dose budesonide-formoterol, which relieves symptoms and treats inflammation from one inhaler.",
+   "sources": [
+    {
+     "title": "Initial asthma treatment for adults and adolescents after diagnosis, Australian Asthma Handbook",
+     "publisher": "National Asthma Council Australia",
+     "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/medication-management/initial-asthma-treatment-for-adults-and-adolescents-after-diagnosis"
+    },
+    {
+     "title": "Treatment levels for adults and adolescents, Australian Asthma Handbook",
+     "publisher": "National Asthma Council Australia",
+     "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/medication-management/treatment-levels-for-adults-and-adolescents"
+    },
+    {
+     "title": "Asthma and COPD medications chart",
+     "publisher": "National Asthma Council Australia",
+     "url": "https://www.nationalasthma.org.au/living-with-asthma/resources/health-professionals/charts/asthma-copd-medications-chart"
+    }
+   ],
+   "clues": [
+    {
+     "text": "Her asthma diagnosis is well documented",
+     "meaning": "There is no need to repeat tests before treating her."
+    },
+    {
+     "text": "stopped the preventer about 6 months ago",
+     "meaning": "She has had no anti-inflammatory treatment for months."
+    },
+    {
+     "text": "because she felt fine",
+     "meaning": "A common reason for dropping a daily preventer. A simple as-needed plan suits her better."
+    },
+    {
+     "text": "at least once a week",
+     "meaning": "She still has symptoms, and salbutamol only covers them up."
+    },
+    {
+     "text": "her lungs are clear and the percussion note is normal",
+     "meaning": "There is no sign of a chest infection or another lung problem."
+    },
+    {
+     "text": "Her oxygen saturation is 98% on room air",
+     "meaning": "She is not having a flare-up today."
+    }
+   ],
+   "case_study": {
+    "title": "Asthma reliever: one inhaler, two jobs",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Tanya has asthma but has dropped her preventer. Her only treatment now is salbutamol. It opens her airways for a few hours but does nothing for the inflammation underneath, so her risk of a serious flare-up stays high even though she feels well today.",
+       "Australian guidance no longer supports salbutamol alone for any adult with asthma. Every treatment level includes an inhaled corticosteroid."
+      ]
+     },
+     {
+      "heading": "Which reliever?",
+      "table": {
+       "columns": [
+        "",
+        "Salbutamol alone",
+        "Budesonide-formoterol",
+        "Fluticasone-salmeterol"
+       ],
+       "highlight_column": 2,
+       "rows": [
+        [
+         "Relieves symptoms quickly",
+         "Yes",
+         "Yes",
+         "No, salmeterol acts slowly"
+        ],
+        [
+         "Treats airway inflammation",
+         "No",
+         "Yes",
+         "Yes"
+        ],
+        [
+         "Use as needed in adult asthma",
+         "Not on its own",
+         "Yes, the preferred option",
+         "No, regular use only"
+        ],
+        [
+         "As-needed dose",
+         "Not recommended alone",
+         "Rapihaler 100/3 mcg: 2 inhalations, or Turbuhaler 200/6 mcg: 1 inhalation",
+         "Not approved for as-needed use"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Prescribe budesonide-formoterol 100/3 mcg Rapihaler, two inhalations whenever she has symptoms.",
+       "She no longer needs salbutamol for day-to-day symptoms.",
+       "Check her inhaler technique and give her a written asthma action plan.",
+       "Review her in 2 to 3 months to check control, adherence and technique."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Symptoms on most days, or waking at night with asthma: step up to maintenance-and-reliever treatment with budesonide-formoterol.",
+       "Any flare-up that needs oral steroids or an emergency department visit.",
+       "Poor control even with good technique and adherence.",
+       "Doubt about the diagnosis: arrange spirometry while she stays on treatment."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0388",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0008",
+   "exam": "AKT",
+   "subject_id": "respiratory",
+   "topic": "Respiratory A",
+   "stem": [
+    "Elaine Rossiter, a 73-year-old retired dressmaker, has had a dry cough and worsening shortness of breath for 3 weeks. She has mild seasonal asthma that salbutamol, used when needed, has always kept under control. She has never been admitted to hospital or needed oral steroids for her asthma. She has never smoked, and an echocardiogram last month was normal.",
+    "She had no sore throat, fever or runny nose when the breathlessness began, and no chest pain. Two months ago a rheumatologist diagnosed polymyalgia rheumatica and started prednisolone. The rheumatologist also sent her to an ophthalmologist, who started timolol eye drops for glaucoma 4 weeks ago.",
+    "Her other medicines have not changed for years: candesartan 16 mg with hydrochlorothiazide 12.5 mg once daily for high blood pressure (taken for 10 years), rosuvastatin 20 mg daily for high cholesterol and esomeprazole 20 mg when needed for reflux. Her heart and lungs sound normal."
+   ],
+   "question": "Which of her medicines is MOST likely to be causing her new symptoms and should be changed?",
+   "select": 1,
+   "options": {
+    "A": "Rosuvastatin tablets",
+    "B": "Esomeprazole when needed",
+    "C": "Salbutamol puffer",
+    "D": "Candesartan-hydrochlorothiazide combination tablet",
+    "E": "Timolol eye drops"
+   },
+   "correct": [
+    "E"
+   ],
+   "explanations": {
+    "A": "Statins can cause muscle aches, but cough and breathlessness are not known side effects.",
+    "B": "Proton pump inhibitors are not a recognised cause of cough or breathlessness, and she has used it without trouble.",
+    "C": "Her reliever is not causing these symptoms. Current guidance prefers as-needed budesonide-formoterol to salbutamol alone in adults, so review it later, but it is not the cause here.",
+    "D": "Angiotensin receptor blockers, unlike ACE inhibitors, are not linked to cough. She has taken this tablet for 10 years without problems.",
+    "E": "Timolol blocks beta receptors in the airways as well as the heart. Drops are absorbed into the blood through the nose and can cause bronchospasm, so they should generally be avoided in asthma."
+   },
+   "key_point": "When breathing gets worse in a patient with asthma, ask about eye drops. Beta-blocker drops such as timolol can cause bronchospasm and should generally be avoided in asthma.",
+   "sources": [
+    {
+     "title": "Glaucoma management in adults: an update",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/glaucoma-management-in-adults-an-update.html"
+    },
+    {
+     "title": "Angiotensin receptor antagonists for the treatment of hypertension",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/angiotensin-receptor-antagonists-for-the-treatment-of-hypertension.html"
+    }
+   ],
+   "clues": [
+    {
+     "text": "She has never smoked",
+     "meaning": "COPD is an unlikely cause."
+    },
+    {
+     "text": "an echocardiogram last month was normal",
+     "meaning": "Heart failure is unlikely to explain her breathlessness."
+    },
+    {
+     "text": "no sore throat, fever or runny nose",
+     "meaning": "There is no viral infection to trigger a flare."
+    },
+    {
+     "text": "started timolol eye drops for glaucoma 4 weeks ago",
+     "meaning": "A new non-selective beta blocker, started just before her symptoms."
+    },
+    {
+     "text": "have not changed for years",
+     "meaning": "Medicines she has taken without trouble for years are unlikely to be the new cause."
+    },
+    {
+     "text": "Her heart and lungs sound normal",
+     "meaning": "There are no signs of heart failure or chest infection."
+    }
+   ],
+   "case_study": {
+    "title": "Asthma getting worse? Read the whole medicine list",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Elaine's breathing got worse soon after she started timolol eye drops. Eye drops drain through the tear duct into the nose, and from there the medicine reaches the blood. Timolol blocks beta-2 receptors in the airways as well as beta-1 receptors in the heart, so it can narrow the airways of a person with asthma.",
+       "Prednisolone for her polymyalgia rheumatica would, if anything, help her asthma, so it does not explain the change."
+      ]
+     },
+     {
+      "heading": "Which medicines affect breathing?",
+      "table": {
+       "columns": [
+        "Medicine",
+        "Effect on the airways",
+        "Relevant to Elaine?"
+       ],
+       "rows": [
+        [
+         "Timolol eye drops (non-selective beta blocker)",
+         "Can cause bronchospasm",
+         "Yes: started just before her symptoms"
+        ],
+        [
+         "ACE inhibitors, such as perindopril",
+         "Dry cough in some people",
+         "No: she takes an angiotensin receptor blocker"
+        ],
+        [
+         "Candesartan (angiotensin receptor blocker)",
+         "Not linked to cough",
+         "No: taken for 10 years"
+        ],
+        [
+         "Aspirin and other NSAIDs",
+         "Can trigger bronchospasm in some people with asthma",
+         "No: she does not take them"
+        ],
+        [
+         "Rosuvastatin and esomeprazole",
+         "Not linked to cough or breathlessness",
+         "No"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "What to do",
+      "list": [
+       "Contact her ophthalmologist to change the drops. Prostaglandin analogue drops are the usual first choice for glaucoma, and laser treatment is another option.",
+       "If a beta-blocker drop is ever needed, pressing on the inner corner of the eye for 1 to 2 minutes after each drop reduces absorption.",
+       "Review her reliever too: current Australian guidance prefers as-needed budesonide-formoterol to salbutamol alone.",
+       "See her again soon after the change to make sure her symptoms settle."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Symptoms continue after timolol has been stopped: check spirometry and arrange a chest X-ray.",
+       "Fever, coughing up blood, weight loss or a low oxygen saturation.",
+       "New signs of heart failure, despite the normal echocardiogram."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0343",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0009",
+   "exam": "AKT",
+   "subject_id": "respiratory",
+   "topic": "Respiratory A",
+   "stem": [
+    "Rosa Delgado, a 55-year-old bakery owner, has a long-standing wet cough and gets short of breath. Most days she coughs up large amounts of thick yellow-green sputum. She had frequent chest infections as a child, but these settled as she grew up.",
+    "She smoked about 8 cigarettes a day for 6 years in her twenties and has not smoked since. Her notes record repeated antibiotic courses in the past 3 years, and several had to be extended. A sputum culture last year grew Pseudomonas aeruginosa.",
+    "Today her temperature is 36.6°C, pulse 74 beats per minute, blood pressure 126/78 mmHg and oxygen saturation 96% on room air. You hear coarse crackles at both lung bases. Her chest X-ray shows only vague, coarse markings in both lower zones. A recent COVID-19 test was negative."
+   ],
+   "question": "Which diagnosis is MOST likely?",
+   "select": 1,
+   "options": {
+    "A": "Chronic obstructive pulmonary disease (COPD)",
+    "B": "Sarcoidosis",
+    "C": "Bronchiectasis",
+    "D": "Asthma",
+    "E": "Interstitial lung fibrosis",
+    "F": "Chronic bronchitis",
+    "G": "Lung disease from systemic sclerosis",
+    "H": "Cystic fibrosis"
+   },
+   "correct": [
+    "C"
+   ],
+   "explanations": {
+    "A": "Her smoking history is small, well below what usually causes COPD. COPD alone does not usually explain daily large volumes of purulent sputum with Pseudomonas.",
+    "B": "Sarcoidosis usually causes enlarged lymph nodes in the chest and features in other organs, not daily purulent sputum.",
+    "C": "A daily wet cough with large amounts of sputum, repeated chest infections, Pseudomonas in the sputum and coarse crackles all point to bronchiectasis. Childhood chest infections are a common cause.",
+    "D": "Asthma causes wheeze and breathlessness that come and go. It does not cause daily purulent sputum or repeated infections.",
+    "E": "Lung fibrosis causes a dry cough and fine crackles, not a wet cough with repeated infections.",
+    "F": "Chronic bronchitis causes a productive cough, usually in smokers, but not repeated severe infections or Pseudomonas.",
+    "G": "Lung involvement in systemic sclerosis is usually interstitial lung disease, which gives a dry cough rather than daily sputum and infections.",
+    "H": "Cystic fibrosis usually shows up early in life with other features, such as poor growth or bowel problems. It would be an unusual new diagnosis at 55."
+   },
+   "key_point": "Think of bronchiectasis in anyone with a daily wet cough and repeated chest infections, especially with little smoking history or Pseudomonas in the sputum. A high-resolution CT chest confirms it.",
+   "sources": [
+    {
+     "title": "Management of bronchiectasis in adults",
+     "publisher": "The Medical Journal of Australia",
+     "url": "https://www.mja.com.au/journal/2018/209/4/management-bronchiectasis-adults"
+    },
+    {
+     "title": "Bronchiectasis: a guide for primary care, Australian Family Physician, November 2012",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2012/november/bronchiectasis"
+    },
+    {
+     "title": "Chronic suppurative lung disease and bronchiectasis in children and adults in Australia and New Zealand",
+     "publisher": "The Medical Journal of Australia",
+     "url": "https://www.mja.com.au/journal/2010/193/6/chronic-suppurative-lung-disease-and-bronchiectasis-children-and-adults"
+    }
+   ],
+   "clues": [
+    {
+     "text": "large amounts of thick yellow-green sputum",
+     "meaning": "Daily purulent sputum is the hallmark of chronic airway infection."
+    },
+    {
+     "text": "frequent chest infections as a child",
+     "meaning": "Early lung infections are a common cause of later bronchiectasis."
+    },
+    {
+     "text": "about 8 cigarettes a day for 6 years",
+     "meaning": "Only about 2 to 3 pack-years, too little to explain COPD."
+    },
+    {
+     "text": "several had to be extended",
+     "meaning": "Repeated flare-ups that are slow to clear."
+    },
+    {
+     "text": "grew Pseudomonas aeruginosa",
+     "meaning": "An unusual germ in the sputum that suggests damaged airways."
+    },
+    {
+     "text": "coarse crackles at both lung bases",
+     "meaning": "Mucus moving in widened airways gives coarse, not fine, crackles."
+    }
+   ],
+   "case_study": {
+    "title": "A daily wet cough: think about the airways",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "In bronchiectasis the airways are permanently widened and cannot clear mucus well. The mucus becomes infected, the infection causes more inflammation and damage, and the cycle repeats. Rosa's childhood chest infections may have started this process.",
+       "A plain chest X-ray is often normal or only vaguely abnormal, so it cannot rule bronchiectasis out. Pseudomonas in the sputum is linked to more flare-ups and needs specialist input."
+      ]
+     },
+     {
+      "heading": "Telling chronic lung conditions apart",
+      "table": {
+       "columns": [
+        "",
+        "Bronchiectasis",
+        "COPD",
+        "Asthma",
+        "Interstitial lung disease"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Cough",
+         "Daily and wet, often with large amounts of sputum",
+         "Often productive, worse in the morning",
+         "Comes and goes, often dry",
+         "Dry and persistent"
+        ],
+        [
+         "Smoking history",
+         "Often little or none",
+         "Usually significant",
+         "Not needed",
+         "With or without smoking"
+        ],
+        [
+         "Chest sounds",
+         "Coarse crackles",
+         "Wheeze, quiet breath sounds",
+         "Wheeze",
+         "Fine crackles at the bases"
+        ],
+        [
+         "Key test",
+         "High-resolution CT chest",
+         "Spirometry: airflow limitation that does not fully reverse",
+         "Spirometry: airflow limitation that varies or reverses",
+         "High-resolution CT chest"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Next steps",
+      "list": [
+       "Arrange a high-resolution CT chest when she is well, not during a flare-up. It shows airways wider than the artery beside them.",
+       "Send sputum for culture and do spirometry.",
+       "Look for an underlying cause and refer her to a respiratory physician.",
+       "Airway clearance with a physiotherapist is the main daily treatment.",
+       "Offer influenza and pneumococcal vaccines, and pulmonary rehabilitation if her exercise capacity is reduced."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Coughing up blood, weight loss, night sweats or fevers: look for tuberculosis, other mycobacteria or cancer.",
+       "Falling oxygen saturation or a severe flare-up: she may need hospital care.",
+       "Wheeze or fixed airflow limitation on spirometry: asthma or COPD can sit alongside bronchiectasis."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0266",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0010",
+   "exam": "AKT",
+   "subject_id": "respiratory",
+   "topic": "Respiratory B",
+   "stem": [
+    "Jasmine Tran, a 37-year-old warehouse storeperson, comes to the urgent care clinic at your country hospital with right-sided chest pain for 2 days. It began at work, and she thought she had strained a muscle lifting a heavy carton. The pain is sharp and stabbing, and she has never had anything like it. It is worse when she breathes in but not when she moves, and she feels she cannot get enough air. She had no cough, runny nose or sore throat before it started.",
+    "She uses high-dose aspirin when needed for migraine and takes vitamin D and iron supplements. For seasonal asthma she uses budesonide-formoterol 100/3 mcg, two inhalations as needed. She also takes the combined oral contraceptive pill (levonorgestrel 150 mcg with ethinylestradiol 30 mcg) daily and doxycycline 50 mg daily for acne. She has never had a blood clot or cancer, has had no recent surgery or bed rest, and has not coughed up blood.",
+    "Her temperature is 37.0°C, heart rate 96 beats per minute, blood pressure 112/72 mmHg, respiratory rate 18 breaths per minute and oxygen saturation 98% on room air. Her chest is clear. Her heart sounds are normal, and there is no swelling or tenderness in either leg."
+   ],
+   "question": "Which investigation is MOST appropriate to order next?",
+   "select": 1,
+   "options": {
+    "A": "CT pulmonary angiogram (CTPA)",
+    "B": "Erythrocyte sedimentation rate (ESR)",
+    "C": "Echocardiogram",
+    "D": "Ventilation/perfusion (V/Q) scan",
+    "E": "Full blood count",
+    "F": "Factor V Leiden gene test",
+    "G": "D-dimer",
+    "H": "Urea, electrolytes and creatinine",
+    "I": "Duplex ultrasound of the leg veins",
+    "J": "C-reactive protein (CRP)",
+    "K": "High-resolution CT chest",
+    "L": "Coagulation profile"
+   },
+   "correct": [
+    "G"
+   ],
+   "explanations": {
+    "A": "CTPA is for patients with a Wells score above 4 or a positive D-dimer. Going straight to it would expose her to radiation and contrast she may not need.",
+    "B": "A non-specific marker of inflammation that does not help rule pulmonary embolism in or out.",
+    "C": "It can show strain on the right side of the heart in a large embolism, but it is not the first test in a stable patient.",
+    "D": "A V/Q scan is an alternative to CTPA, for example in pregnancy, but imaging is not the first step here.",
+    "E": "A non-specific test that does not confirm or exclude pulmonary embolism.",
+    "F": "Thrombophilia testing has no role in the acute assessment and cannot show whether she has an embolism now.",
+    "G": "Her Wells score is 3, so pulmonary embolism is unlikely, but she cannot pass the PERC rule because she takes oestrogen. A negative D-dimer excludes pulmonary embolism, and a positive one leads to imaging.",
+    "H": "Kidney function matters before contrast, but it does not investigate the cause of her pain.",
+    "I": "Her legs show no signs of deep vein thrombosis, so a leg scan is not the first step.",
+    "J": "It can be raised in many conditions and does not help diagnose pulmonary embolism.",
+    "K": "High-resolution CT looks at lung tissue and airways. It is not a test for pulmonary embolism.",
+    "L": "Clotting studies do not diagnose pulmonary embolism. They are checked before anticoagulation, not to find the cause of pain."
+   },
+   "key_point": "In suspected pulmonary embolism, work out the Wells score first. If it is 4 or less and the patient does not pass the PERC rule, order a D-dimer; a negative result rules pulmonary embolism out.",
+   "sources": [
+    {
+     "title": "Pulmonary embolism: an update, Australian Family Physician, November 2017",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2017/november/pulmonary-embolism/"
+    }
+   ],
+   "clues": [
+    {
+     "text": "worse when she breathes in but not when she moves",
+     "meaning": "Pleuritic pain without a mechanical cause, so pulmonary embolism must be considered."
+    },
+    {
+     "text": "she feels she cannot get enough air",
+     "meaning": "Breathlessness with pleuritic pain makes pulmonary embolism the leading diagnosis."
+    },
+    {
+     "text": "no cough, runny nose or sore throat",
+     "meaning": "No viral illness to explain pleurisy."
+    },
+    {
+     "text": "the combined oral contraceptive pill",
+     "meaning": "Oestrogen raises clot risk and means she cannot pass the PERC rule."
+    },
+    {
+     "text": "heart rate 96 beats per minute",
+     "meaning": "Under 100, so no Wells point for heart rate."
+    },
+    {
+     "text": "oxygen saturation 98% on room air",
+     "meaning": "She is stable, so testing can follow the usual steps."
+    },
+    {
+     "text": "no swelling or tenderness in either leg",
+     "meaning": "No signs of deep vein thrombosis, so no Wells points for this."
+    }
+   ],
+   "case_study": {
+    "title": "Pleuritic chest pain: score first, then test",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Jasmine has new pleuritic chest pain and breathlessness, with no infection and no mechanical cause. Pulmonary embolism is the most likely diagnosis, so it must be ruled in or out.",
+       "Scanning everyone with chest pain causes harm from radiation and contrast and finds small clots that may not matter. A step-by-step approach is safer."
+      ]
+     },
+     {
+      "heading": "Her Wells score",
+      "table": {
+       "columns": [
+        "Wells criterion",
+        "Points",
+        "Jasmine"
+       ],
+       "highlight_column": 2,
+       "rows": [
+        [
+         "Clinical signs of deep vein thrombosis",
+         "3",
+         "No"
+        ],
+        [
+         "Pulmonary embolism is the most likely diagnosis",
+         "3",
+         "Yes"
+        ],
+        [
+         "Heart rate over 100 beats per minute",
+         "1.5",
+         "No (96)"
+        ],
+        [
+         "Immobilised for 3 days or more, or surgery in the past 4 weeks",
+         "1.5",
+         "No"
+        ],
+        [
+         "Previous deep vein thrombosis or pulmonary embolism",
+         "1.5",
+         "No"
+        ],
+        [
+         "Coughing up blood",
+         "1",
+         "No"
+        ],
+        [
+         "Cancer treated in the past 6 months, or palliative",
+         "1",
+         "No"
+        ],
+        [
+         "Total",
+         "",
+         "3: pulmonary embolism unlikely"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "What happens next",
+      "list": [
+       "Wells score of 4 or less: apply the PERC rule.",
+       "She meets every PERC item except one: she takes oestrogen. So the rule is not passed and she needs a D-dimer.",
+       "Negative D-dimer: pulmonary embolism is excluded, so look for another cause.",
+       "Positive D-dimer: arrange CTPA, or a V/Q scan if CTPA is not suitable. In low-risk patients a positive result is often a false positive.",
+       "A chest X-ray can help look for other causes, such as a pneumothorax or pneumonia."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Wells score above 4: go straight to imaging.",
+       "Fast heart rate, low blood pressure, fast breathing or low oxygen: send her to the emergency department for urgent imaging.",
+       "Imaging needed but not available until the next day: it is reasonable to start low molecular weight heparin while waiting.",
+       "Pregnancy: a V/Q scan is usually preferred."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0276",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0007",
+   "exam": "KFP",
+   "subject_id": "respiratory",
+   "topic": "Respiratory B",
+   "stem": [
+    "Warren Teague, a 55-year-old forklift operator at a timber yard, has come in because his wife, Leanne, asked him to. She says that for 8 months he has been snoring heavily most nights, and she often sees him stop breathing for a few seconds while he sleeps. His weight has crept up over the past 4 years.",
+    "He has high blood pressure, treated with telmisartan/amlodipine 80 mg/10 mg each morning. He had angioedema with perindopril in the past. He has no other medical problems and takes no other medicines. He smokes 20 cigarettes a day and is a non-drinker.",
+    "Today his blood pressure is 136/84 mmHg, pulse 76 beats/min and oxygen saturation 95% on room air. His waist measures 112 cm and his BMI is 31 kg/m². You suspect obstructive sleep apnoea."
+   ],
+   "question": "Which complications should you screen Warren for, given his likely sleep apnoea? Select FIVE (5) options.",
+   "select": 5,
+   "options": {
+    "A": "Peptic ulcer disease",
+    "B": "Atrial fibrillation",
+    "C": "Narcolepsy",
+    "D": "Raised blood pressure at night (nocturnal hypertension)",
+    "E": "Overactive thyroid (hyperthyroidism)",
+    "F": "Gastro-oesophageal reflux disease (GORD)",
+    "G": "Type 2 diabetes",
+    "H": "Restless legs syndrome",
+    "I": "Chronic fatigue syndrome (ME/CFS)",
+    "J": "Abnormal blood fats (dyslipidaemia)",
+    "K": "Nasal polyps",
+    "L": "Liver cirrhosis",
+    "M": "Advanced sleep phase disorder",
+    "N": "Fatty liver disease not caused by alcohol (NAFLD)"
+   },
+   "correct": [
+    "B",
+    "D",
+    "G",
+    "J",
+    "N"
+   ],
+   "explanations": {
+    "A": "OSA does not cause stomach or duodenal ulcers.",
+    "B": "Repeated drops in oxygen and surges of sympathetic activity during apnoeas can set off atrial fibrillation and other rhythm problems.",
+    "C": "OSA makes people sleepy in the day, but narcolepsy is a separate brain disorder caused by loss of hypocretin (orexin).",
+    "D": "Sympathetic surges and damage to the lining of blood vessels keep blood pressure up, especially overnight. His treated hypertension may become harder to control.",
+    "E": "There is no direct link. It is low thyroid function, not high, that can make OSA worse.",
+    "F": "Reflux often occurs alongside OSA, but it is not counted as a complication of it.",
+    "G": "Broken sleep, low oxygen and stress hormones increase insulin resistance and make glucose control worse.",
+    "H": "Both disturb sleep, but restless legs is a separate neurological condition linked to dopamine and iron.",
+    "I": "Both cause tiredness, but ME/CFS is a separate condition with different causes.",
+    "J": "Repeated low oxygen and broken sleep push triglycerides and LDL cholesterol up and HDL cholesterol down.",
+    "K": "Polyps can block the nose and worsen OSA, but OSA does not cause them.",
+    "L": "OSA is linked to fatty liver, but it does not directly cause cirrhosis. Alcohol, viral hepatitis and autoimmune disease are the usual causes.",
+    "M": "This body-clock disorder makes people fall asleep and wake very early. It has no link with OSA.",
+    "N": "Low oxygen at night and ongoing inflammation drive insulin resistance and fat build-up in the liver, which can progress to fibrosis."
+   },
+   "key_point": "OSA is a cardiometabolic condition, not just snoring. Screen for hypertension (including at night), atrial fibrillation, type 2 diabetes, dyslipidaemia and fatty liver disease.",
+   "sources": [
+    {
+     "title": "Diagnosis and management of obstructive sleep apnoea in adults",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/diagnosis-and-management-of-obstructive-sleep-apnoea-in-adults.html"
+    }
+   ],
+   "clues": [
+    {
+     "text": "snoring heavily most nights",
+     "meaning": "Loud, regular snoring is the most common symptom of OSA."
+    },
+    {
+     "text": "stop breathing for a few seconds while he sleeps",
+     "meaning": "Pauses in breathing seen by a partner strongly suggest OSA."
+    },
+    {
+     "text": "His weight has crept up over the past 4 years",
+     "meaning": "Weight gain drives OSA and also its metabolic complications."
+    },
+    {
+     "text": "He has high blood pressure",
+     "meaning": "Hypertension is common in OSA, and untreated OSA makes it harder to control."
+    },
+    {
+     "text": "smokes 20 cigarettes a day",
+     "meaning": "Smoking adds to his cardiovascular risk and needs to be addressed too."
+    },
+    {
+     "text": "is a non-drinker",
+     "meaning": "Any fatty liver found in him would not be explained by alcohol."
+    },
+    {
+     "text": "His waist measures 112 cm and his BMI is 31 kg/m²",
+     "meaning": "Central obesity points to insulin resistance and raises his cardiometabolic risk."
+    }
+   ],
+   "case_study": {
+    "title": "Obstructive sleep apnoea: look beyond the snoring",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "When Warren falls asleep, the muscles that hold his throat open relax, and his airway closes over and over again. Each pause lowers his oxygen level and jolts his nervous system into a stress response.",
+       "Night after night, these surges push up his blood pressure, strain his heart and upset how his body handles sugar and fat. This is why OSA is linked to heart, metabolic and brain problems, not just tiredness."
+      ]
+     },
+     {
+      "heading": "What to screen for",
+      "table": {
+       "columns": [
+        "Complication",
+        "Why OSA raises the risk",
+        "How to check"
+       ],
+       "rows": [
+        [
+         "Hypertension, including at night",
+         "Each pause sets off a surge of sympathetic activity",
+         "Home or 24-hour blood pressure monitoring"
+        ],
+        [
+         "Atrial fibrillation",
+         "Low oxygen and pressure swings in the chest strain the atria",
+         "Pulse check and ECG"
+        ],
+        [
+         "Type 2 diabetes",
+         "Broken sleep and stress hormones raise insulin resistance",
+         "HbA1c or fasting glucose"
+        ],
+        [
+         "Dyslipidaemia",
+         "Repeated low oxygen upsets how the body handles fats",
+         "Fasting lipids"
+        ],
+        [
+         "Fatty liver disease",
+         "Insulin resistance and low oxygen drive fat into the liver",
+         "Liver function tests, then ultrasound if abnormal"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Plan for Warren",
+      "list": [
+       "Score his sleepiness with the Epworth Sleepiness Scale, and his OSA risk with STOP-Bang or OSA-50.",
+       "An Epworth score of 8 or more with a high-risk screening score allows a GP to request a sleep study, which confirms the diagnosis and its severity.",
+       "Support weight loss. Losing 10% of body weight can cut the number of breathing events per hour by about a quarter.",
+       "Help him to stop smoking.",
+       "CPAP is the first-line treatment for moderate and severe OSA."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "He dozes off at work or when driving, or has had a near miss. Advise him not to drive or operate machinery until he is treated, and speed up the referral.",
+       "His daytime oxygen saturation is low or his bicarbonate is raised. Think of obesity hypoventilation and refer to a sleep or respiratory physician.",
+       "He has sudden muscle weakness with laughter or strong emotion. Think of narcolepsy.",
+       "He has symptoms of low thyroid function. Check TSH, because hypothyroidism can make OSA worse."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0349",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0008",
+   "exam": "KFP",
+   "subject_id": "respiratory",
+   "topic": "Respiratory A",
+   "stem": [
+    "Glenys Marchetti, a 74-year-old retired school canteen manager, has COPD. Over the past 2 days she has become more short of breath. She is coughing up more sputum than usual, and it has turned yellow-green.",
+    "She is alert, can talk in full sentences and is well enough to be cared for at home. She lives with her husband and uses her maintenance inhaler every day. There is no previous oxygen saturation reading in her file."
+   ],
+   "question": "Which management steps are MOST appropriate now? Select THREE (3) options.",
+   "select": 3,
+   "options": {
+    "A": "Start regular oral theophylline",
+    "B": "Use short-acting bronchodilators more often, such as salbutamol with or without ipratropium",
+    "C": "Prescribe montelukast for the next few weeks",
+    "D": "Give high-flow oxygen until her saturation is back to normal",
+    "E": "Pause her usual maintenance inhaler until she has recovered",
+    "F": "Prescribe oral prednisolone for about 5 days, with no need to taper",
+    "G": "Prescribe an antibiotic for every COPD flare, whatever the sputum looks like",
+    "H": "Organise intravenous antibiotics at home",
+    "I": "Give a mild sedative to ease her feeling of breathlessness",
+    "J": "Start oral amoxicillin or doxycycline, as her sputum is now purulent and greater in amount",
+    "K": "Use an inhaled corticosteroid as the main relief treatment for this flare",
+    "L": "Prescribe a long course of oral prednisolone, tapered over several weeks"
+   },
+   "correct": [
+    "B",
+    "F",
+    "J"
+   ],
+   "explanations": {
+    "A": "Theophylline is not recommended for a flare. It has a narrow safety margin and many drug interactions.",
+    "B": "Using short-acting bronchodilators more often is the main treatment for breathlessness in a flare. A puffer with a spacer works as well as a nebuliser.",
+    "C": "Montelukast has no role in treating a COPD flare.",
+    "D": "Too much oxygen in COPD can cause carbon dioxide retention and acidosis. If oxygen is needed, aim for a saturation of 88–92%.",
+    "E": "Her usual inhaler should continue. Flare treatment is added on top of it.",
+    "F": "COPD-X advises oral prednisolone 30–50 mg daily for 5 days. A short course like this does not need tapering.",
+    "G": "Antibiotics are for flares with purulent sputum or other clear signs of infection, not for every flare.",
+    "H": "Oral antibiotics are enough for a flare that can be treated at home. Needing IV treatment would mean she is unwell enough for hospital.",
+    "I": "Sedatives can slow her breathing and let carbon dioxide build up. Avoid them.",
+    "J": "Purulent sputum points to a bacterial trigger. COPD-X recommends oral amoxicillin or doxycycline first, usually for 5 days.",
+    "K": "Inhaled corticosteroids are a maintenance treatment. They do not treat an acute flare.",
+    "L": "A 5-day course is enough. A longer, tapering course adds steroid side effects without extra benefit."
+   },
+   "key_point": "For a COPD flare treated at home, give more short-acting bronchodilator and 5 days of oral prednisolone. Add oral amoxicillin or doxycycline when the sputum is purulent.",
+   "sources": [
+    {
+     "title": "X2.2 Optimise treatment (COPD-X Plan)",
+     "publisher": "Lung Foundation Australia",
+     "url": "https://copdx.org.au/copd-x-plan/x-manage-exacerbations/x2-copd-acute-exacerbation-plan/x22-optimise-treatment/"
+    },
+    {
+     "title": "COPD-X Plan: Australia's Clinical Guidelines for COPD Management",
+     "publisher": "Lung Foundation Australia",
+     "url": "https://copdx.org.au/copd-x-plan/"
+    }
+   ],
+   "clues": [
+    {
+     "text": "she has become more short of breath",
+     "meaning": "Worse breathlessness is a core feature of a flare."
+    },
+    {
+     "text": "coughing up more sputum than usual",
+     "meaning": "More sputum is another feature of a flare."
+    },
+    {
+     "text": "it has turned yellow-green",
+     "meaning": "Purulent sputum suggests a bacterial infection. This is when COPD-X advises an antibiotic."
+    },
+    {
+     "text": "She is alert, can talk in full sentences",
+     "meaning": "There is no confusion or severe distress, so she can be treated at home."
+    },
+    {
+     "text": "uses her maintenance inhaler every day",
+     "meaning": "Her usual inhaler should keep going through the flare."
+    },
+    {
+     "text": "no previous oxygen saturation reading",
+     "meaning": "With no known baseline, any oxygen should aim for 88–92%, not a normal reading."
+    }
+   ],
+   "case_study": {
+    "title": "COPD flare at home: what to add and what to avoid",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Glenys has the three classic signs of a flare: more breathlessness, more sputum, and sputum that has changed colour. The purulent sputum points to a bacterial trigger.",
+       "She is alert and can talk in full sentences, so she can be treated at home with a clear plan for review."
+      ]
+     },
+     {
+      "heading": "Which treatments help?",
+      "table": {
+       "columns": [
+        "Treatment",
+        "Use now?",
+        "Reason"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "More salbutamol, with or without ipratropium",
+         "Yes",
+         "Main relief for breathlessness. A spacer works as well as a nebuliser."
+        ],
+        [
+         "Prednisolone 30–50 mg daily for 5 days",
+         "Yes",
+         "Speeds recovery. No taper is needed."
+        ],
+        [
+         "Oral amoxicillin or doxycycline",
+         "Yes",
+         "Her sputum is purulent. Usually given for 5 days."
+        ],
+        [
+         "Usual maintenance inhaler",
+         "Keep going",
+         "Flare treatment is added on top."
+        ],
+        [
+         "High-flow oxygen",
+         "No",
+         "Risk of carbon dioxide retention. If oxygen is needed, aim for 88–92%."
+        ],
+        [
+         "Long, tapering steroid course",
+         "No",
+         "More side effects with no added benefit."
+        ],
+        [
+         "Theophylline, montelukast or sedatives",
+         "No",
+         "No benefit in a flare, and sedatives can depress breathing."
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "After the flare",
+      "list": [
+       "Review her within a few days to make sure she is improving.",
+       "Check her inhaler technique and review her maintenance treatment.",
+       "Write or update a COPD action plan, so she can start treatment early next time.",
+       "Offer pulmonary rehabilitation and make sure her vaccinations are up to date."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "She becomes confused or drowsy, or cannot finish a sentence. Send her to hospital.",
+       "Her breathing gets worse, or does not improve with treatment.",
+       "She cannot cope at home, or has serious heart disease or other major illness.",
+       "New fever, chest pain or one-sided chest signs appear. Think of pneumonia, pneumothorax, heart failure or pulmonary embolism."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0388",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0009",
+   "exam": "KFP",
+   "subject_id": "respiratory",
+   "topic": "Respiratory B",
+   "stem": [
+    "Lionel Ashby, a 68-year-old retired cabinetmaker, has had 2 weeks of breathlessness that keeps getting worse. At first it came only on exertion, but now he is short of breath at rest and has to stop for air when he talks. Early this morning he had a much worse spell, and his daughter brought him straight in.",
+    "He has had no chest pain or fever and has not travelled recently. He smoked for 45 pack-years and stopped 3 years ago. He used to drink heavily but has not had alcohol for 6 years. He has no known heart or lung disease.",
+    "His temperature is 37.3°C, heart rate 108 beats/min and regular, blood pressure 104/62 mmHg, respiratory rate 30 breaths/min and oxygen saturation 93% on room air."
+   ],
+   "question": "What are the MOST likely differential diagnoses? Select THREE (3) options.",
+   "select": 3,
+   "options": {
+    "A": "Anaemia",
+    "B": "Panic attack",
+    "C": "Acute exacerbation of chronic obstructive pulmonary disease (COPD)",
+    "D": "Interstitial lung disease",
+    "E": "Pneumothorax",
+    "F": "Acute decompensated heart failure",
+    "G": "Aortic stenosis",
+    "H": "Lower respiratory tract infection",
+    "I": "Pleural effusion",
+    "J": "Acute pulmonary embolism",
+    "K": "Aspiration pneumonitis",
+    "L": "Acute myocardial infarction"
+   },
+   "correct": [
+    "C",
+    "F",
+    "J"
+   ],
+   "explanations": {
+    "A": "Anaemia causes slow, gradual breathlessness, often with pallor and tiredness. It does not explain a sudden severe spell with a breathing rate of 30.",
+    "B": "Panic is a diagnosis of exclusion. In an older man with major heart and lung risk factors, look for a physical cause first.",
+    "C": "With 45 pack-years and breathing that keeps getting worse, a flare of COPD that has not yet been diagnosed is very likely, even though no wheeze is described.",
+    "D": "Interstitial lung disease usually progresses over months. It does not explain a sudden severe spell in someone with no known lung disease.",
+    "E": "Expect sudden one-sided chest pain and reduced breath sounds. Without trauma or known emphysema, it is less likely.",
+    "F": "His age, smoking and past heavy drinking all raise the risk. Breathlessness that moves from exertion to rest, with fast breathing and borderline oxygen, fits acute heart failure even before oedema or crackles are found.",
+    "G": "Aortic stenosis causes breathlessness on exertion, chest pain or fainting, with a loud murmur. Nothing here points to it.",
+    "H": "He has no cough, sputum or fever, so infection is less likely.",
+    "I": "Possible, but nothing suggests a cause such as cancer, infection or injury, and it rarely causes a sudden severe spell.",
+    "J": "A sudden severe spell with a fast pulse, fast breathing and no fever fits a pulmonary embolism. It must be considered even without leg symptoms or recent travel.",
+    "K": "There is no vomiting, choking or swallowing problem to suggest aspiration.",
+    "L": "No chest pain and a 2-week story make it less likely. He still needs an ECG, as older people can have a silent infarct."
+   },
+   "key_point": "Most acute breathlessness has a heart or lung cause. In an older former smoker whose breathing has declined over days and then suddenly worsened, think of acute heart failure, a COPD flare and pulmonary embolism.",
+   "sources": [
+    {
+     "title": "\"I can't breathe\": assessment and emergency management of acute dyspnoea, Australian Family Physician, July 2005",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/getattachment/87016c1a-34b8-4012-8bfa-71a25a32472f/attachment.aspx"
+    }
+   ],
+   "clues": [
+    {
+     "text": "now he is short of breath at rest",
+     "meaning": "Breathlessness at rest after 2 weeks of decline is a serious change."
+    },
+    {
+     "text": "a much worse spell",
+     "meaning": "A sudden step down on top of a slow decline raises the chance of a clot or acute heart failure."
+    },
+    {
+     "text": "no chest pain or fever",
+     "meaning": "This makes a heart attack and pneumonia less likely, though neither is fully ruled out."
+    },
+    {
+     "text": "smoked for 45 pack-years",
+     "meaning": "A heavy smoking history raises the risk of both COPD and heart disease."
+    },
+    {
+     "text": "used to drink heavily",
+     "meaning": "Years of heavy drinking can damage the heart muscle and lead to heart failure."
+    },
+    {
+     "text": "heart rate 108 beats/min and regular",
+     "meaning": "A fast, regular pulse fits a clot, heart failure or a COPD flare."
+    },
+    {
+     "text": "respiratory rate 30 breaths/min",
+     "meaning": "A breathing rate this high is a sign of severe illness."
+    }
+   ],
+   "case_study": {
+    "title": "Acute breathlessness in an older smoker: heart, lungs or clot?",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Most breathlessness comes from the heart or the lungs. Lionel has risks for both: a long smoking history and years of heavy drinking.",
+       "His breathing has worsened over 2 weeks and then took a sudden turn. With a fast pulse, a high breathing rate and borderline oxygen, three serious causes stand out."
+      ]
+     },
+     {
+      "heading": "Three diagnoses that fit",
+      "table": {
+       "columns": [
+        "",
+        "Acute heart failure",
+        "COPD flare",
+        "Pulmonary embolism"
+       ],
+       "rows": [
+        [
+         "Why it fits Lionel",
+         "Age, smoking and past heavy drinking. Breathlessness that has built up to rest.",
+         "45 pack-years and a steady decline in breathing",
+         "Sudden severe spell, fast pulse and breathing, no fever"
+        ],
+        [
+         "Look for",
+         "Raised JVP, crackles, ankle swelling, breathlessness lying flat",
+         "Wheeze, long breath out, overinflated chest, change in sputum",
+         "Calf swelling, pleuritic pain, coughing blood, low blood pressure"
+        ],
+        [
+         "Helpful tests",
+         "ECG, chest X-ray, BNP or NT-proBNP, echocardiogram",
+         "Chest X-ray now, spirometry once he has recovered",
+         "Wells score, then CT pulmonary angiogram"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Why the others fit less well",
+      "list": [
+       "Heart attack: no chest pain, and the story has built over 2 weeks. Still do an ECG, as older people can have a silent infarct.",
+       "Chest infection: no fever, cough or sputum.",
+       "Pneumothorax: expect sudden one-sided chest pain and quiet breath sounds on that side.",
+       "Anaemia and interstitial lung disease: both build slowly and do not explain a sudden severe spell.",
+       "Panic attack: consider it only once physical causes are ruled out."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "He struggles to finish sentences and is breathing 30 times a minute. Call an ambulance: he needs the emergency department, not outpatient tests.",
+       "Chest pain or ECG changes appear. Treat it as an acute coronary syndrome.",
+       "Fever, a productive cough or focal crackles develop. Think of pneumonia.",
+       "One side of the chest is dull or silent. Think of a pleural effusion or pneumothorax."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0118",
+   "remove_before_launch": true
+  }
+ ]
 }

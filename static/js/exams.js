@@ -24,13 +24,20 @@
       $(k).min=m==='both'?1:0;
     }
   }
+  // Percentages are chosen from a list in steps of 5. A saved plan may hold another value, so add it to the list.
+  function setPercent(row, value) {
+    const box=row.querySelector('.pct');
+    if (![...box.options].some(o=>+o.value===value)) box.add(new Option(value+'%', value));
+    box.value=value;
+  }
   function distribute() {
-    const live = rows.filter(r=>!r.closest('details'));
-    rows.forEach((r,i)=>r.querySelector('input').value=i<live.length ? Math.floor(100/live.length)+(i<100%live.length?1:0) : 0);
+    // as even as the 5% steps allow, for example 35, 35 and 30
+    const live = rows.filter(r=>!r.closest('details')), steps=20;
+    rows.forEach((r,i)=>setPercent(r, i<live.length ? 5*(Math.floor(steps/live.length)+(i<steps%live.length?1:0)) : 0));
   }
   function plan() {
     return {akt:+$('akt').value,kfp:+$('kfp').value,minutes:+$('minutes').value,
-      weights:Object.fromEntries(rows.map(r=>[r.dataset.id,+r.querySelector('input').value])),
+      weights:Object.fromEntries(rows.map(r=>[r.dataset.id,+r.querySelector('.pct').value])),
       due:$('when').value==='later'?$('due').value || 0:0};
   }
   function update() {
@@ -82,7 +89,7 @@
     if(m!=='custom'){mode(m);$(m).value=m==='akt'?150:70;$('minutes').value=240;}
     update();
   };
-  $('builder').oninput=e=>{
+  $('builder').onchange=$('builder').oninput=e=>{
     if(['akt','kfp'].includes(e.target.id)) $('size').value='custom';
     update();
   };
@@ -123,7 +130,7 @@
       mode(p.akt && p.kfp?'both':p.akt?'akt':'kfp');
       ['akt','kfp','minutes'].forEach(k=>$(k).value=p[k]);
       $('size').value='custom';$('when').value='now';
-      rows.forEach(r=>r.querySelector('input').value=p.weights[r.dataset.id]||0);
+      rows.forEach(r=>setPercent(r, p.weights[r.dataset.id]||0));
       update();window.scrollTo(0,0);
     };
     if(!begin) return;

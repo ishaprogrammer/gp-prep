@@ -7,7 +7,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from app import accounts, students
-from app.controllers import exams
+from app.controllers import exams, practice
 from app.main import app
 
 
@@ -18,8 +18,14 @@ class ExamTests(unittest.TestCase):
         db = patch.object(exams, "DB", Path(folder.name) / "papers.db")
         db.start()
         self.addCleanup(db.stop)
+        # The tests use the first four sample questions, so their numbers stay fixed when more questions are added.
+        first = {"DEMO-AKT-0001", "DEMO-AKT-0002", "DEMO-KFP-0001", "DEMO-KFP-0002"}
+        self.bank = [q for q in exams.load_questions() if q["id"] in first]
+        for module in (exams, practice):
+            bank = patch.object(module, "load_questions", return_value=self.bank)
+            bank.start()
+            self.addCleanup(bank.stop)
         self.client = self.login("test-builder")
-        self.bank = exams.load_questions()
         s, t = list(dict.fromkeys(q["subject_id"] for q in self.bank))[:2]
         self.weights = {s: 50, t: 50}
         self.plan = dict(akt=2, kfp=2, minutes=2, weights=self.weights)
