@@ -24,6 +24,7 @@
   <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}?v={{ v }}" type="image/svg+xml">
   {% for font in ("inter", "source-serif-4") %}<link rel="preload" href="/static/fonts/{{ font }}.woff2" as="font" type="font/woff2" crossorigin>{% endfor %}
   <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v={{ v }}">
+  {% if student %}<link rel="stylesheet" href="/static/css/david.css?v={{ v }}">{% endif %}
   {% block head %}{% endblock %}
 <link rel="stylesheet" href="/static/css/refinements.css?v={{ asset_version() }}"></head>
 <body{% if student %} class="has-tabs"{% endif %}>
@@ -102,6 +103,8 @@
     <p class="search-none" role="status" hidden></p>
   </dialog>
   <dialog class="start" aria-label="Use credits"></dialog>
+  {% include "_david.html" %}
+  <script src="/static/js/david.js?v={{ v }}" defer></script>
   {% endif %}
 
   <script src="{{ url_for('static', path='js/app.js') }}?v={{ v }}"></script>

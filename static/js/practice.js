@@ -289,7 +289,7 @@
 
   // ---- Keyboard: a letter chooses an option, Enter checks the answer and then moves on ----
   document.addEventListener("keydown", function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || quiz.hidden || document.querySelector("dialog[open]")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || quiz.hidden || document.querySelector("dialog[open]") || e.target.closest('#david-toggle')) return;
     var card = cards[current];
     if (e.key === "Enter") {
       if (/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return; // Enter already presses these
