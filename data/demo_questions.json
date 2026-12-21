@@ -414,6 +414,602 @@
    "remove_before_launch": true
   },
   {
+   "id": "DEMO-AKT-0011",
+   "exam": "AKT",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urology & Sexual Health",
+   "stem": [
+    "Kirra Haddon, a 25-year-old dental nurse, books in at the Aboriginal community health service in the regional city where she now works. She is Aboriginal and grew up in a small rural town about 2 hours away. She wants a sexual health check because she has a new boyfriend and they plan to stop using condoms.",
+    "She has never had a sexually transmitted infection. Before this, she had 3 male partners and used condoms with each of them. Her periods are regular and she takes the combined oral contraceptive pill. She has no symptoms, no medical conditions, and her vaccinations are up to date. She does not smoke, drink alcohol or use other drugs.",
+    "You talk through the testing options in detail. Kirra is terrified of needles. After weighing up the pros and cons, she decides not to have any blood tests today."
+   ],
+   "question": "Which test is MOST appropriate to offer Kirra today?",
+   "select": 1,
+   "options": {
+    "A": "Clinician-collected endocervical swab for chlamydia, gonorrhoea and Mycoplasma genitalium NAAT",
+    "B": "Tell her HIV and syphilis blood tests are essential because of her risk, and she must have them",
+    "C": "First-void urine NAAT for chlamydia only",
+    "D": "Self-collected vaginal swab NAAT for chlamydia, gonorrhoea and trichomoniasis",
+    "E": "First-void urine NAAT for chlamydia and gonorrhoea"
+   },
+   "correct": [
+    "D"
+   ],
+   "explanations": {
+    "A": "She has no symptoms, so a speculum examination is not needed when she can take an accurate swab herself. Mycoplasma genitalium testing is not advised in people without symptoms.",
+    "B": "HIV and syphilis tests should be offered, but after an informed discussion she has the right to say no. Pressure may stop her coming back.",
+    "C": "Chlamydia alone is not enough. Gonorrhoea and trichomoniasis also matter for a young Aboriginal woman from a rural and regional area.",
+    "D": "A self-collected vaginal swab is the preferred and most sensitive sample in women. It covers chlamydia, gonorrhoea and trichomoniasis without a needle or an examination.",
+    "E": "This covers chlamydia and gonorrhoea but leaves out trichomoniasis. Urine is also less sensitive than a vaginal swab in women."
+   },
+   "key_point": "For a young, sexually active Aboriginal woman from a rural or regional area, offer a self-collected vaginal swab for chlamydia, gonorrhoea and trichomoniasis. Offer HIV and syphilis blood tests too, but respect her choice if she declines.",
+   "sources": [
+    {
+     "title": "Aboriginal and Torres Strait Islander People (STI Guidelines Australia)",
+     "publisher": "ASHM",
+     "url": "https://sti.guidelines.org.au/populations-and-situations/aboriginal-and-torres-strait-islander-people/"
+    },
+    {
+     "title": "National guide to preventive healthcare for Aboriginal and Torres Strait Islander people, fourth edition",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/getattachment/ef5164d0-14ce-40b6-bd2e-7fe38922f7d4/National-Guide-to-preventive-healthcare-for-Aboriginal-and-Torres-Strait-Islander-people.aspx"
+    }
+   ],
+   "clues": [
+    {
+     "text": "a 25-year-old dental nurse",
+     "meaning": "She is sexually active and under 30, so she should be offered STI screening at least once a year."
+    },
+    {
+     "text": "She is Aboriginal and grew up in a small rural town",
+     "meaning": "Young Aboriginal people outside the cities have higher STI rates, including trichomoniasis."
+    },
+    {
+     "text": "they plan to stop using condoms",
+     "meaning": "Testing before condoms stop is sensible. Her partner should be offered a check too."
+    },
+    {
+     "text": "She has no symptoms",
+     "meaning": "This is screening, so a sample she takes herself is ideal and no examination is needed."
+    },
+    {
+     "text": "Kirra is terrified of needles",
+     "meaning": "Choose the test that covers the most infections without a needle."
+    },
+    {
+     "text": "she decides not to have any blood tests today",
+     "meaning": "An informed choice to decline must be respected. Offer the blood tests again next time."
+    }
+   ],
+   "case_study": {
+    "title": "An STI check without a needle: choose the right swab",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Kirra is young, sexually active and Aboriginal, and she has lived in rural and regional areas. Guidelines advise STI screening at least once a year for this group. Chlamydia and gonorrhoea are tested in everyone, and trichomoniasis is added where it is common, which includes many rural, regional and remote areas.",
+       "She cannot face a blood test today. The best choice is the test that covers the most infections with no needle and no examination."
+      ]
+     },
+     {
+      "heading": "Which sample?",
+      "table": {
+       "columns": [
+        "Sample",
+        "What it covers",
+        "For Kirra"
+       ],
+       "highlight_row": 0,
+       "rows": [
+        [
+         "Self-collected vaginal swab",
+         "Chlamydia, gonorrhoea and trichomoniasis by NAAT",
+         "Best choice: the most sensitive sample, and no examination"
+        ],
+        [
+         "First-void urine",
+         "Chlamydia and gonorrhoea",
+         "Good for men, but less sensitive than a vaginal swab in women"
+        ],
+        [
+         "Endocervical swab taken by the doctor",
+         "The same infections, but needs a speculum",
+         "Not needed when she has no symptoms"
+        ],
+        [
+         "Blood tests",
+         "HIV, syphilis, hepatitis B and C",
+         "Offer them, but she has declined today"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Show her how to take the swab and give her a private place to do it.",
+       "Agree how she will get her results, and treat promptly if any test is positive.",
+       "Offer HIV and syphilis blood tests again at her next visit, and talk about ways to make needles easier, such as numbing cream.",
+       "Suggest that her new partner has a check as well.",
+       "Repeat screening at least once a year while she is 30 or younger."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "She develops vaginal discharge, pelvic pain, bleeding after sex or pain during sex.",
+       "A test is positive: treat her, contact her partners and retest as advised.",
+       "She becomes pregnant: offer syphilis, HIV and hepatitis B and C serology at the first antenatal visit."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0071",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0012",
+   "exam": "AKT",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urology & Sexual Health",
+   "stem": [
+    "Hamish Talbot, a 35-year-old restaurant manager, asks you for a prescription for HIV pre-exposure prophylaxis (PrEP). He and his boyfriend of 4 years split up last month. They had been monogamous, and both had negative HIV tests last year. Their last condomless sex was 4 weeks ago.",
+    "Hamish has a glass or two of wine after work, and more on weekends. Now and then he injects methamphetamine during sex. He takes no regular medicines and has never been diagnosed with an STI.",
+    "He has joined a dating app and has several dates lined up over the next few weeks. He tells you he probably won't use condoms with new partners."
+   ],
+   "question": "Which advice is MOST appropriate for Hamish?",
+   "select": 1,
+   "options": {
+    "A": "If his baseline tests are negative, dosing only around the times he has sex is a suitable choice for him",
+    "B": "He is not eligible for PrEP unless a partner is known to have HIV",
+    "C": "Because his last relationship was monogamous, he only needs blood tests for syphilis, HIV and hepatitis B and C before starting",
+    "D": "He needs one HIV test today and a second one in 8 weeks before PrEP can be prescribed",
+    "E": "Taking one tablet every day gives high protection once he has been on it for 7 days",
+    "F": "If he takes PrEP reliably, an STI check once a year is enough"
+   },
+   "correct": [
+    "E"
+   ],
+   "explanations": {
+    "A": "On-demand PrEP suits cisgender men whose only risk is sex. Anyone who injects drugs should take it every day, and Hamish injects methamphetamine.",
+    "B": "A partner with HIV is not required. A man who has sex with men and expects condomless sex with new partners is at risk and is eligible.",
+    "C": "Baseline checks also include a full STI screen and kidney function (eGFR). Hepatitis A immunity is worth checking too.",
+    "D": "One negative HIV test close to the start date is enough, and PrEP should not be held back for 8 weeks. PEP is only the question if a risky exposure happened in the last 72 hours.",
+    "E": "Taken as one tablet each day, PrEP protects him well from day 7 onwards. Because he injects drugs, daily dosing is the right schedule for him.",
+    "F": "People on PrEP need HIV and STI tests every 3 months, along with regular kidney checks."
+   },
+   "key_point": "Daily PrEP, one tablet a day, gives high protection after 7 days. People who inject drugs should take PrEP every day, not on demand.",
+   "sources": [
+    {
+     "title": "Time to achieving and maintaining protection (ASHM PrEP Guidelines)",
+     "publisher": "ASHM",
+     "url": "https://hiv.guidelines.org.au/prep-guidelines/goals-of-prep/time-to-achieving-and-maintaining-protection/"
+    },
+    {
+     "title": "The choice of PrEP schedule: daily versus on-demand PrEP (ASHM PrEP Guidelines)",
+     "publisher": "ASHM",
+     "url": "https://hiv.guidelines.org.au/prep-guidelines/goals-of-prep/the-choice-of-prep-schedule-daily-versus-on-demand-prep/"
+    }
+   ],
+   "clues": [
+    {
+     "text": "both had negative HIV tests last year",
+     "meaning": "Old results do not count. He needs a new HIV test before he starts."
+    },
+    {
+     "text": "Their last condomless sex was 4 weeks ago",
+     "meaning": "This is well past 72 hours, so PEP is not an option. Test for HIV, then start PrEP."
+    },
+    {
+     "text": "he injects methamphetamine during sex",
+     "meaning": "People who inject drugs should take PrEP every day, not on demand."
+    },
+    {
+     "text": "never been diagnosed with an STI",
+     "meaning": "He still needs a full STI screen before starting, then every 3 months on PrEP."
+    },
+    {
+     "text": "several dates lined up over the next few weeks",
+     "meaning": "He needs protection soon, so tell him when PrEP starts to work."
+    },
+    {
+     "text": "he probably won't use condoms with new partners",
+     "meaning": "Expected condomless sex with new partners makes him eligible for PrEP."
+    }
+   ],
+   "case_study": {
+    "title": "PrEP: who, which schedule, and when it works",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Hamish is a gay man leaving a monogamous relationship who expects condomless sex with new partners. That alone makes him eligible for PrEP. He also injects methamphetamine, which adds to his risk and decides his dosing schedule.",
+       "He has dates coming up, so he needs to know exactly when he will be protected."
+      ]
+     },
+     {
+      "heading": "Daily or on-demand?",
+      "table": {
+       "columns": [
+        "",
+        "Daily PrEP",
+        "On-demand PrEP"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "How it is taken",
+         "1 tablet every day",
+         "2 tablets 2 to 24 hours before sex, then 1 tablet 24 and 48 hours after the first dose"
+        ],
+        [
+         "Who can use it",
+         "Everyone at risk of HIV",
+         "Cisgender men whose risk comes only from sex"
+        ],
+        [
+         "People who inject drugs",
+         "Yes, the only advised option",
+         "No"
+        ],
+        [
+         "Chronic hepatitis B",
+         "Yes",
+         "No"
+        ],
+        [
+         "When protection starts",
+         "High protection after 7 days of daily tablets; cisgender men can start with 2 tablets to be protected sooner",
+         "From the double dose, taken at least 2 hours before sex"
+        ],
+        [
+         "TGA approval",
+         "Yes",
+         "No, it is off-label use supported by ASHM"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Before and during PrEP",
+      "list": [
+       "An HIV test on or shortly before the day he starts.",
+       "A full STI screen, including chlamydia and gonorrhoea at every site he has sex, and syphilis.",
+       "Hepatitis B and C tests. Vaccinate against hepatitis A and B if he is not immune.",
+       "Kidney function (eGFR) at the start and regularly after that.",
+       "HIV and STI tests every 3 months while he takes PrEP.",
+       "Offer sterile injecting equipment and support to cut down his methamphetamine use."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "A risky exposure in the last 72 hours: give PEP first, then move straight on to PrEP.",
+       "Fever, rash, sore throat or swollen glands: think of recent HIV infection and test before starting.",
+       "Chronic hepatitis B: daily PrEP only, as stopping and starting can cause a hepatitis flare.",
+       "An eGFR under 60 mL/min/1.73 m2: get specialist advice before using tenofovir-based PrEP."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0333",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0013",
+   "exam": "AKT",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Travel Medicine",
+   "stem": [
+    "Samir Haddad, a 38-year-old civil engineer, came home 3 weeks ago after 12 weeks of volunteering on a village water project in rural Vietnam. The day he flew in, he put sweats, chills, headache and tiredness down to jet lag, and they settled after 1 to 2 days. Last week he had a bout of nausea and diarrhoea and felt feverish again, but it was gone within 24 hours.",
+    "Over the last few days, fever and headache have kept coming back. He has no muscle aches, pain behind the eyes or blood in his stools. He has been taking paracetamol regularly and is still taking his doxycycline for malaria prevention. Before the trip he was vaccinated against typhoid and hepatitis A.",
+    "His temperature is 38.2°C. The rest of the examination is normal, with no abdominal tenderness, enlarged liver or spleen, neurological signs or rash. An urgent thick and thin blood film is negative, and his white cell count and differential are normal."
+   ],
+   "question": "Which diagnosis is MOST likely?",
+   "select": 1,
+   "options": {
+    "A": "Dengue fever",
+    "B": "Enteric (typhoid) fever",
+    "C": "Scrub typhus",
+    "D": "Hepatitis A infection",
+    "E": "Primary HIV infection (seroconversion illness)",
+    "F": "Q fever (Coxiella burnetii infection)",
+    "G": "Invasive meningococcal disease",
+    "H": "Malaria",
+    "I": "Seasonal influenza",
+    "J": "Secondary syphilis",
+    "K": "African tick-bite fever",
+    "L": "A viral haemorrhagic fever",
+    "M": "Yellow fever"
+   },
+   "correct": [
+    "H"
+   ],
+   "explanations": {
+    "A": "Dengue starts suddenly within 2 weeks of the bite, with severe muscle aches, pain behind the eyes and often a rash. White cells and platelets are often low.",
+    "B": "Typhoid gives a steady, climbing fever with abdominal symptoms and sometimes a large liver or spleen. He was vaccinated and has no abdominal signs.",
+    "C": "Scrub typhus usually leaves an eschar where the mite bit, often with a rash and swollen glands. None of these are present.",
+    "D": "He was vaccinated, and hepatitis A causes jaundice and abnormal liver tests rather than fevers that come and go.",
+    "E": "Seroconversion illness usually brings a rash, swollen glands, sore throat or mouth ulcers. Repeated fevers after travel fit malaria better.",
+    "F": "Q fever follows contact with cattle, sheep or goats and often causes pneumonia or hepatitis. Neither fits his story.",
+    "G": "This causes neck stiffness, light sensitivity or a purpuric rash, with a fast decline. He is stable with a normal examination.",
+    "H": "Fevers that come and go after time in a malaria area point strongly to malaria. One negative film and doxycycline use do not rule it out, so the films should be repeated.",
+    "I": "Influenza causes cough, sore throat and muscle aches, not repeated bouts of fever spread over weeks.",
+    "J": "Secondary syphilis usually shows a rash, lesions in the mouth or genitals, and swollen glands.",
+    "K": "It is a rickettsial infection picked up in sub-Saharan Africa, not Southeast Asia.",
+    "L": "These cause severe illness with bleeding and are very rare in travellers coming home from Vietnam.",
+    "M": "This virus is found in parts of Africa and South America, not Vietnam, and causes jaundice and bleeding."
+   },
+   "key_point": "In a traveller back from a malaria area, a fever that keeps returning is malaria until proven otherwise. A single negative film, or taking prophylaxis, does not rule it out, so repeat the films.",
+   "sources": [
+    {
+     "title": "Assessing fever in the returned traveller",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/assessing-fever-in-the-returned-traveller.html"
+    },
+    {
+     "title": "Malaria",
+     "publisher": "Victorian Department of Health",
+     "url": "https://www.health.vic.gov.au/infectious-diseases/malaria"
+    },
+    {
+     "title": "Dengue virus disease",
+     "publisher": "Victorian Department of Health",
+     "url": "https://www.health.vic.gov.au/infectious-diseases/dengue-virus-disease"
+    }
+   ],
+   "clues": [
+    {
+     "text": "a village water project in rural Vietnam",
+     "meaning": "Rural Southeast Asia carries a real malaria risk."
+    },
+    {
+     "text": "came home 3 weeks ago",
+     "meaning": "Three weeks after return is past dengue's short incubation but well within the range for malaria."
+    },
+    {
+     "text": "fever and headache have kept coming back",
+     "meaning": "Fevers that come and go are typical of malaria."
+    },
+    {
+     "text": "no muscle aches, pain behind the eyes",
+     "meaning": "These are hallmarks of dengue, so their absence points away from it."
+    },
+    {
+     "text": "still taking his doxycycline for malaria prevention",
+     "meaning": "Prophylaxis lowers the risk but does not rule malaria out, and it can keep parasite numbers too low to see."
+    },
+    {
+     "text": "An urgent thick and thin blood film is negative",
+     "meaning": "One negative film does not exclude malaria. Repeat it within 12 to 24 hours."
+    }
+   ],
+   "case_study": {
+    "title": "Fever after Southeast Asia: think of malaria first",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Samir spent 3 months in rural Vietnam, where mosquitoes spread malaria. Since coming home he has had short bouts of fever, sweats and headache, with well spells in between. That on-and-off pattern is typical of malaria.",
+       "His negative film does not settle the question. Parasite numbers in the blood rise and fall, and doxycycline can keep them low without curing the infection. Doxycycline also does not clear the liver stage of vivax malaria, which can cause illness weeks later."
+      ]
+     },
+     {
+      "heading": "Matching the fever to the clues",
+      "table": {
+       "columns": [
+        "Infection",
+        "Usual incubation",
+        "Helpful clues",
+        "Fits Samir?"
+       ],
+       "highlight_row": 0,
+       "rows": [
+        [
+         "Malaria",
+         "Usually 1 to 2 weeks, but can be weeks to months, especially after prophylaxis",
+         "Fevers that come and go, sweats, headache; one negative film does not exclude it",
+         "Yes"
+        ],
+        [
+         "Dengue fever",
+         "Under 10 days",
+         "Sudden fever, severe muscle aches, pain behind the eyes, rash, low white cells and platelets",
+         "No"
+        ],
+        [
+         "Typhoid fever",
+         "10 to 21 days",
+         "Steady rising fever, abdominal symptoms, large liver or spleen",
+         "Less likely: vaccinated, no abdominal signs"
+        ],
+        [
+         "Scrub typhus",
+         "Under 10 days",
+         "Eschar at the mite bite, rash, swollen glands",
+         "No eschar"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "What to do now",
+      "list": [
+       "Repeat the thick and thin films within 12 to 24 hours, ideally while his temperature is rising.",
+       "Send the films to a laboratory with experience in malaria diagnosis.",
+       "Keep testing until malaria is confirmed or excluded.",
+       "Check his full blood count and kidney and liver function, and look for signs of severe disease.",
+       "If malaria is confirmed, get infectious diseases advice and notify the health department."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Confusion, drowsiness, breathlessness, jaundice, dark urine or low blood pressure: send him to the emergency department now, as this may be severe malaria.",
+       "A new rash, bleeding or a low platelet count: reconsider dengue and other infections.",
+       "An eschar or swollen glands: think of scrub typhus or another rickettsial infection."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0135",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0014",
+   "exam": "AKT",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urinary Disorders",
+   "stem": [
+    "Barry Whitcombe, a 71-year-old retired train driver, says his urine flow has been getting weaker over the past year. He often feels his bladder has not fully emptied, and he gets up 3 or 4 times each night to pass urine. He then lies awake for a long time, and he says it is wearing him down.",
+    "He has already switched to decaf tea, given up his evening beer and stopped drinking after dinner, but nothing has changed. His pulse is 78 beats per minute and his blood pressure is 134/84 mmHg. His abdomen is soft and not tender. On rectal examination the prostate is smoothly and evenly enlarged.",
+    "His recent PSA is 2.3 ng/mL (reference range below 4.5 ng/mL). Kidney function and urinalysis are normal. Ultrasound confirms that the gland is moderately enlarged."
+   ],
+   "question": "What is the BEST next step in his care?",
+   "select": 1,
+   "options": {
+    "A": "Refer to a urologist for a prostate biopsy",
+    "B": "Prazosin 0.5 mg orally twice daily",
+    "C": "CT scan of the kidneys, ureters and bladder",
+    "D": "Reassure him and repeat the PSA in 6 months",
+    "E": "Tamsulosin modified-release 400 microgram orally once daily",
+    "F": "Ask him to cut his fluid intake further",
+    "G": "Trimethoprim 300 mg orally once daily for 14 days",
+    "H": "Reassure him and review in 6 months",
+    "I": "CT intravenous pyelogram",
+    "J": "Refer to a urologist for transurethral resection of the prostate"
+   },
+   "correct": [
+    "E"
+   ],
+   "explanations": {
+    "A": "His PSA is normal and the prostate feels smooth and benign. Nothing here suggests cancer, so a biopsy is not needed.",
+    "B": "Prazosin is an alpha blocker, but it is non-selective. It causes more dizziness and low blood pressure on standing and needs doses through the day, so it is not the first choice.",
+    "C": "This scan looks for stones. He has no pain, no blood in the urine and no sign of a blocked kidney.",
+    "D": "The PSA is already normal. Repeating it does nothing for symptoms that are troubling him now.",
+    "E": "Bothersome urinary symptoms from benign prostatic hyperplasia (BPH) are first treated with a selective alpha blocker. Tamsulosin relaxes the muscle at the bladder neck and inside the gland, which improves the flow.",
+    "F": "He has already cut back on caffeine, alcohol and evening drinks. Lifestyle steps have been tried, so medicine comes next.",
+    "G": "His urinalysis is normal, so there is no infection to treat.",
+    "H": "His symptoms are affecting his sleep and quality of life. Watchful waiting suits mild symptoms that do not bother the patient.",
+    "I": "There is no blood in the urine and no concern about the kidneys or ureters, so this imaging adds nothing.",
+    "J": "Surgery is kept for severe symptoms, complications such as retention, or symptoms that do not improve with medicine."
+   },
+   "key_point": "Bothersome lower urinary tract symptoms from BPH, with a normal PSA and a benign-feeling prostate, are first treated with a selective alpha blocker such as tamsulosin once lifestyle steps have been tried.",
+   "sources": [
+    {
+     "title": "Drugs for benign prostatic hypertrophy",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/drugs-for-benign-prostatic-hypertrophy.html"
+    },
+    {
+     "title": "Review and update of benign prostatic hyperplasia in general practice",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/ajgp/2018/july/benign-prostatic-hyperplasia"
+    }
+   ],
+   "clues": [
+    {
+     "text": "getting weaker over the past year",
+     "meaning": "A slow stream that builds over months points to a blockage at the prostate."
+    },
+    {
+     "text": "gets up 3 or 4 times each night to pass urine",
+     "meaning": "Getting up at night to pass urine is a common symptom of BPH."
+    },
+    {
+     "text": "it is wearing him down",
+     "meaning": "The symptoms bother him. That, not the size of the prostate, is the reason to treat."
+    },
+    {
+     "text": "given up his evening beer and stopped drinking after dinner",
+     "meaning": "Fluid and alcohol changes have been tried without success."
+    },
+    {
+     "text": "smoothly and evenly enlarged",
+     "meaning": "A smooth, even gland feels benign. A hard or lumpy one would need a urology referral."
+    },
+    {
+     "text": "PSA is 2.3 ng/mL",
+     "meaning": "A normal PSA does not point to cancer, so a biopsy is not needed."
+    },
+    {
+     "text": "Kidney function and urinalysis are normal",
+     "meaning": "There is no infection and no sign of kidney damage from back pressure."
+    }
+   ],
+   "case_study": {
+    "title": "BPH: treat the bother, not the size",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "As men age, the prostate grows and squeezes the urethra. Smooth muscle at the bladder neck and inside the gland tightens the squeeze further. The result is a weak stream, a sense of not emptying, and getting up at night.",
+       "Barry has a benign-feeling gland, a normal PSA, normal kidneys and clear urine. Lifestyle changes have not helped, and he is bothered. That is the point to start medicine."
+      ]
+     },
+     {
+      "heading": "Two alpha blockers compared",
+      "table": {
+       "columns": [
+        "",
+        "Tamsulosin",
+        "Prazosin"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Which receptors",
+         "Mainly alpha-1A receptors in the prostate",
+         "All alpha-1 receptors, including those in blood vessels"
+        ],
+        [
+         "Dosing",
+         "Once daily, modified release, no dose build-up",
+         "Two or three times daily, dose built up slowly"
+        ],
+        [
+         "Dizziness and low blood pressure on standing",
+         "Less common",
+         "More common"
+        ],
+        [
+         "Other side effects",
+         "Ejaculation problems",
+         "Dizziness and headache"
+        ],
+        [
+         "Place for urinary symptoms",
+         "First choice",
+         "Not recommended by current guidelines"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Starting tamsulosin",
+      "list": [
+       "Warn him about dizziness when he stands up, and about changes to ejaculation.",
+       "Ask about planned cataract surgery. Alpha blockers can cause floppy iris syndrome, so the eye surgeon needs to know.",
+       "Review him after a few weeks. Alpha blockers work quickly, so a lack of benefit soon becomes clear.",
+       "If the prostate is large, a 5-alpha-reductase inhibitor such as dutasteride can be added to shrink it over several months."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "He cannot pass urine, or his bladder can be felt after he voids.",
+       "Blood in the urine, repeated urine infections or bladder stones.",
+       "Kidney function gets worse, or the ultrasound shows a swollen kidney.",
+       "The PSA rises, or the prostate feels hard or lumpy. Refer him to a urologist.",
+       "Symptoms stay severe despite medicine. Surgery such as TURP may then be offered."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0239",
+   "remove_before_launch": true
+  },
+  {
    "id": "DEMO-KFP-0001",
    "exam": "KFP",
    "subject_id": "urology-sexual-travel",
@@ -898,6 +1494,173 @@
    "remove_before_launch": true
   },
   {
+   "id": "DEMO-KFP-0010",
+   "exam": "KFP",
+   "subject_id": "urology-sexual-travel",
+   "topic": "Urinary Disorders",
+   "stem": [
+    "Karen Ngata, a 47-year-old real estate agent, has been leaking urine more and more over the past 6 months. Some leaks happen when she coughs, laughs or bends to pick something up. At other times she gets a sudden, strong urge and cannot reach the toilet in time. She has no pain passing urine, no blood in her urine and no abdominal pain.",
+    "She is obese and has mild hypertension, but takes no regular medicines. She has never smoked and avoids alcohol. She has a cup of tea with breakfast and sips diet lemonade through the afternoon. Her urinalysis and other investigations are normal. You diagnose mixed urinary incontinence."
+   ],
+   "question": "Which non-medicine measures should she start with? Select FOUR (4) options.",
+   "select": 4,
+   "options": {
+    "A": "Rest in bed as much as possible",
+    "B": "Supervised pelvic floor muscle training",
+    "C": "Take a laxative every day to prevent straining",
+    "D": "Arrange urodynamic testing",
+    "E": "Gradual weight loss",
+    "F": "Drink more than 3 litres of fluid a day",
+    "G": "A course of acupuncture",
+    "H": "Cut down on salt",
+    "I": "Bladder training with timed voiding",
+    "J": "Give up heavy lifting and all strength exercise",
+    "K": "Fit a continence pessary",
+    "L": "Limit fluids to 1 to 1.5 litres a day",
+    "M": "Biofeedback sessions",
+    "N": "Drink about 6 to 8 cups of fluid a day, spread out",
+    "O": "Double void every time she uses the toilet"
+   },
+   "correct": [
+    "B",
+    "E",
+    "I",
+    "N"
+   ],
+   "explanations": {
+    "A": "Inactivity harms general health and does nothing to stop the leaks.",
+    "B": "Supervised pelvic floor muscle training is the core first-line treatment. It strengthens the support around the urethra and helps both stress and urge leaks.",
+    "C": "Avoiding constipation is sensible, but taking a laxative every day without a reason is not recommended.",
+    "D": "Urodynamic studies are a test, not a treatment. They are kept for complex cases or for planning surgery.",
+    "E": "Obesity raises the pressure on the bladder and pelvic floor. Losing weight reduces leaks in all types of incontinence.",
+    "F": "Drinking too much fills the bladder faster and makes leaking worse.",
+    "G": "There is no good evidence that acupuncture helps urinary incontinence.",
+    "H": "Less salt may help her blood pressure, but it is not a treatment for incontinence.",
+    "I": "Bladder training with timed voiding slowly stretches the time between toilet visits. It helps the urge part of her symptoms.",
+    "J": "Strength exercise protects her bones and muscles at this age. She can keep it up while she builds pelvic floor strength.",
+    "K": "A continence pessary is a second-line option for when first-line treatment has not worked.",
+    "L": "Cutting fluids this far concentrates the urine and can irritate the bladder. A normal, steady intake is the aim.",
+    "M": "Biofeedback can be added to pelvic floor training later for some women. It is not the first step.",
+    "N": "A steady, normal intake avoids both an over-full bladder and an irritated one. This is the usual advice for bladder health.",
+    "O": "Double voiding helps people who do not empty the bladder fully. That is not her problem."
+   },
+   "key_point": "First-line care for mixed urinary incontinence is pelvic floor muscle training, bladder training, weight loss when overweight, and a normal fluid intake of about 6 to 8 cups a day.",
+   "sources": [
+    {
+     "title": "Managing female stress urinary incontinence in a post mesh era: What to do and when to refer",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/ajgp/2024/may/managing-female-stress-urinary-incontinence-in-a-p"
+    },
+    {
+     "title": "Management of urinary incontinence in adults",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/management-of-urinary-incontinence-in-adults.html"
+    },
+    {
+     "title": "Bladder training",
+     "publisher": "Continence Health Australia",
+     "url": "https://www.continence.org.au/types-incontinence/bladder-training"
+    }
+   ],
+   "clues": [
+    {
+     "text": "when she coughs, laughs or bends to pick something up",
+     "meaning": "Leaks with effort point to the stress part of her incontinence."
+    },
+    {
+     "text": "a sudden, strong urge and cannot reach the toilet in time",
+     "meaning": "Leaks after a sudden urge point to the urge part. Both together mean mixed incontinence."
+    },
+    {
+     "text": "She is obese",
+     "meaning": "Extra weight presses on the bladder and pelvic floor. Weight loss reduces leaks."
+    },
+    {
+     "text": "sips diet lemonade through the afternoon",
+     "meaning": "Fizzy and artificially sweetened drinks can irritate the bladder. Ask how much she drinks in total."
+    },
+    {
+     "text": "no blood in her urine",
+     "meaning": "No haematuria, so there is no red flag needing urgent referral."
+    },
+    {
+     "text": "Her urinalysis and other investigations are normal",
+     "meaning": "Infection and other causes are excluded, so first-line conservative care can start."
+    }
+   ],
+   "case_study": {
+    "title": "Mixed incontinence: the first steps need no prescription",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Karen has two problems at once. A weak pelvic floor lets urine escape when pressure in the abdomen rises, such as with a cough. An overactive bladder squeezes without warning and causes urge leaks.",
+       "Her weight adds to the load on the pelvic floor, and some drinks can make the bladder more twitchy. All of these can be improved without medicine."
+      ]
+     },
+     {
+      "heading": "Stress or urge?",
+      "table": {
+       "columns": [
+        "",
+        "Stress leaks",
+        "Urge leaks"
+       ],
+       "rows": [
+        [
+         "Happens when",
+         "Coughing, sneezing, laughing or lifting",
+         "A sudden, strong need to go"
+        ],
+        [
+         "Usual amount",
+         "Small spurts",
+         "Can be a larger amount"
+        ],
+        [
+         "Main cause",
+         "Weak support of the urethra and bladder neck",
+         "Bladder muscle contracting too early"
+        ],
+        [
+         "Key first step",
+         "Pelvic floor muscle training",
+         "Bladder training with timed voiding"
+        ],
+        [
+         "Also helps",
+         "Weight loss and a normal fluid intake",
+         "Weight loss, a normal fluid intake and fewer bladder irritants"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Refer her to a continence physiotherapist or nurse continence specialist for supervised pelvic floor training. It takes several months to work.",
+       "Ask her to keep a bladder diary for a few days, then use timed voiding to slowly lengthen the gap between toilet visits.",
+       "Set a goal of gradual weight loss. Even a small loss can reduce leaks.",
+       "Aim for about 1.5 to 2 litres (6 to 8 cups) of fluid a day, spread out, and cut back on fizzy and caffeinated drinks.",
+       "In mixed incontinence, treat the urge part first. Some leaks thought to be stress leaks may then settle."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Blood in the urine, pain, or repeated urine infections.",
+       "Trouble emptying the bladder, or a lump or bulge in the vagina.",
+       "New neurological symptoms, such as leg weakness or numbness in the saddle area.",
+       "Past pelvic surgery or radiotherapy.",
+       "Little improvement after a good trial of first-line care. Refer her to discuss pessaries, medicines or surgery."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0311",
+   "remove_before_launch": true
+  },
+  {
    "id": "DEMO-AKT-0002",
    "exam": "AKT",
    "subject_id": "neurology",
@@ -1333,6 +2096,446 @@
     ]
    },
    "demo_source": "AKTREF-0229",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0015",
+   "exam": "AKT",
+   "subject_id": "neurology",
+   "topic": "Neurology A",
+   "stem": [
+    "Callum Whitford, a 33-year-old bus driver, woke yesterday morning unable to shut his left eye properly. Since then the whole left side of his face has dropped. His left ear feels blocked, and everyday noises seem uncomfortably loud on that side.",
+    "He has no double vision, trouble swallowing, facial numbness or vertigo. He is otherwise well and has never had a serious illness. Both ear canals and eardrums look normal.",
+    "On the left he cannot raise his eyebrow much, his eye stays partly open when he squeezes it shut, and his smile pulls across to the right. Otherwise, his neurological examination shows nothing abnormal."
+   ],
+   "question": "What is the MOST appropriate management now?",
+   "select": 1,
+   "options": {
+    "A": "Plain X-rays of the skull and temporal bone today",
+    "B": "Aciclovir 800 mg orally five times a day for 5 days on its own",
+    "C": "Prednisolone 1 mg/kg (maximum 75 mg) orally once a day for 5 days",
+    "D": "Explain that treatment will no longer help because more than 24 hours have passed",
+    "E": "Send him to the emergency department as a suspected stroke",
+    "F": "Blood tests for ESR and CRP to look for inflammation",
+    "G": "Prednisolone 5 mg orally once a day for 5 days",
+    "H": "Urgent ENT referral for surgery to decompress the facial nerve",
+    "I": "Tell him not to tape or patch the eye, as this may slow his recovery",
+    "J": "Urgent neurology referral for intravenous methylprednisolone",
+    "K": "Ask him to isolate at home while you notify the health department"
+   },
+   "correct": [
+    "C"
+   ],
+   "explanations": {
+    "A": "A typical Bell's palsy does not need imaging. Scans are kept for unusual features, slow recovery or a suspected tumour.",
+    "B": "An antiviral by itself does not improve recovery and is weaker than steroids. It can be added to prednisolone after a shared discussion, but it is not the main treatment.",
+    "C": "Weakness of the whole of one side of the face, forehead included, with loud sounds on that side and no other neurological signs, fits Bell's palsy. High-dose oral prednisolone started within 72 hours gives the best chance of full recovery.",
+    "D": "He is still well inside the 72-hour window, when steroids work best, so treatment should start today.",
+    "E": "His forehead is weak too, which places the problem in the facial nerve itself. A stroke usually leaves forehead movement intact.",
+    "F": "Inflammatory blood tests add little in a typical case. Keep them for presentations that do not fit.",
+    "G": "This dose is too low to help. Bell's palsy needs a high dose.",
+    "H": "Surgery has not been shown to help Bell's palsy and is not part of routine care.",
+    "I": "The eye does not close fully, so it can dry out and the cornea can be damaged. Lubricating drops, night ointment and taping the lid at night are essential.",
+    "J": "Oral prednisolone works well here. There is no need for intravenous steroids or a hospital referral.",
+    "K": "Bell's palsy does not spread from person to person and is not a notifiable disease."
+   },
+   "key_point": "Sudden weakness of one whole side of the face, forehead included, with no other neurological signs is Bell's palsy. Start high-dose oral prednisolone within 72 hours and protect the eye.",
+   "sources": [
+    {
+     "title": "Management of Bell’s palsy",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/management-of-bells-palsy.html"
+    },
+    {
+     "title": "A general practice approach to Bell’s palsy",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2016/november/a-general-practice-approach-to-bell%E2%80%99s-palsy/"
+    }
+   ],
+   "clues": [
+    {
+     "text": "woke yesterday morning",
+     "meaning": "Onset was about a day ago, well inside the 72-hour window for steroids."
+    },
+    {
+     "text": "the whole left side of his face has dropped",
+     "meaning": "Upper and lower face are both affected, as in a facial nerve lesion."
+    },
+    {
+     "text": "everyday noises seem uncomfortably loud on that side",
+     "meaning": "Hyperacusis: the nerve to the stapedius muscle is affected too."
+    },
+    {
+     "text": "no double vision, trouble swallowing, facial numbness or vertigo",
+     "meaning": "No other cranial nerve or brainstem signs, so the problem is limited to one nerve."
+    },
+    {
+     "text": "Both ear canals and eardrums look normal",
+     "meaning": "No ear infection or ear vesicles to suggest another cause."
+    },
+    {
+     "text": "he cannot raise his eyebrow much",
+     "meaning": "A weak forehead points to a lower motor neuron lesion, not a stroke."
+    }
+   ],
+   "case_study": {
+    "title": "Facial weakness: check the forehead first",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "The facial nerve runs through a narrow bony canal in the skull. In Bell's palsy it swells, probably after a viral infection, and gets squeezed. Every branch beyond that point stops working, so the forehead, eye and mouth are all weak.",
+       "The same nerve supplies a tiny muscle that damps loud sounds, which is why noises seem too loud. Steroids reduce the swelling, so starting them early matters."
+      ]
+     },
+     {
+      "heading": "Nerve or brain?",
+      "table": {
+       "columns": [
+        "Feature",
+        "Lower motor neuron (Bell's palsy)",
+        "Upper motor neuron (stroke)"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Forehead",
+         "Weak, cannot wrinkle",
+         "Moves normally, as both sides of the brain supply it"
+        ],
+        [
+         "Eye closure",
+         "Often incomplete",
+         "Usually complete"
+        ],
+        [
+         "Other signs",
+         "None, apart from taste change, dry eye or loud sounds",
+         "Arm or leg weakness, speech or vision problems"
+        ],
+        [
+         "Next step",
+         "High-dose oral prednisolone and eye care in general practice",
+         "Emergency department now"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Plan for Callum",
+      "list": [
+       "Prednisolone at a high dose by mouth, started today.",
+       "An antiviral can be added after discussion, but the extra benefit is small.",
+       "Lubricating drops by day, ointment and taping the eye shut at night, and sunglasses outdoors.",
+       "Report any eye pain, redness or change in vision straight away.",
+       "Most people recover well over weeks to a few months."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Other cranial nerves, the limbs or speech are affected.",
+       "Both sides of the face are weak.",
+       "There are blisters in the ear or on the palate, which suggests Ramsay Hunt syndrome.",
+       "The weakness came on slowly over weeks, or keeps coming back on the same side.",
+       "No sign of recovery after 1 month, or recovery still incomplete at 3 months: refer to a neurologist or ENT surgeon."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0257",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0016",
+   "exam": "AKT",
+   "subject_id": "neurology",
+   "topic": "Neurology B",
+   "stem": [
+    "Arjun Mehta, a 47-year-old refrigeration mechanic, wants help to stop his headaches from coming back. Over recent weeks he has had stabbing pain behind his right eye several times each day. Each attack lasts 20 to 40 minutes. During an attack his right eye waters and his right nostril drips clear fluid.",
+    "He has noticed that a beer or a glass of wine can set off an attack. Two nights ago the pain was so severe that his partner drove him to hospital. In the emergency department he was given a subcutaneous injection and high-flow oxygen by mask, and the pain settled. The hospital asked him to see his GP about treatment to make the attacks less frequent."
+   ],
+   "question": "Which medicine is the MOST appropriate to prevent further attacks?",
+   "select": 1,
+   "options": {
+    "A": "Propranolol 20 mg orally at night",
+    "B": "Immediate-release verapamil 80 mg orally three times a day for 2 weeks",
+    "C": "Intranasal sumatriptan 20 mg once a day",
+    "D": "Candesartan 4 mg orally once a day",
+    "E": "Modified-release carbamazepine 100 mg orally twice a day",
+    "F": "Arrange a home oxygen cylinder so he can give himself oxygen",
+    "G": "Amitriptyline 10 mg orally at night"
+   },
+   "correct": [
+    "B"
+   ],
+   "explanations": {
+    "A": "Propranolol is a migraine preventive. It does not stop cluster attacks.",
+    "B": "This is cluster headache, and verapamil is the first-line preventive. Start at 80 mg three times a day, raise the dose every 2 weeks as needed, and check an ECG before starting and after each increase.",
+    "C": "Sumatriptan stops an attack that has already started. Taking it every day does not prevent attacks.",
+    "D": "Candesartan is another migraine preventive and has no role in cluster headache.",
+    "E": "Carbamazepine treats trigeminal neuralgia, which gives brief electric-shock pains lasting seconds, not attacks like these.",
+    "F": "High-flow oxygen is a good way to stop a single attack, but it does not make attacks less frequent.",
+    "G": "Low-dose amitriptyline helps prevent migraine and tension-type headache. It has no place in preventing cluster attacks."
+   },
+   "key_point": "Severe one-sided attacks around the eye lasting under 3 hours, with a watering eye and runny nose on the same side, are cluster headache. Stop attacks with oxygen or a triptan, and prevent them with verapamil under ECG monitoring.",
+   "sources": [
+    {
+     "title": "Cluster headache in adults",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/cluster-headache-in-adults.html"
+    },
+    {
+     "title": "Management of chronic headache",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2014/march/chronic-headache"
+    }
+   ],
+   "clues": [
+    {
+     "text": "stabbing pain behind his right eye",
+     "meaning": "Strictly one-sided pain around the eye is typical of cluster headache."
+    },
+    {
+     "text": "several times each day",
+     "meaning": "Cluster attacks can come up to 8 times a day, often at night."
+    },
+    {
+     "text": "Each attack lasts 20 to 40 minutes",
+     "meaning": "Untreated attacks last 15 to 180 minutes, shorter than most migraines."
+    },
+    {
+     "text": "his right eye waters and his right nostril drips",
+     "meaning": "Autonomic signs on the same side as the pain point to a trigeminal autonomic headache."
+    },
+    {
+     "text": "a beer or a glass of wine can set off",
+     "meaning": "Alcohol reliably triggers attacks during a cluster bout."
+    },
+    {
+     "text": "a subcutaneous injection and high-flow oxygen by mask",
+     "meaning": "Sumatriptan injection and oxygen are acute treatments; he now needs prevention."
+    }
+   ],
+   "case_study": {
+    "title": "Cluster headache: stop the attack, then stop the bout",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Cluster headache is one of the trigeminal autonomic headaches. A body clock area in the brain, the hypothalamus, seems to switch the attacks on, so they often come at the same times each day and in bouts lasting weeks to months.",
+       "Patients pace or rock during an attack. People with migraine usually prefer to lie still in a dark room."
+      ]
+     },
+     {
+      "heading": "Telling one-sided head pain apart",
+      "table": {
+       "columns": [
+        "Feature",
+        "Cluster headache",
+        "Migraine",
+        "Trigeminal neuralgia"
+       ],
+       "highlight_column": 1,
+       "rows": [
+        [
+         "Length of attack",
+         "15 to 180 minutes",
+         "4 to 72 hours",
+         "Seconds"
+        ],
+        [
+         "How often",
+         "Up to 8 a day, in bouts",
+         "A few a month",
+         "Many a day, set off by touch or chewing"
+        ],
+        [
+         "Behaviour",
+         "Restless, cannot keep still",
+         "Lies still, avoids light and noise",
+         "Freezes during the shock"
+        ],
+        [
+         "Eye and nose signs",
+         "Watering eye, runny nose, droopy lid",
+         "Uncommon",
+         "None"
+        ],
+        [
+         "Preventive",
+         "Verapamil",
+         "Propranolol, amitriptyline, candesartan",
+         "Carbamazepine"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Plan for Arjun",
+      "list": [
+       "For attacks: sumatriptan 6 mg subcutaneously or 20 mg intranasally, or 100% oxygen at 7 to 12 L/min by non-rebreather mask for 15 minutes.",
+       "To prevent attacks: verapamil 80 mg three times a day for at least 2 weeks, then increase by 80 mg every 2 weeks if needed.",
+       "ECG before verapamil, at each dose change and once the dose is stable, as heart rhythm problems are common.",
+       "A short course of prednisolone can bridge the gap while verapamil takes effect.",
+       "Avoid alcohol during the bout. Taper verapamil slowly once the bout is over."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Arrange an MRI of the brain, including the pituitary area, to exclude a secondary cause.",
+       "Neurological signs that persist between attacks need urgent assessment.",
+       "Refer to a neurologist if attacks continue despite verapamil, or if there is no remission between bouts.",
+       "Oxygen is not safe for people who still smoke."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0308",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0017",
+   "exam": "AKT",
+   "subject_id": "neurology",
+   "topic": "Neurology C",
+   "stem": [
+    "Russell Abernethy, a 58-year-old quantity surveyor, has had headaches for about 6 months. They are at their worst when he wakes up and often come with nausea, though he has not vomited. Paracetamol dulls the pain a little but never clears it.",
+    "He finds it hard to focus at work, and reading has become a struggle. He keeps walking into door frames and furniture, and he now mixes up left and right. He only booked in because his team pointed out odd errors in his recent plans.",
+    "He does not smoke or drink alcohol, takes no regular medicines and has no relevant family history."
+   ],
+   "question": "Which part of the brain is MOST likely to be affected?",
+   "select": 1,
+   "options": {
+    "A": "Cerebellum",
+    "B": "Frontal lobe",
+    "C": "Pituitary gland",
+    "D": "Occipital lobe",
+    "E": "Brainstem",
+    "F": "Temporal lobe",
+    "G": "Parietal lobe",
+    "H": "Spinal cord",
+    "I": "Meninges"
+   },
+   "correct": [
+    "G"
+   ],
+   "explanations": {
+    "A": "A cerebellar problem shows as an unsteady walk, clumsy hands and poor coordination, not left–right confusion.",
+    "B": "A frontal lesion tends to change personality, judgement and planning. It would not explain mixing up left and right or walking into things.",
+    "C": "A pituitary mass presents with hormone problems or loss of the outer half of vision in both eyes from pressure on the optic chiasm.",
+    "D": "An occipital lesion mainly causes a visual field defect. It does not explain left–right confusion.",
+    "E": "A brainstem lesion causes cranial nerve palsies, limb weakness or drowsiness, not isolated spatial and reading problems.",
+    "F": "Temporal lobe lesions cause memory loss, seizures or trouble understanding speech.",
+    "G": "Left–right confusion and trouble reading point to the dominant parietal lobe, and walking into things suggests a spatial awareness problem. Morning headaches with nausea suggest raised pressure from a growing mass there.",
+    "H": "Spinal cord disease causes weakness and numbness below a level. It does not affect thinking or spatial skills.",
+    "I": "Meningeal disease causes headache and a stiff neck, but not focal cortical signs such as left–right confusion."
+   },
+   "key_point": "Left–right confusion, reading difficulty and spatial problems point to the parietal lobe. With headaches that are worse on waking, think of a space-occupying lesion and arrange an MRI of the brain.",
+   "sources": [
+    {
+     "title": "Current management of cerebral gliomas",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/ajgp/2020/april/current-management-of-cerebral-gliomas"
+    }
+   ],
+   "clues": [
+    {
+     "text": "has had headaches for about 6 months",
+     "meaning": "A new, lasting headache after 50 is a red flag."
+    },
+    {
+     "text": "at their worst when he wakes up",
+     "meaning": "Morning headache suggests raised intracranial pressure."
+    },
+    {
+     "text": "often come with nausea",
+     "meaning": "Nausea with morning headache adds to the concern about raised pressure."
+    },
+    {
+     "text": "reading has become a struggle",
+     "meaning": "Reading relies on the dominant parietal lobe near the angular gyrus."
+    },
+    {
+     "text": "keeps walking into door frames and furniture",
+     "meaning": "Poor spatial awareness or a field defect from a parietal lesion."
+    },
+    {
+     "text": "mixes up left and right",
+     "meaning": "Left–right confusion is a classic sign of a dominant parietal lesion."
+    },
+    {
+     "text": "his team pointed out odd errors",
+     "meaning": "Others often notice cognitive change before the patient does."
+    }
+   ],
+   "case_study": {
+    "title": "Find the lobe from the symptoms",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Russell has two problems at once. His headaches are new, worse on waking and come with nausea, which suggests rising pressure inside the skull. He also has new spatial and reading problems, which suggest a lesion in one area of the brain.",
+       "Together they point to a growing mass, such as a glioma or a metastasis. The parietal lobe helps us judge where things are in space. On the dominant side, usually the left, it also handles reading, writing, sums and telling left from right."
+      ]
+     },
+     {
+      "heading": "What each area does when it goes wrong",
+      "table": {
+       "columns": [
+        "Area",
+        "Typical problems"
+       ],
+       "highlight_row": 2,
+       "rows": [
+        [
+         "Frontal lobe",
+         "Personality change, poor judgement, loss of drive, weakness"
+        ],
+        [
+         "Temporal lobe",
+         "Memory loss, seizures, trouble understanding speech"
+        ],
+        [
+         "Parietal lobe",
+         "Left–right confusion, trouble reading, writing or with sums, neglect of one side, getting lost"
+        ],
+        [
+         "Occipital lobe",
+         "Loss of part of the visual field"
+        ],
+        [
+         "Cerebellum",
+         "Unsteady walk, clumsy hands, slurred speech"
+        ],
+        [
+         "Pituitary",
+         "Hormone problems, loss of outer vision in both eyes"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "What to do next",
+      "list": [
+       "Do a full neurological examination, including visual fields and fundoscopy for papilloedema.",
+       "Arrange an MRI of the brain, which is the right first test to find or exclude a lesion.",
+       "If a mass is found, refer urgently to a neurosurgeon.",
+       "Talk to him about driving and safety at work while he is being assessed."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Vomiting, drowsiness or papilloedema: send him to the emergency department the same day.",
+       "A seizure or new weakness needs urgent assessment.",
+       "Sudden severe headache suggests bleeding, not a slow-growing mass."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0216",
    "remove_before_launch": true
   },
   {
@@ -1834,12 +3037,333 @@
    "remove_before_launch": true
   },
   {
+   "id": "DEMO-KFP-0011",
+   "exam": "KFP",
+   "subject_id": "neurology",
+   "topic": "Neurology C",
+   "stem": [
+    "Desmond Kerslake, a 78-year-old retired boilermaker, comes in with his son, Paul, who has noticed his father's memory slipping over the past 12 months. Desmond forgets what was said in phone calls, misses booked appointments and keeps losing his keys and glasses. He often tells the same story twice in one visit. Some days he stops mid-sentence because he cannot find a word, and he now feels unsure of the way to his brother's house, a drive he has made for years.",
+    "Desmond says his mood and sleep are fine. Paul says he has lost interest in his woodwork and the weekend newspaper quiz. Paul now does his father's grocery shopping and helps keep the house clean. Desmond has no headache, change in vision, weight loss or weakness. He walks steadily and has no bladder trouble.",
+    "He has high blood pressure, high cholesterol and atrial fibrillation. His medicines are apixaban 5 mg twice daily, metoprolol 25 mg twice daily, perindopril 5 mg daily, hydrochlorothiazide 12.5 mg daily and atorvastatin 20 mg daily. He has never smoked and has a beer or two at family barbecues. He is alert and cooperative. He scores 23/30 on the Mini-Mental State Examination, losing points on delayed recall and on copying the intersecting pentagons. The neurological examination is normal."
+   ],
+   "question": "Which diagnoses fit Desmond's picture best? Select TWO (2) options.",
+   "select": 2,
+   "options": {
+    "A": "Delirium",
+    "B": "Dementia with Lewy bodies",
+    "C": "Normal age-related forgetfulness",
+    "D": "Mild cognitive impairment",
+    "E": "Vitamin B12 deficiency",
+    "F": "Chronic subdural haematoma",
+    "G": "Frontotemporal dementia",
+    "H": "Alzheimer's disease",
+    "I": "Hypothyroidism",
+    "J": "Korsakoff syndrome",
+    "K": "Normal pressure hydrocephalus",
+    "L": "Depressive pseudodementia",
+    "M": "Withdrawal from alcohol",
+    "N": "Vascular dementia",
+    "O": "Creutzfeldt-Jakob disease"
+   },
+   "correct": [
+    "D",
+    "H"
+   ],
+   "explanations": {
+    "A": "Delirium comes on over hours to days, with poor attention and a level of alertness that changes. Desmond has slowly declined over a year and is alert.",
+    "B": "You would expect visual hallucinations, alertness that comes and goes, and parkinsonism. He has none of these.",
+    "C": "Normal ageing brings occasional slips, not a steady decline over a year with a reduced test score.",
+    "D": "His impairment is still mild on testing, with an MMSE of 23/30 and a normal examination. Mild cognitive impairment is the prodromal stage of Alzheimer's disease, before dementia is established.",
+    "E": "B12 deficiency usually also brings numbness, tingling or a macrocytic anaemia, and none is described. B12 is still part of the routine blood screen.",
+    "F": "He takes apixaban, but there has been no fall, headache or focal sign, and the decline has been steady. Brain imaging is still part of the workup.",
+    "G": "Frontotemporal dementia usually starts with changes in personality, behaviour or language, not with forgetting recent events.",
+    "H": "Gradual loss of new memories over a year, with word-finding and visuospatial problems, is the typical early picture of Alzheimer's disease, the leading cause of dementia.",
+    "I": "An underactive thyroid can slow thinking, but you would expect tiredness, weight gain and feeling cold. Thyroid function is still checked in the screen.",
+    "J": "This follows years of heavy drinking and thiamine deficiency, with dense amnesia and confabulation. He drinks very little.",
+    "K": "Look for unsteady walking, urine incontinence and confusion together. His walking and bladder are normal.",
+    "L": "Depression can look like dementia, but his mood and sleep are normal. Losing interest in hobbies is also common in early dementia.",
+    "M": "Withdrawal brings tremor, sweating, a fast pulse and sudden confusion soon after stopping heavy drinking. He is a light drinker.",
+    "N": "He has vascular risk factors, but vascular dementia tends to drop in steps, often with focal signs. His decline is smooth and his examination is normal.",
+    "O": "CJD gets worse over weeks to months, with jerks of the muscles and poor balance. A slow decline over a year does not fit."
+   },
+   "key_point": "Slow loss of recent memory with word-finding and visuospatial problems points to Alzheimer's disease. While the deficits are still mild, this may be its mild cognitive impairment stage, so check for reversible causes before giving a label.",
+   "sources": [
+    {
+     "title": "Dementia, RACGP aged care clinical guide (Silver Book), Part A",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/silver-book/part-a/dementia"
+    },
+    {
+     "title": "Treatment for Alzheimer's disease: has anything changed?",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/treatment-for-alzheimers-disease-has-anything-changed.html"
+    }
+   ],
+   "clues": [
+    {
+     "text": "memory slipping over the past 12 months",
+     "meaning": "A slow decline over a year argues against delirium and rapid causes such as CJD."
+    },
+    {
+     "text": "forgets what was said in phone calls",
+     "meaning": "Trouble storing new memories is the earliest sign of Alzheimer's disease."
+    },
+    {
+     "text": "unsure of the way to his brother's house",
+     "meaning": "Getting lost on familiar routes shows visuospatial trouble, which fits Alzheimer's disease."
+    },
+    {
+     "text": "Desmond says his mood and sleep are fine",
+     "meaning": "This makes depression a less likely cause of the memory loss."
+    },
+    {
+     "text": "now does his father's grocery shopping",
+     "meaning": "It shows how far the problem now reaches into daily life."
+    },
+    {
+     "text": "scores 23/30 on the Mini-Mental State Examination",
+     "meaning": "A mildly reduced score: impairment is present but still mild."
+    },
+    {
+     "text": "The neurological examination is normal",
+     "meaning": "No focal signs, which argues against vascular dementia, a subdural haematoma or hydrocephalus."
+    }
+   ],
+   "case_study": {
+    "title": "Memory loss in older age: ageing, MCI or dementia?",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Desmond's story is one of slow change. Recent events do not stick, words are harder to find and familiar routes feel less certain. This is the usual early pattern of Alzheimer's disease, which first damages the parts of the brain that lay down new memories.",
+       "His deficits are still mild on testing. Alzheimer's disease often passes through a mild cognitive impairment stage, when the problems are clear on testing but dementia is not yet established."
+      ]
+     },
+     {
+      "heading": "Ageing, MCI or dementia?",
+      "table": {
+       "columns": [
+        "",
+        "Normal ageing",
+        "Mild cognitive impairment",
+        "Dementia"
+       ],
+       "highlight_column": 2,
+       "rows": [
+        [
+         "Memory",
+         "Occasional slips, recalled later",
+         "Worse than expected for age",
+         "Marked loss of new memories"
+        ],
+        [
+         "Test scores",
+         "Normal",
+         "Mildly reduced",
+         "Reduced, and falling over time"
+        ],
+        [
+         "Daily life",
+         "Independent",
+         "Largely independent, complex tasks take more effort",
+         "Needs help with everyday tasks"
+        ],
+        [
+         "Who notices",
+         "The person",
+         "The person or the family",
+         "Usually the family"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Before you settle on the label",
+      "list": [
+       "Check bloods for reversible causes: full blood count, electrolytes, calcium, glucose, thyroid function, vitamin B12 and folate.",
+       "Arrange a CT or MRI of the brain to look for stroke, a subdural haematoma, a tumour or hydrocephalus.",
+       "Screen for depression and review any medicines that can dull thinking.",
+       "Talk with Desmond and Paul about driving, safety and planning ahead, and consider referral to a geriatrician or memory clinic."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Decline over weeks rather than months: think of CJD, a tumour or a subdural haematoma, especially on apixaban.",
+       "Sudden change or alertness that comes and goes: think of delirium.",
+       "Early personality change or loss of social control: think of frontotemporal dementia.",
+       "Hallucinations, falls or parkinsonism: think of dementia with Lewy bodies.",
+       "New gait change and incontinence: think of normal pressure hydrocephalus."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0223",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0012",
+   "exam": "KFP",
+   "subject_id": "neurology",
+   "topic": "Neurology A",
+   "stem": [
+    "Leanne Kowalczyk, a 56-year-old florist, comes in with her partner. Over 6 months she has had spells of dizziness that are slowly getting worse. She says the room seems to tilt and drift even when she is sitting still. On bad days she will not drive the delivery van. Over the same months her left ear has started ringing, and sounds have become duller on that side.",
+    "She has high blood pressure, high cholesterol and knee osteoarthritis, for which she goes to a weekly hydrotherapy class. She takes atorvastatin 40 mg and irbesartan 150 mg daily. She smokes, with a 25 pack-year history, and has one or two glasses of wine most evenings. She lives with her partner and two teenage sons.",
+    "On examination, Rinne's test is positive in both ears and Weber's test lateralises to the right. The Dix-Hallpike test and the head impulse test are both negative. She has patchy numbness of the face in the trigeminal nerve distribution."
+   ],
+   "question": "Which investigations would you request to confirm your working diagnosis? Select TWO (2) options.",
+   "select": 2,
+   "options": {
+    "A": "CT scan of the brain",
+    "B": "Thyroid function tests",
+    "C": "Contrast-enhanced MRI of the brain and internal auditory canals",
+    "D": "Tympanometry",
+    "E": "Doppler ultrasound of the carotid arteries",
+    "F": "Full blood count",
+    "G": "Vestibular evoked myogenic potential testing",
+    "H": "MRI of the brain without contrast",
+    "I": "Pure tone audiometry",
+    "J": "Auditory brainstem response testing",
+    "K": "Vitamin B12 and folate levels",
+    "L": "Caloric testing of the balance organs",
+    "M": "Genetic testing for inherited hearing loss",
+    "N": "PET scan"
+   },
+   "correct": [
+    "C",
+    "I"
+   ],
+   "explanations": {
+    "A": "CT can miss small tumours in the internal auditory canal. It is only used when MRI cannot be done.",
+    "B": "Thyroid disease does not explain one-sided hearing loss with facial numbness.",
+    "C": "This is the test of choice for a suspected vestibular schwannoma. Thin slices with gadolinium can show tumours only a few millimetres across.",
+    "D": "Tympanometry checks the eardrum and middle ear. Her tuning fork tests show the loss is sensorineural, not conductive.",
+    "E": "Carotid disease does not cause one-sided hearing loss and facial numbness that build over months.",
+    "F": "A blood count will not help find the cause of her hearing loss and dizziness.",
+    "G": "This tests the balance organs. It does not show a tumour on the nerve.",
+    "H": "Without contrast and fine cuts through the internal auditory canals, a small tumour can be missed.",
+    "I": "Audiometry confirms and measures the one-sided sensorineural loss. High-pitched hearing is often the worst affected in that ear.",
+    "J": "This test can suggest a problem behind the cochlea, but it is less sensitive than MRI. In Australia it is mainly used for newborn hearing screening.",
+    "K": "Low levels can cause nerve symptoms, but they would not explain this one-sided pattern.",
+    "L": "Caloric testing measures balance function. It cannot diagnose the lesion you suspect.",
+    "M": "Her symptoms began in midlife and affect one side. Genetic testing is not indicated.",
+    "N": "PET looks at metabolic activity, mostly in cancer. It has no role in finding a vestibular schwannoma."
+   },
+   "key_point": "One-sided sensorineural hearing loss and tinnitus, especially with imbalance or facial numbness, need pure tone audiometry and a contrast MRI of the internal auditory canals to look for a vestibular schwannoma.",
+   "sources": [
+    {
+     "title": "MRI brain imaging",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2013/november/mri-brain-imaging"
+    },
+    {
+     "title": "Diagnosis and management of hearing loss in elderly patients",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2016/june/diagnosis-and-management-of-hearing-loss-in-elderl"
+    }
+   ],
+   "clues": [
+    {
+     "text": "spells of dizziness that are slowly getting worse",
+     "meaning": "A slow build over months fits a slow-growing lesion more than an inner ear attack."
+    },
+    {
+     "text": "her left ear has started ringing",
+     "meaning": "Tinnitus in one ear is a common early sign of a vestibular schwannoma."
+    },
+    {
+     "text": "sounds have become duller on that side",
+     "meaning": "Hearing loss in one ear needs a cause found."
+    },
+    {
+     "text": "Rinne's test is positive in both ears",
+     "meaning": "Air conduction beats bone conduction on both sides, so there is no conductive loss."
+    },
+    {
+     "text": "Weber's test lateralises to the right",
+     "meaning": "Sound moves to the better ear, so the left-sided loss is sensorineural."
+    },
+    {
+     "text": "Dix-Hallpike test and the head impulse test are both negative",
+     "meaning": "This makes BPPV and vestibular neuritis unlikely."
+    },
+    {
+     "text": "patchy numbness of the face in the trigeminal nerve distribution",
+     "meaning": "The trigeminal nerve lies close to the hearing nerve, so a mass there can affect both."
+    }
+   ],
+   "case_study": {
+    "title": "One ear, one nerve: do not miss a vestibular schwannoma",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "A vestibular schwannoma, also called an acoustic neuroma, is a benign, slow-growing tumour on the nerve that carries hearing and balance. It sits where the nerve leaves the brainstem, close to the trigeminal and facial nerves.",
+       "Most patients first notice hearing loss and tinnitus in one ear. Because the tumour grows slowly, the brain partly adjusts, so unsteadiness is more common than violent spinning. Facial numbness suggests the tumour is pressing on the trigeminal nerve."
+      ]
+     },
+     {
+      "heading": "Conductive or sensorineural?",
+      "table": {
+       "columns": [
+        "Test",
+        "Conductive loss in the left ear",
+        "Sensorineural loss in the left ear"
+       ],
+       "highlight_column": 2,
+       "rows": [
+        [
+         "Rinne on the left",
+         "Negative: bone is louder than air",
+         "Positive: air is louder than bone"
+        ],
+        [
+         "Weber",
+         "Heard in the left (affected) ear",
+         "Heard in the right (better) ear"
+        ],
+        [
+         "Audiogram",
+         "A gap between air and bone results",
+         "Both reduced, often worst at high pitches"
+        ],
+        [
+         "Next step",
+         "Check the ear canal and middle ear",
+         "Look for a cause behind the cochlea with MRI"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Why these two tests",
+      "paragraphs": [
+       "Pure tone audiometry confirms that the loss is sensorineural and shows how uneven the two ears are.",
+       "Contrast MRI with thin slices through the internal auditory canals can find tumours of 1 to 2 mm. If MRI is not possible, high-resolution CT is a less sensitive option."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Hearing loss that comes on over hours to 3 days is sudden sensorineural hearing loss. Refer the same day, as early treatment matters.",
+       "New facial weakness, or trouble swallowing or speaking.",
+       "Headache, vomiting, drowsiness or clumsy walking, which may mean a large tumour pressing on the brainstem.",
+       "Sudden severe vertigo with other neurological signs. Treat it as a possible stroke.",
+       "Once a tumour is found, refer her to an ENT surgeon or neurosurgeon to plan care."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0170",
+   "remove_before_launch": true
+  },
+  {
    "id": "DEMO-AKT-0007",
    "exam": "AKT",
    "subject_id": "respiratory",
    "topic": "Asthma Handbook",
    "stem": [
-    "Tanya Marchetti, a 42-year-old primary school teacher, comes in for a whooping cough booster because her sister is expecting a baby. Her asthma diagnosis is well documented in her file. Her preventer is fluticasone propionate 250 mcg inhaled once a day, but her last script for it was written more than a year ago.",
+    "Tanya Goldberg, a 42-year-old primary school teacher, comes in for a whooping cough booster because her sister is expecting a baby. Her asthma diagnosis is well documented in her file. Her preventer is fluticasone propionate 250 mcg inhaled once a day, but her last script for it was written more than a year ago.",
     "When you ask, she says she stopped the preventer about 6 months ago because she felt fine. Over the last few months she has needed her salbutamol 100 mcg puffer at least once a week.",
     "Her chest moves equally on both sides, her lungs are clear and the percussion note is normal. Her oxygen saturation is 98% on room air."
    ],
@@ -2444,6 +3968,414 @@
    "remove_before_launch": true
   },
   {
+   "id": "DEMO-AKT-0018",
+   "exam": "AKT",
+   "subject_id": "respiratory",
+   "topic": "Asthma Handbook",
+   "stem": [
+    "Joel Ramsay, a 25-year-old apprentice electrician, comes in for his yearly flu vaccine and to renew his asthma scripts. His asthma was diagnosed 3 years ago. For the last 14 months he has used budesonide 200 mcg Turbuhaler, two inhalations twice a day, with no change in dose.",
+    "He uses his salbutamol puffer about once a week, two puffs at a time. He does not wake at night with asthma, and he has no cough or wheeze when he plays weekend soccer. He has had no asthma flare-ups in the past year. He gave up cigarettes when his asthma was diagnosed and has a few beers on Saturdays.",
+    "As a toddler he had hives and a swollen lip after eating peanuts, and he still avoids them. He takes no other medicines. You give him his flu vaccine today."
+   ],
+   "question": "Which plan for his asthma treatment is MOST appropriate?",
+   "select": 1,
+   "options": {
+    "A": "Stop the budesonide altogether",
+    "B": "Start budesonide-formoterol 100/6 mcg Turbuhaler, two inhalations twice a day, in place of budesonide",
+    "C": "Lower the dose to budesonide 200 mcg Turbuhaler, one inhalation twice a day",
+    "D": "Keep the current doses and see him again in 12 months",
+    "E": "Replace budesonide with montelukast 10 mg orally once a day",
+    "F": "Refer him for allergy testing before any change to his inhalers",
+    "G": "Switch to fluticasone propionate 250 mcg Accuhaler, one inhalation twice a day",
+    "H": "Raise the dose to budesonide 200 mcg Turbuhaler, three inhalations twice a day"
+   },
+   "correct": [
+    "C"
+   ],
+   "explanations": {
+    "A": "Taking away the inhaled corticosteroid (ICS) altogether raises his risk of a severe flare-up. Adults with asthma should always stay on some ICS.",
+    "B": "This adds a long-acting beta2 agonist he does not need. With good control, the aim is less treatment, not an extra medicine.",
+    "C": "His control has been good for far longer than 3 months, so it is time to step down. Halving budesonide from 800 to 400 mcg a day moves him from a medium to a low ICS dose.",
+    "D": "After a few months of good control, a step-down should be offered. Another year on a medium dose adds side-effect risk with no extra benefit.",
+    "E": "Montelukast on its own controls asthma less well than an ICS and is only used as an add-on. It also has known neuropsychiatric side effects.",
+    "F": "His peanut allergy has nothing to do with his preventer. No testing is needed before the dose is adjusted.",
+    "G": "Fluticasone propionate 500 mcg a day is still a medium dose. Swapping to another ICS at the same level gains nothing.",
+    "H": "Budesonide 1200 mcg a day is a high dose. Stepping up makes no sense when his symptoms are well controlled."
+   },
+   "key_point": "After 2 to 3 months of good asthma control and a low flare-up risk, step down to the lowest dose that keeps control. Lower the ICS dose by about 25 to 50%, but never stop ICS completely.",
+   "sources": [
+    {
+     "title": "How to step down asthma preventer treatment in patients with well-controlled asthma – more is not always better",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/how-to-step-down-asthma-preventer-treatment-in-patients-with-well-controlled-asthma-more-is-not-always-better.html"
+    },
+    {
+     "title": "Adjusting treatment for adults and adolescents, Australian Asthma Handbook",
+     "publisher": "National Asthma Council Australia",
+     "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/medication-management/adjusting-treatment-for-adults-and-adolescents"
+    },
+    {
+     "title": "Assessing and reviewing asthma in adults and adolescents, Australian Asthma Handbook",
+     "publisher": "National Asthma Council Australia",
+     "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/principles-of-management/assessing-and-reviewing-asthma-in-adults-and-adolescents"
+    }
+   ],
+   "clues": [
+    {
+     "text": "For the last 14 months",
+     "meaning": "A long, stable spell on the same dose. Step-down can be considered after 2 to 3 months of good control."
+    },
+    {
+     "text": "two inhalations twice a day, with no change in dose",
+     "meaning": "That is 800 mcg of budesonide a day, a medium ICS dose."
+    },
+    {
+     "text": "about once a week",
+     "meaning": "Reliever use on 2 days a week or less is a sign of good control."
+    },
+    {
+     "text": "He does not wake at night with asthma",
+     "meaning": "No night symptoms, another sign of good control."
+    },
+    {
+     "text": "no cough or wheeze when he plays weekend soccer",
+     "meaning": "Asthma is not limiting his activity."
+    },
+    {
+     "text": "no asthma flare-ups in the past year",
+     "meaning": "His flare-up risk is low, so a step-down is safe."
+    },
+    {
+     "text": "hives and a swollen lip after eating peanuts",
+     "meaning": "A food allergy, which does not change his inhaler choice."
+    }
+   ],
+   "case_study": {
+    "title": "Well-controlled asthma: find the lowest dose that works",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Joel has had good asthma control for over a year on a medium dose of budesonide. He rarely needs his reliever, sleeps through the night and plays sport without symptoms.",
+       "Higher ICS doses add little extra benefit for most people but bring more side effects, such as hoarseness and oral thrush, and at high doses effects on bones and eyes. Good control is the signal to look for the lowest dose that still works."
+      ]
+     },
+     {
+      "heading": "Where does each budesonide dose sit?",
+      "table": {
+       "columns": [
+        "Daily budesonide dose",
+        "ICS dose level",
+        "Regimen in this question"
+       ],
+       "highlight_row": 0,
+       "rows": [
+        [
+         "200 to 400 mcg",
+         "Low",
+         "200 mcg, one inhalation twice a day (400 mcg): the step-down"
+        ],
+        [
+         "500 to 800 mcg",
+         "Medium",
+         "200 mcg, two inhalations twice a day (800 mcg): Joel's current dose"
+        ],
+        [
+         "More than 800 mcg",
+         "High",
+         "200 mcg, three inhalations twice a day (1200 mcg)"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Stepping down safely",
+      "list": [
+       "Check that control has been good for at least 2 to 3 months: symptoms and reliever use on 2 days a week or less, no night symptoms and no activity limits.",
+       "Check his inhaler technique and that he takes the preventer every day.",
+       "Do not step down during a respiratory infection, heavy allergen exposure, travel or pregnancy.",
+       "Lower the ICS dose by about 25 to 50% at a time, and update his written asthma action plan.",
+       "Review him 4 to 8 weeks after each change.",
+       "Never stop ICS completely. The least intensive option in the Handbook is as-needed low-dose budesonide-formoterol."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Symptoms or reliever use rise above 2 days a week after the change: go back to the previous dose.",
+       "Any flare-up that needs oral steroids or an emergency department visit.",
+       "He would rather not take a daily preventer: discuss switching to as-needed budesonide-formoterol.",
+       "He starts smoking again, which makes control harder and raises flare-up risk."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0315",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0019",
+   "exam": "AKT",
+   "subject_id": "respiratory",
+   "topic": "Respiratory B",
+   "stem": [
+    "Kayla Brennan, a 15-year-old Year 10 student, comes to see you by herself for the first time. She has had a runny nose and a cough for 3 days, and her chest now feels tight and wheezy. She has asthma and uses a salbutamol puffer when she needs it. A rapid antigen test for COVID-19 this morning was negative.",
+    "When you ask about smoking, she tells you she has about 10 cigarettes a day. She smokes more on weekends out with friends, and sometimes cannabis as well. She lights her first cigarette within 15 minutes of getting up and feels irritable and restless if she goes without. She rarely drinks alcohol. She works weekend shifts at a bakery and says she has been thinking about quitting."
+   ],
+   "question": "Which response to her smoking is MOST appropriate?",
+   "select": 1,
+   "options": {
+    "A": "Recommend varenicline, the strongest quit medicine for every age group",
+    "B": "Offer nicotine replacement therapy, which is safe at her age, together with quit support",
+    "C": "Suggest that she switch to vaping as a first-line way to quit",
+    "D": "Reassure her that 10 or fewer cigarettes a day is not a harmful amount",
+    "E": "Ask her parents to come in and help manage her risky behaviour"
+   },
+   "correct": [
+    "B"
+   ],
+   "explanations": {
+    "A": "Varenicline is not recommended for adolescents. Nicotine replacement therapy (NRT) is the medicine to use at her age.",
+    "B": "An early first cigarette and withdrawal symptoms show nicotine dependence. NRT is suitable for adolescents and works best with counselling and follow-up.",
+    "C": "Vapes are not a first-line quit aid, and there is little evidence on their safety in young people. Proven treatments come first.",
+    "D": "There is no safe level of smoking. Calling her habit low-risk downplays the harm and misses a chance to help her quit.",
+    "E": "She has come on her own and is entitled to confidential care. Telling her parents without her consent is only justified if there is a serious risk of harm."
+   },
+   "key_point": "For a teenager who is dependent on nicotine and open to quitting, offer NRT together with behavioural support. Varenicline is not recommended under 18, and vaping is not a first-line quit aid.",
+   "sources": [
+    {
+     "title": "Supporting smoking cessation: a guide for health professionals. Chapter 2: Pharmacotherapy for smoking cessation",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/getattachment/c07241b0-9dc1-41bd-b25b-764389a675c9/Pharmacotherapy-for-smoking-cessation.aspx"
+    }
+   ],
+   "clues": [
+    {
+     "text": "comes to see you by herself for the first time",
+     "meaning": "She is trusting you with confidential care, so protect that trust."
+    },
+    {
+     "text": "her chest now feels tight and wheezy",
+     "meaning": "Smoking makes asthma harder to control, another reason to help her stop."
+    },
+    {
+     "text": "she has about 10 cigarettes a day",
+     "meaning": "Regular daily smoking. No level of smoking is safe."
+    },
+    {
+     "text": "within 15 minutes of getting up",
+     "meaning": "Smoking within 30 minutes of waking is a sign of nicotine dependence."
+    },
+    {
+     "text": "feels irritable and restless if she goes without",
+     "meaning": "Withdrawal symptoms also point to dependence, so medicine will help."
+    },
+    {
+     "text": "has been thinking about quitting",
+     "meaning": "She is open to change, so this is the time to offer support."
+    }
+   ],
+   "case_study": {
+    "title": "Teenage smoking: treat the dependence",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Kayla came in with a cold, but her smoking is the bigger long-term risk. She is dependent on nicotine: she smokes soon after waking and gets withdrawal symptoms when she goes without.",
+       "Smoking also makes her asthma harder to control. She has chosen to see you alone, which gives you a chance to build trust and help her quit."
+      ]
+     },
+     {
+      "heading": "Quit options for people under 18",
+      "table": {
+       "columns": [
+        "Option",
+        "Use under 18?",
+        "Notes"
+       ],
+       "highlight_row": 0,
+       "rows": [
+        [
+         "Nicotine replacement therapy",
+         "Yes",
+         "A patch plus a fast-acting form, such as gum or lozenge, works best"
+        ],
+        [
+         "Behavioural support",
+         "Yes, always",
+         "Brief advice, counselling and referral to Quitline (13 7848)"
+        ],
+        [
+         "Varenicline",
+         "No",
+         "Not recommended for adolescents"
+        ],
+        [
+         "Nicotine vapes",
+         "Not first-line",
+         "Little evidence on safety in young people"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Explain, without judging, how smoking affects her asthma and health.",
+       "Start NRT and show her how to use it.",
+       "Refer her to Quitline and book follow-up in 1 to 2 weeks.",
+       "Talk about her cannabis use as well, and offer support.",
+       "Explain what stays confidential and the limits of that.",
+       "Review her asthma treatment: salbutamol alone is no longer recommended for adolescents with asthma."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "There is a serious risk of harm, such as self-harm or abuse: confidentiality may need to be broken.",
+       "Her asthma is severe today: treat the acute flare-up first.",
+       "She is not ready to quit: keep the door open and ask again at each visit.",
+       "She keeps smoking on NRT: check how she is using it and review the dose and support."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0277",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-AKT-0020",
+   "exam": "AKT",
+   "subject_id": "respiratory",
+   "topic": "Respiratory A",
+   "stem": [
+    "Graham Pritchard, a 70-year-old retired school principal, comes in to renew his scripts. He feels well and is excited about flying to Canada in 5 weeks to see his grandchildren. He has not been overseas for many years.",
+    "Graham has chronic obstructive pulmonary disease (COPD) and type 2 diabetes treated with metformin. His inhalers are fluticasone furoate/umeclidinium/vilanterol 100/62.5/25 mcg (Trelegy Ellipta), one inhalation daily, and salbutamol 100 mcg, two puffs when needed. He stopped smoking 12 years ago and has no allergies.",
+    "He looks well but is slightly breathless after the short walk from reception. His SpO2 is 91% on room air, pulse 88 beats per minute, blood pressure 132/84 mmHg and temperature 36.6°C. Air entry is reduced throughout both lungs, with a few scattered wheezes. His heart and the rest of the examination are normal."
+   ],
+   "question": "Which advice about his trip is MOST appropriate today?",
+   "select": 1,
+   "options": {
+    "A": "Arrange a CT scan of the chest to look for bullae before he flies",
+    "B": "Tell him to double his maintenance inhaler dose while he is away",
+    "C": "Tell him that his oxygen level makes it unsafe for him to fly",
+    "D": "Refer him to a respiratory physician to start home oxygen before he travels",
+    "E": "Refer him to a respiratory physician for a hypoxic challenge test to see if he needs oxygen on the flight"
+   },
+   "correct": [
+    "E"
+   ],
+   "explanations": {
+    "A": "A CT scan is not a routine part of checking fitness to fly. It would not show how low his oxygen falls at cabin pressure.",
+    "B": "There is no evidence that doubling maintenance inhalers prevents COPD flare-ups during travel. He needs his usual treatment and a written action plan.",
+    "C": "An SpO2 of 91% at rest is not, by itself, a reason to stop him flying. It means he needs testing to see whether he will need oxygen on board.",
+    "D": "Long-term home oxygen is based on persistently low oxygen at rest when stable, confirmed on arterial blood gases. A planned trip is not a reason to start it.",
+    "E": "His SpO2 is below 95% but above 88%, so his need for in-flight oxygen is uncertain. A hypoxic challenge test copies cabin conditions and shows whether he needs oxygen for the flight."
+   },
+   "key_point": "In COPD, a resting SpO2 of 95% or more usually means no in-flight oxygen, and 88% or less usually means oxygen is needed. In between, arrange a specialist hypoxic challenge test before the trip.",
+   "sources": [
+    {
+     "title": "Patients with lung disease: fit to fly?, Australian Family Physician, March 2010",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/getattachment/c305e191-876e-4658-bb14-de3396ab5c6b/Patients-with-lung-disease-fit-to-fly.aspx"
+    },
+    {
+     "title": "P10.1 Fitness to fly (COPD-X Plan)",
+     "publisher": "Lung Foundation Australia",
+     "url": "https://copdx.org.au/copd-x-plan/p-prevent-deterioration/p10-oxygen-therapy/p101-fitness-to-fly/"
+    }
+   ],
+   "clues": [
+    {
+     "text": "He feels well",
+     "meaning": "He seems clinically stable, which matters before any flight."
+    },
+    {
+     "text": "flying to Canada in 5 weeks",
+     "meaning": "A long flight in a low-oxygen cabin, with enough time to arrange testing."
+    },
+    {
+     "text": "slightly breathless after the short walk from reception",
+     "meaning": "Reduced exercise capacity adds to concern about coping in the cabin."
+    },
+    {
+     "text": "His SpO2 is 91% on room air",
+     "meaning": "Between 88% and 95%, the need for in-flight oxygen is uncertain and needs testing."
+    },
+    {
+     "text": "Air entry is reduced throughout both lungs",
+     "meaning": "Fits significant COPD, not a new acute problem."
+    }
+   ],
+   "case_study": {
+    "title": "COPD and flying: check the oxygen first",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Aircraft cabins are pressurised to the equivalent of up to about 2400 m (8000 feet). There is less oxygen in each breath, so blood oxygen falls in everyone. Healthy people cope, but people with lung disease can drop much lower, especially when they walk around the cabin.",
+       "Graham's oxygen level is already low at rest. The question is how far it falls in the air, and only a test can answer that."
+      ]
+     },
+     {
+      "heading": "Resting SpO2 and the next step",
+      "table": {
+       "columns": [
+        "Resting SpO2 on room air",
+        "In-flight oxygen",
+        "Next step"
+       ],
+       "highlight_row": 1,
+       "rows": [
+        [
+         "95% or higher",
+         "Unlikely to be needed",
+         "Usually fit to fly without further tests"
+        ],
+        [
+         "89% to 94%",
+         "Uncertain",
+         "Specialist review and a hypoxic challenge test"
+        ],
+        [
+         "88% or lower",
+         "Likely to be needed",
+         "Arrange oxygen for the flight through a specialist and the airline"
+        ],
+        [
+         "Already on home oxygen",
+         "Needed",
+         "Increase the flow by 1 to 2 L/min during the flight"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Other advice before he goes",
+      "list": [
+       "In the test he breathes a low-oxygen gas mix that copies cabin air, while his oxygen level is watched.",
+       "If oxygen is needed, the airline must approve it in advance, so start early.",
+       "Carry inhalers and medicines in his hand luggage, with a written COPD action plan.",
+       "Check that his travel insurance covers COPD.",
+       "Bring vaccines up to date, including influenza, pneumococcal and COVID-19.",
+       "Walk and drink water on long flights to lower the risk of blood clots."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "A recent flare-up: he should be stable before he flies.",
+       "A known large bulla or a recent pneumothorax: seek specialist advice.",
+       "Chest pain, heart disease or worsening breathlessness: assess further before travel.",
+       "Resting SpO2 of 88% or lower: in-flight oxygen is likely to be needed."
+      ]
+     }
+    ]
+   },
+   "demo_source": "AKTREF-0278",
+   "remove_before_launch": true
+  },
+  {
    "id": "DEMO-KFP-0007",
    "exam": "KFP",
    "subject_id": "respiratory",
@@ -2913,6 +4845,323 @@
     ]
    },
    "demo_source": "KFPREF-0118",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0013",
+   "exam": "KFP",
+   "subject_id": "respiratory",
+   "topic": "Respiratory B",
+   "stem": [
+    "Kevin Dunstan, a 70-year-old long-haul truck driver, has had a cough for 3 months that is getting worse. Some mornings his phlegm is streaked with blood. His wife says his voice has turned husky over the same time. Apart from this he feels well.",
+    "He takes captopril 25 mg twice daily for high blood pressure and esomeprazole 20 mg daily for reflux, and he gets hay fever most springs. He smoked for 20 pack-years and stopped 10 years ago. His work keeps him on the road for a week at a time.",
+    "His voice is a little hoarse. His chest sounds clear, there are no enlarged lymph nodes and his observations are normal."
+   ],
+   "question": "What would you do next? Select TWO (2) options.",
+   "select": 2,
+   "options": {
+    "A": "Reassure him and review again in 6 weeks",
+    "B": "Urgent CT scan of the chest with contrast",
+    "C": "Same-day plain chest X-ray",
+    "D": "Stop captopril and see him again in 4 weeks",
+    "E": "Higher-dose esomeprazole for likely reflux affecting the larynx",
+    "F": "A course of oral antibiotics for likely chronic bronchitis",
+    "G": "Urgent referral to a lung cancer specialist (respiratory physician)",
+    "H": "Full blood count only, then review with the result",
+    "I": "Serum angiotensin-converting enzyme level",
+    "J": "Referral to a speech pathologist for his voice",
+    "K": "Spirometry before anything else",
+    "L": "Sputum cytology to confirm or exclude cancer"
+   },
+   "correct": [
+    "B",
+    "G"
+   ],
+   "explanations": {
+    "A": "Blood in the sputum for 3 months in a former smoker is a red flag. Waiting only delays a possible cancer diagnosis.",
+    "B": "Persistent haemoptysis needs an urgent chest CT, whatever a plain film shows. CT finds central and mediastinal lesions that an X-ray can miss.",
+    "C": "A chest X-ray is a sensible first test for hoarseness alone. With ongoing haemoptysis, a normal film would not change the plan, so go straight to CT.",
+    "D": "Cough from an ACE inhibitor is typically dry and never bloody, and it does not affect the voice.",
+    "E": "Reflux can make the voice hoarse but does not explain the blood. A PPI trial would only delay the workup.",
+    "F": "He has no fever or other sign of infection. Treating haemoptysis with antibiotics delays the diagnosis.",
+    "G": "The optimal care pathway asks for urgent CT with a referral made at the same time, to be seen within 2 weeks by a specialist linked to a lung cancer multidisciplinary team.",
+    "H": "A blood count is a fair baseline, but on its own it does nothing about the red flags.",
+    "I": "This test is used for sarcoidosis. It has no place in working up haemoptysis.",
+    "J": "A new hoarse voice needs a cause first, such as a vocal cord palsy from a chest tumour or a lesion in the larynx. Voice therapy comes later, if at all.",
+    "K": "Lung function tests may help later, but they cannot find or exclude a tumour.",
+    "L": "Sputum cytology misses many cancers, so a negative result rules nothing out."
+   },
+   "key_point": "Persistent or unexplained haemoptysis in a former smoker needs an urgent chest CT and, at the same time, a referral to be seen by a lung cancer specialist within 2 weeks. A normal chest X-ray does not exclude lung cancer.",
+   "sources": [
+    {
+     "title": "Optimal care pathway for people with lung cancer: quick reference guide",
+     "publisher": "Cancer Council Australia",
+     "url": "https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-quick-reference-guide"
+    },
+    {
+     "title": "Diagnosis and assessment of chronic cough in adults: a brief guide and clinical algorithm for primary care",
+     "publisher": "Lung Foundation Australia",
+     "url": "https://lungfoundation.com.au/wp-content/uploads/2025/06/Chronic-cough-adults-HP-fact_20251027.pdf"
+    }
+   ],
+   "clues": [
+    {
+     "text": "a cough for 3 months that is getting worse",
+     "meaning": "A changing cough lasting far longer than 3 weeks needs investigation."
+    },
+    {
+     "text": "his phlegm is streaked with blood",
+     "meaning": "Persistent haemoptysis means urgent CT and specialist referral."
+    },
+    {
+     "text": "his voice has turned husky",
+     "meaning": "New hoarseness can mean a tumour is pressing on the recurrent laryngeal nerve."
+    },
+    {
+     "text": "takes captopril 25 mg twice daily",
+     "meaning": "A decoy: ACE inhibitor cough is dry and does not bring up blood."
+    },
+    {
+     "text": "esomeprazole 20 mg daily for reflux",
+     "meaning": "Reflux may explain hoarseness, but never blood in the sputum."
+    },
+    {
+     "text": "He smoked for 20 pack-years and stopped 10 years ago",
+     "meaning": "A former smoker stays at high risk of lung cancer."
+    },
+    {
+     "text": "His chest sounds clear",
+     "meaning": "A normal examination does not exclude a central tumour."
+    }
+   ],
+   "case_study": {
+    "title": "Blood in the sputum: when an X-ray is not enough",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Kevin has two red flags at once: blood-streaked sputum and a new hoarse voice. A tumour near the left hilum can stretch or invade the left recurrent laryngeal nerve and paralyse a vocal cord. Central and mediastinal disease can hide on a plain chest film.",
+       "His medicines offer easy explanations. Captopril can cause a cough and reflux can cause hoarseness, but neither causes bleeding."
+      ]
+     },
+     {
+      "heading": "What the optimal care pathway asks for",
+      "table": {
+       "columns": [
+        "Finding",
+        "Next step"
+       ],
+       "highlight_row": 1,
+       "rows": [
+        [
+         "Unexplained cough, hoarseness, chest pain, breathlessness or weight loss lasting over 3 weeks",
+         "Urgent chest X-ray, sooner if he has risk factors or several symptoms"
+        ],
+        [
+         "Persistent or unexplained haemoptysis",
+         "Urgent chest CT, plus a referral at the same time to be seen within 2 weeks by a lung cancer specialist"
+        ],
+        [
+         "Imaging that suggests cancer, or a strong clinical suspicion",
+         "Urgent CT and the same specialist referral"
+        ],
+        [
+         "Heavy bleeding or stridor",
+         "Send to the emergency department now"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "His plan",
+      "list": [
+       "Request an urgent chest CT with contrast.",
+       "Refer to a respiratory physician linked to a lung cancer team now. Do not wait for the scan result.",
+       "Add baseline bloods such as full blood count, electrolytes, liver function and calcium.",
+       "Expect the specialist to arrange bronchoscopy and a look at the vocal cords if needed.",
+       "Explain why it is urgent and plan the tests around his time on the road."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Coughing up a large amount of blood, or noisy breathing in (stridor): emergency department.",
+       "A swollen face and neck with full neck veins suggest superior vena cava obstruction and need urgent specialist contact.",
+       "Ongoing haemoptysis with a normal CT still needs specialist review.",
+       "Weight loss, bone pain, headache or confusion may mean the cancer has spread."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0386",
+   "remove_before_launch": true
+  },
+  {
+   "id": "DEMO-KFP-0014",
+   "exam": "KFP",
+   "subject_id": "respiratory",
+   "topic": "Asthma Handbook",
+   "stem": [
+    "Mikayla Horvat, a 22-year-old, rarely visits the practice. She has just been offered an administration traineeship with the local council and needs a pre-employment health check. She is thrilled about the job.",
+    "She tells you she was diagnosed with asthma in Year 9. Since then she has used a salbutamol puffer, which she buys from the pharmacy without a script, and she says it does the job. She has never smoked and has one or two ciders at parties on weekends. Four months ago she moved into a share house with two friends. One has a cat and the other keeps a pair of budgies.",
+    "After assessing her asthma control, you start a daily inhaled corticosteroid preventer by metered-dose inhaler and keep salbutamol as her reliever. You explain how she can get her asthma well controlled. She comes back 6 weeks later for the planned review, and her asthma is still poorly controlled."
+   ],
+   "question": "What are the likely reasons her asthma has not improved? Select FIVE (5) options.",
+   "select": 5,
+   "options": {
+    "A": "Seasonal changes in the weather",
+    "B": "Her asthma does not respond to inhaled corticosteroids",
+    "C": "Poor inhaler technique",
+    "D": "Weekend alcohol use",
+    "E": "The preventer dose prescribed is too low",
+    "F": "Fast first-pass metabolism of the inhaled medicine",
+    "G": "Not taking the preventer every day as prescribed",
+    "H": "Not using salbutamol when symptoms come on",
+    "I": "Allergic rhinitis making her asthma worse",
+    "J": "Long hours at her new job",
+    "K": "Continued exposure to things that trigger her asthma",
+    "L": "Using salbutamol every day to control symptoms",
+    "M": "The original asthma diagnosis may be wrong",
+    "N": "Incorrect use of oral prednisolone",
+    "O": "The review was not arranged soon enough"
+   },
+   "correct": [
+    "C",
+    "E",
+    "G",
+    "K",
+    "M"
+   ],
+   "explanations": {
+    "A": "Weather can set off symptoms, but over a 6-week trial it is unlikely to explain ongoing poor control.",
+    "B": "True steroid resistance is rare. Check the common causes first; this would need specialist assessment.",
+    "C": "With poor technique, little medicine reaches the airways. Many people get it wrong, so watch her use it at every visit.",
+    "D": "Light weekend drinking is not a usual asthma trigger and does not explain the poor control.",
+    "E": "A preventer dose that is too low for her level of asthma can leave symptoms uncontrolled. Review it once adherence, technique and triggers are checked.",
+    "F": "First-pass metabolism affects swallowed medicines. An inhaled corticosteroid acts directly in the airways.",
+    "G": "Missed preventer doses are one of the most common causes. People often skip it on days they feel well.",
+    "H": "A reliever only eases symptoms for a short time. Using it more would not fix poor control, and well-controlled asthma needs little or no reliever.",
+    "I": "Untreated rhinitis can worsen asthma, but nothing in her history points to nasal symptoms.",
+    "J": "Long work hours do not explain poor control on their own.",
+    "K": "She lives with a cat and budgies. Ongoing allergen or irritant exposure can keep symptoms going despite a preventer.",
+    "L": "Frequent reliever use is a sign of poor control rather than its cause. It can also hint at a different diagnosis.",
+    "M": "Her diagnosis was made years ago. Confirm it with spirometry showing variable airflow limitation, as her symptoms may have another cause.",
+    "N": "She was not given oral prednisolone, and a course would improve her symptoms, not worsen them.",
+    "O": "She came back at the planned 6-week review, so follow-up has been on time."
+   },
+   "key_point": "When asthma stays poorly controlled on a preventer, check adherence, inhaler technique, trigger exposure and the diagnosis first. Then decide whether the dose or the regimen needs to change.",
+   "sources": [
+    {
+     "title": "Managing difficult-to-treat asthma in adults and adolescents",
+     "publisher": "National Asthma Council Australia",
+     "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/medication-management/managing-difficult-to-treat-asthma-in-adults-and-adolescents"
+    },
+    {
+     "title": "Adjusting treatment for adults and adolescents",
+     "publisher": "National Asthma Council Australia",
+     "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/medication-management/adjusting-treatment-for-adults-and-adolescents"
+    }
+   ],
+   "clues": [
+    {
+     "text": "rarely visits the practice",
+     "meaning": "Infrequent visits make gaps in adherence and inhaler teaching more likely."
+    },
+    {
+     "text": "diagnosed with asthma in Year 9",
+     "meaning": "An old diagnosis may never have been confirmed with spirometry."
+    },
+    {
+     "text": "buys from the pharmacy without a script",
+     "meaning": "Reliever-only use without review suggests her asthma was under-treated for years."
+    },
+    {
+     "text": "one or two ciders at parties on weekends",
+     "meaning": "Light drinking is not a recognised cause of poor control."
+    },
+    {
+     "text": "One has a cat and the other keeps a pair of budgies",
+     "meaning": "Daily exposure to animal allergens at home can keep her asthma active."
+    },
+    {
+     "text": "start a daily inhaled corticosteroid preventer",
+     "meaning": "A daily preventer only works if it is taken every day with good technique."
+    },
+    {
+     "text": "6 weeks later for the planned review",
+     "meaning": "Follow-up was on time, so that is not the reason."
+    }
+   ],
+   "case_study": {
+    "title": "Asthma not improving on a preventer: check before you step up",
+    "sections": [
+     {
+      "heading": "What is happening",
+      "paragraphs": [
+       "Mikayla has moved from using only a reliever to a daily preventer, and 6 weeks on she is no better. The Australian Asthma Handbook says the usual reasons are simple and fixable: doses are missed, the inhaler is used poorly, or she is still exposed to triggers.",
+       "Before adding more medicine, make sure the diagnosis is right. Look for spirometry that shows variable airflow limitation."
+      ]
+     },
+     {
+      "heading": "Causes of poor control and what to do",
+      "table": {
+       "columns": [
+        "Cause",
+        "How to check",
+        "What to do"
+       ],
+       "rows": [
+        [
+         "Missed preventer doses",
+         "Ask without judgement and check refill dates",
+         "Link doses to a daily routine and keep the regimen simple"
+        ],
+        [
+         "Poor inhaler technique",
+         "Watch her use the inhaler",
+         "Teach, then recheck; consider a spacer with the puffer"
+        ],
+        [
+         "Ongoing triggers",
+         "Ask about pets, smoke, mould and work exposures",
+         "Reduce exposure where she can"
+        ],
+        [
+         "Wrong diagnosis",
+         "Look for spirometry showing variable airflow limitation",
+         "Arrange spirometry before and after a bronchodilator"
+        ],
+        [
+         "Treatment not strong enough",
+         "Only after the causes above are dealt with",
+         "Step up, or move to an ICS-formoterol reliever regimen"
+        ]
+       ]
+      }
+     },
+     {
+      "heading": "Her plan",
+      "list": [
+       "Watch her inhaler technique and correct it.",
+       "Ask how many days each week she actually takes the preventer.",
+       "Talk about the cat and budgies in the house.",
+       "Arrange spirometry if her diagnosis was never confirmed.",
+       "The Handbook now prefers ICS-formoterol reliever regimens for adults and adolescents, so consider switching once the basics are sorted.",
+       "Give her a written asthma action plan."
+      ]
+     },
+     {
+      "heading": "When to think again",
+      "list": [
+       "Night waking, or a flare-up that needed oral steroids, means poor control and a higher risk of a severe attack.",
+       "Still poorly controlled after the basics are fixed and treatment is stepped up: refer to a respiratory physician.",
+       "Voice change, noisy breathing in or other features that do not fit asthma suggest another diagnosis, such as inducible laryngeal obstruction.",
+       "Any severe attack needs urgent review."
+      ]
+     }
+    ]
+   },
+   "demo_source": "KFPREF-0360",
    "remove_before_launch": true
   }
  ]
