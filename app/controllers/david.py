@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app.config import BASE_DIR
-from app.data import load_notes
+from app.data import load_notes, load_subjects
 from app.students import current_student
 
 router = APIRouter()
@@ -83,14 +83,50 @@ def quick_links(query):
     return []
 
 
+def study_subject(query):
+    """Recognise a subject-only request without rewriting more specific questions."""
+    term = re.sub(r"^(?:please )?(?:find (?:me )?)?(?:study )?(?:resources|links|materials) (?:for|on|about) ",
+                  "", query.casefold()).strip(" .?!")
+    term = re.sub(r"^(?:akt|kfp) ", "", term)
+    if term == "resporatory":
+        term = "respiratory"
+    return next((s["name"] for s in load_subjects() if term == s["name"].casefold()), None)
+
+
+def study_query(query):
+    name = study_subject(query)
+    if not name:
+        return query
+    focus = "respiratory health, asthma and COPD" if name == "Respiratory" else name
+    return f"Find Australian GP revision links for {focus}. Search for the RACGP curriculum unit and clinical guides."
+
+
+def respiratory_links(links):
+    """Supplement a broad subject search with checked reading from two publishers."""
+    reading = [
+        source("https://www.rch.org.au/clinicalguide/guideline_index/Acute_asthma/",
+               "Acute asthma in children"),
+        source("https://australianprescriber.tg.org.au/articles/establishing-a-national-standard-to-achieve-better-outcomes-for-people-living-with-chronic-obstructive-pulmonary-disease.html",
+               "National standards for COPD care"),
+    ]
+    unique = []
+    for link in [*links, *reading]:
+        if link and not any(link["url"] == x["url"] or link["title"] == x["title"] for x in unique):
+            unique.append(link)
+    return unique[:3]
+
+
 def cited_links(blocks):
     """Only trust URLs present in both tool results and Claude's native citations."""
     results, citations = {}, []
+    search_failed = False
     for block in blocks:
         if block["type"] == "web_search_tool_result":
             items = block["content"]
             if not isinstance(items, list):
-                raise ValueError("Web search unavailable")
+                # A failed follow-up must not erase citations from the first search.
+                search_failed = True
+                continue
             for item in items:
                 if item["type"] == "web_search_result":
                     link = source(item["url"], item["title"])
@@ -104,6 +140,8 @@ def cited_links(blocks):
             citations.extend(c["url"] for c in block.get("citations") or []
                              if c["type"] == "web_search_result_location")
     links = [results[url] for url in dict.fromkeys(citations) if url in results][:3]
+    if search_failed and not links:
+        raise ValueError("Web search unavailable")
     return ("Australian study links for your revision." if links else EMPTY), links
 
 
@@ -116,8 +154,8 @@ async def search_claude(query):
         raise HTTPException(503, UNAVAILABLE)
     payload = {
         "model": MODEL, "max_tokens": 650, "system": PROMPT,
-        "messages": [{"role": "user", "content": query}],
-        "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 1,
+        "messages": [{"role": "user", "content": study_query(query)}],
+        "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 2,
                    "allowed_domains": list(PUBLISHERS),
                    "user_location": {"type": "approximate", "country": "AU", "timezone": "Australia/Sydney"}}],
     }
@@ -159,6 +197,9 @@ async def david(request: Request, search: Search):
         user["david_busy"] = True
         try:
             message, links = await search_claude(query)
+            if message != SCOPE and study_subject(query) == "Respiratory":
+                links = respiratory_links(links)
+                message = "Australian respiratory study resources."
         finally:
             user["david_busy"] = False
     return JSONResponse({"message": message, "links": links}, headers={"Cache-Control": "no-store"})

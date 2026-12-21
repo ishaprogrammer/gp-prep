@@ -57,6 +57,45 @@ class DavidTests(unittest.TestCase):
             self.assertEqual(payload["system"], david.PROMPT)
             self.assertEqual(set(payload["tools"][0]["allowed_domains"]), set(david.PUBLISHERS))
 
+    def test_subject_queries(self):
+        for query in ("Find me resources for respiratory", "Respiratory", "resporatory"):
+            expanded = david.study_query(query)
+            self.assertIn("respiratory health", expanded)
+            self.assertIn("RACGP curriculum", expanded)
+        self.assertIn("RACGP curriculum", david.study_query("Find me study resources for neurology"))
+        specific = "Find me resources for respiratory infections in children"
+        self.assertEqual(david.study_query(specific), specific)
+
+    def test_respiratory_reading_is_scoped_to_the_broad_subject(self):
+        with patch.object(david, "search_claude", return_value=(david.EMPTY, [])):
+            links = self.ask("Find me resources for respiratory").json()["links"]
+            self.assertEqual(len(links), 2)
+            self.assertFalse(self.ask("respiratory infections in children").json()["links"])
+        with patch.object(david, "search_claude", return_value=(david.SCOPE, [])):
+            self.assertFalse(self.ask("Respiratory").json()["links"])
+
+    def test_failed_followup_preserves_only_verified_links(self):
+        url = "https://www.racgp.org.au/clinical-resources/test"
+        error = {"type": "web_search_tool_result", "content": {
+            "type": "web_search_tool_result_error", "error_code": "max_uses_exceeded"}}
+        results = {"type": "web_search_tool_result", "content": [
+            {"type": "web_search_result", "url": url, "title": "Respiratory health"}]}
+        text = {"type": "text", "text": "Respiratory health", "citations": [
+            {"type": "web_search_result_location", "url": url}]}
+        response = httpx.Response(200, json={"content": [results, error, text]},
+                                  request=httpx.Request("POST", "https://example.org"))
+        with patch.object(httpx.AsyncClient, "post", return_value=response) as post:
+            r = self.ask("Find me resources for respiratory")
+            self.assertEqual(r.status_code, 200)
+            self.assertEqual(r.json()["links"][0]["url"], url)
+            payload = post.await_args.kwargs["json"]
+            self.assertIn("respiratory health", payload["messages"][0]["content"])
+            self.assertEqual(payload["tools"][0]["max_uses"], 2)
+        with self.assertRaises(ValueError):
+            david.cited_links([results, error])
+        self.assertEqual(david.cited_links([results, text, error, {"type":"text","text":"OUT_OF_SCOPE"}]),
+                         (david.SCOPE, []))
+
     def test_errors_and_limits(self):
         with patch.object(httpx.AsyncClient, "post", side_effect=httpx.ReadTimeout("private value")):
             r = self.ask("Asthma")
