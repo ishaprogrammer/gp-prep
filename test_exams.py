@@ -52,6 +52,37 @@ class ExamTests(unittest.TestCase):
             clock.time.return_value = due + 122
             self.assertEqual(self.client.post(path+"/answer",json=dict(question="late",choices=[],seconds=0)).status_code,409)
             self.assertIn("Exam review", self.client.get(path).text)
+            self.assertIn("Unanswered <b>4</b>", self.client.get("/exams").text)
+
+    def test_scorecard_and_partial_marks(self):
+        path = self.create()
+        self.client.post(path+"/start")
+        self.assertNotIn('class="scorecard"', self.client.get(path).text)
+        akt = [q for q in self.bank if q["exam"] == "AKT"]
+        kfp = next(q for q in self.bank if q["exam"] == "KFP" and len(q["correct"]) == 4)
+        wrong = next(k for k in akt[1]["options"] if k not in akt[1]["correct"])
+        for q, choices in [(akt[0], akt[0]["correct"]), (akt[1], [wrong]), (kfp, kfp["correct"][:2])]:
+            r = self.client.post(path+"/answer", json=dict(question=q["id"], choices=choices, seconds=3))
+            self.assertEqual(r.status_code, 200)
+        self.client.post(path+"/finish")
+        for page in ("/exams", path):
+            html = self.client.get(page).text
+            self.assertIn("1.5 / 4 marks", html)
+            self.assertIn("Score · 38%", html)
+            self.assertIn("KFP</strong><span>0.5 / 2", html)
+            for label in ("Correct", "Partial", "Incorrect", "Unanswered"):
+                self.assertIn(label+" <b>1</b>", html)
+        self.assertNotIn('class="scorecard"', self.login("other").get("/exams").text)
+
+        # Reconstruct the breakdown for papers submitted before scorecards existed.
+        user = students._students["test-builder"]
+        with exams.database() as db:
+            paper = exams.read(db, user, path.split("/")[-1])
+            del paper["result"], paper["finished_at"]
+            exams.save(db, user, paper)
+        for page in ("/exams", path):
+            self.assertIn("1.5 / 4 marks", self.client.get(page).text)
+        self.assertEqual(len(user["entries"]), 4)
 
     def test_attempt(self):
         path = self.create()

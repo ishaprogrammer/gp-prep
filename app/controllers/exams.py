@@ -160,7 +160,13 @@ def builder(request: Request):
     subjects = [dict(id=s["id"], name=s["name"], **{
         fmt: sum(q["subject_id"] == s["id"] and q["exam"] == fmt for q in bank)
         for fmt in COST}) for s in load_subjects()]
-    return templates.TemplateResponse(request, "exams.html", dict(subjects=subjects, papers=papers(user)), headers=private)
+    items = papers(user)
+    by_id = {q["id"]: q for q in bank}
+    for p in items:
+        if p["finished"] and "result" not in p and set(p["ids"]) <= by_id.keys():
+            # Older attempts have the final percentage but no breakdown.
+            p["result"] = mark_paper(p, [by_id[i] for i in p["ids"]])
+    return templates.TemplateResponse(request, "exams.html", dict(subjects=subjects, papers=items), headers=private)
 
 
 @router.post("/preview")
@@ -213,17 +219,29 @@ def start(request: Request, key: str):
     return {"url": "/exams/" + key}
 
 
+def mark_paper(p, bank):
+    """Keep fractional KFP marks until the final percentage is calculated."""
+    marks, outcomes, formats = [], [], {}
+    for q in bank:
+        picked = p["answers"].get(q["id"], {}).get("choices", [])
+        score = len(set(picked) & set(q["correct"])) / len(q["correct"])
+        marks.append(score)
+        outcomes.append("unanswered" if not picked else "right" if score == 1 else "part" if score else "wrong")
+        group = formats.setdefault(q["exam"], {"earned": 0, "total": 0})
+        group["earned"] += score
+        group["total"] += 1
+    return dict(marks=marks, outcomes=outcomes, formats=formats, earned=sum(marks))
+
+
 def finish(db, user, p, bank):
     p["finished"] = True
-    marks = 0
+    p["finished_at"] = min(p["end"], int(time.time()))
+    result = p["result"] = mark_paper(p, bank)
     user["open_quizzes"][p["id"]] = {"answered": set(), "title": "Custom exam", "page": None}
-    for q in bank:
-        a = p["answers"].get(q["id"], {})
-        score = len(set(a.get("choices", [])) & set(q["correct"])) / len(q["correct"])
-        marks += score
-        record_answer(user, p["id"], q, score, a.get("seconds", 0))
+    for q, score in zip(bank, result["marks"]):
+        record_answer(user, p["id"], q, score, p["answers"].get(q["id"], {}).get("seconds", 0))
     user["open_quizzes"].pop(p["id"], None)
-    p["score"] = round(100 * marks / len(bank))
+    p["score"] = round(100 * result["earned"] / len(bank))
     save(db, user, p)
 
 
@@ -246,6 +264,8 @@ def paper(request: Request, key: str):
         bank = questions(p)
         if not p["finished"] and time.time() >= p["end"]:
             finish(db, user, p, bank)
+        if p["finished"] and "result" not in p:
+            p["result"] = mark_paper(p, bank)
     context = dict(p=p, bank=bank, remaining=max(0, p["end"]-time.time()), note_for_topic=note_for_topic)
     return templates.TemplateResponse(request, "paper.html", context, headers=private)
 

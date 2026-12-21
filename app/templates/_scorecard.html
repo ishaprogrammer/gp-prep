@@ -1,0 +1,25 @@
+{% set labels = {'right':'Correct', 'part':'Partial', 'wrong':'Incorrect', 'unanswered':'Unanswered'} %}
+{% macro marks(value) %}{{ '%g'|format(value|round(2)) }}{% endmacro %}
+{% macro scorecard(p) %}
+<div class="scorecard" role="group" aria-label="Exam result">
+  <strong class="score-ring" style="--score:{{ p.score }}%" aria-label="Score · {{ p.score }}%"><span>{{ p.score }}%</span></strong>
+  <div class="score-summary">
+    <strong>{{ 'Mixed' if p.plan.akt and p.plan.kfp else 'AKT' if p.plan.akt else 'KFP' }} exam</strong>
+    {% if p.result %}<b>{{ marks(p.result.earned) }} / {{ p.ids|length }} marks</b>{% endif %}
+    <small>{{ p.plan.minutes }} min paper{% if p.finished_at %} · {{ p.finished_at|sydney_time }}{% endif %}</small>
+    {% if p.result %}
+    <div class="score-key">
+      {% for code, label in labels.items() %}<span class="{{ code }}">{{ label }} <b>{{ p.result.outcomes.count(code) }}</b></span>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if p.result %}
+  <div class="score-formats">
+    {% for fmt, group in p.result.formats|dictsort %}
+    <div><strong>{{ fmt }}</strong><span>{{ marks(group.earned) }} / {{ group.total }}</span></div>
+    <div class="bar {{ fmt }}"><i style="width:{{ 100 * group.earned / group.total }}%"></i></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endmacro %}

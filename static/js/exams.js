@@ -39,8 +39,7 @@
     current=null;
     const later=$('when').value==='later';
     $('dateField').hidden=!later;
-    $('due').required=later;
-    $('due').disabled=!later;
+    $('zone').textContent='Sydney time · The timer starts when you begin.';
     const total=Object.values(p.weights).reduce((a,b)=>a+b,0);
     $('total').textContent=n+' question'+(n===1?'':'s');
     $('mix').textContent=p.akt+' AKT · '+p.kfp+' KFP · '+p.minutes+' min';
@@ -57,7 +56,7 @@
       try {
         const result=await request('/preview',p);
         if(id!==version) return;
-        $('zone').textContent=(result.display || 'Australia/Sydney')+' · The timer starts when you begin.';
+        if(result.display) $('zone').textContent=result.display+' · The timer starts when you begin.';
         for(const row of rows) {
           const count=result.counts[row.dataset.id]||0;
           row.querySelector('output').textContent=count+' Q';
@@ -70,7 +69,7 @@
         $('price').textContent=result.cost+' demo credits';
         $('notice').textContent=[...result.issues, result.cost>balance?'This exceeds your balance.':'',
           limited?'Save a plan or reduce the paper to start.':'',
-          later && !(result.due>now())?'Choose a future date and time.':''].filter(Boolean).join(' ');
+          later && !(result.due>now())?'Choose a future Sydney date and time.':''].filter(Boolean).join(' ');
         $('create').textContent=later?'Schedule paper':limited||$('when').value==='save'?'Save plan':'Review and start';
         $('create').disabled=later && !(result.due>now()) || !$('builder').checkValidity();
         current={p,cost:result.cost,start:!limited && $('when').value==='now'};
@@ -88,7 +87,6 @@
     update();
   };
   $('even').onclick=()=>{distribute();update();};
-  $('zone').textContent='Australia/Sydney · The timer starts when you begin.';
   function confirmStart(cost,action) {
     if (cost > balance) return error('Insufficient credits.');
     $('charge').textContent='Use '+cost+' demo credits? Your balance will change from '+balance+' to '+(balance-cost)+'.';

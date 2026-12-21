@@ -1,0 +1,42 @@
+<dialog id="schedule" aria-labelledby="scheduleTitle">
+  <form id="scheduleForm">
+    <header>
+      <div><span class="eyeline">Sydney time</span><h2 id="scheduleTitle">Schedule your exam</h2></div>
+      <button type="button" id="closeSchedule" aria-label="Close">{{ icon('close') }}</button>
+    </header>
+    <div class="picker-panels">
+      <div class="calendar-panel">
+        <div class="month-head">
+          <button type="button" id="prevMonth" aria-label="Previous month">{{ icon('down') }}</button>
+          <strong id="monthLabel" aria-live="polite"></strong>
+          <button type="button" id="nextMonth" aria-label="Next month">{{ icon('down') }}</button>
+        </div>
+        <div class="week" aria-hidden="true">
+          {% for day in ['Mo','Tu','We','Th','Fr','Sa','Su'] %}<span>{{ day }}</span>{% endfor %}
+        </div>
+        <div id="days" role="group" aria-labelledby="monthLabel"></div>
+      </div>
+      <div class="time-panel">
+        <strong>{{ icon('clock') }} Start time</strong>
+        <div class="time-entry">
+          <input id="hour" aria-label="Hour" inputmode="numeric" maxlength="2" autocomplete="off" required>
+          <b>:</b>
+          <input id="minute" aria-label="Minutes" inputmode="numeric" maxlength="2" autocomplete="off" required>
+          <div class="period">{% for period in ['AM','PM'] %}<button type="button" data-period="{{ period }}">{{ period }}</button>{% endfor %}</div>
+        </div>
+        <div class="quick-times">
+          {% for hour,label in [(7,'7 am'),(12,'12 pm'),(18,'6 pm'),(20,'8 pm')] %}
+          <button type="button" data-hour="{{ hour }}">{{ label }}</button>
+          {% endfor %}
+        </div>
+        <small>The timer starts when you begin the exam.</small>
+      </div>
+    </div>
+    <p id="scheduleError" role="alert"></p>
+    <footer>
+      <strong id="selectedDate"></strong>
+      <button type="button" class="btn btn-ghost" id="cancelSchedule">Cancel</button>
+      <button class="btn btn-primary">Set date &amp; time</button>
+    </footer>
+  </form>
+</dialog>

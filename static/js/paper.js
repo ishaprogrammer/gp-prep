@@ -12,12 +12,12 @@
       c.hidden=i!==current;
       steps[i].setAttribute('aria-current',i===current?'step':'false');
       if(i!==current) steps[i].removeAttribute('aria-current');
-      steps[i].classList.toggle('filled',full(c));
+      steps[i].classList.toggle('filled',!done && full(c));
       if(!done && +c.dataset.max>1) c.querySelectorAll('input').forEach(x=>x.disabled=!x.checked && full(c));
     });
     $('prev').disabled=current===0;
     $('next').textContent=current===cards.length-1?(done?'My papers':'Submit exam'):'Next question';
-    $('status').textContent=cards.filter(full).length+' of '+cards.length+' complete'+(done?'':unsaved.size?' · Saving…':' · Saved');
+    $('status').textContent=done ? 'Question '+(current+1)+' of '+cards.length : cards.filter(full).length+' of '+cards.length+' complete'+(unsaved.size?' · Saving…':' · Saved');
   }
   function fail(e) {
     $('error').hidden=false;
