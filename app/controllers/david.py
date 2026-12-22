@@ -1,7 +1,8 @@
-"""David returns Australian study links, never generated medical advice."""
+"""Conversational study support with Australian references for clinical topics."""
 import logging
 import os
 import re
+import secrets
 import time
 from collections import deque
 from urllib.parse import urlsplit
@@ -43,15 +44,51 @@ QUICK = {
     "testicular-torsion": ("testicular torsion", "acute scrotal pain"),
     "urinary-symptoms-in-men": ("luts", "lower urinary tract symptoms", "urinary symptoms in men"),
 }
-SCOPE = "I only find Australian AKT and KFP study resources. Try a topic such as vertigo."
-EMPTY = "I couldn’t confirm a suitable Australian source. Try a more specific study topic."
-UNAVAILABLE = "Live search is unavailable. Try one of the study topics above."
+SCOPE = "I can help with Australian GP exam prep. Would you like to go over a topic or plan a short practice session?"
+EMPTY = "I couldn’t verify an Australian reference for that. Which part would you like to focus on?"
+UNAVAILABLE = "I can’t reach the study service right now. You can still choose a topic above for saved reading."
+READING_TIPS = {
+    "vertigo": "The RACGP guide focuses on the Epley manoeuvre. For a broader overview, start with the article on dizziness. Which one shall we discuss?",
+    "migraine-in-teenagers": "Try comparing the headache guide with the migraine article. What clues would you look for in a case?",
+    "testicular-torsion": "As you read the guide, pick out the clues that would change your next step. Want to discuss one of them?",
+    "urinary-symptoms-in-men": "Start with the RACGP guide. Can you explain one self-management option in your own words?",
+}
 PRIVATE = re.compile(r"@|\d{6,}|\b(?:dob|date of birth|medicare number|my patient|my symptoms)\b", re.I)
 FOREIGN = re.compile(r"\b(?:NHS|NICE guidelines?|CDC|(?-i:US)|USA|UK|American|British|United States|Canada|Canadian|India|Indian|New Zealand|NZ|overseas|international)\b", re.I)
+# Leave clinical cut-offs and doses to the original publication.
+CLINICAL_DETAIL = re.compile(
+    r"\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|ml|mmol|mmhg|hours?|hrs?|days?|weeks?|months?)\b"
+    r"|\b(?:rules? out|definitely (?:means|indicates)|you (?:must|should) (?:take|prescribe|stop taking)"
+    r"|(?:need|require|start|stop|initiate|increase|decrease) [^.!?]{0,40}\b(?:treatment|therapy|medication))\b", re.I)
+NEEDS_READING = re.compile(
+    r"\b(?:diagnos(?:is|e|tic)|treatment|symptoms?|doses?|prescri(?:be|ption)|medications?|"
+    r"contraindications?|(?:questions?|exams?) (?:will|always|require)|pass mark)\b", re.I)
 
 
 class Search(BaseModel):
     query: str = Field(min_length=1, max_length=240)
+    conversation: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
+
+
+def small_talk(query, history):
+    """Answer common short messages immediately, even without a live search."""
+    text = re.sub(r"[^\w]+", " ", query.casefold()).strip()
+    text = re.sub(r" david$", "", text)
+    if re.fullmatch(r"(hi+|hey+|hello+|hi there|hey there|g day|gday|good (morning|afternoon|evening))", text):
+        if history:
+            return "Hey, welcome back! Shall we pick up where we left off or try another topic?"
+        return "Hey! I’m David. What are you studying today? We can talk through a tricky topic or find something to read."
+    if re.fullmatch(r"(?:(?:hi|hello|hey) (?:david )?)?(how are you(?: doing)?|how s it going|how are u|how r u|what s up)", text):
+        return "I’m ready to help, thanks for asking! How’s your revision going?"
+    if text in {"thanks", "thank you", "thanks a lot", "thank you so much", "cheers", "thx"}:
+        return "You’re welcome! If any part of the reading is unclear, we can go through it together."
+    if text in {"bye", "goodbye", "see you", "see you later"}:
+        return "See you next time. Good luck with your revision!"
+    if text in {"help", "who are you", "what can you do", "how can you help me"}:
+        return "I’m David, your AI study assistant. I can explain a topic, compare Australian resources or help you plan AKT and KFP revision. Where would you like to start?"
+    if text in {"ok", "okay", "cool", "great", "nice", "sounds good"} and not history:
+        return "Great! What would you like to work on first?"
+    return None
 
 
 def source(url, title):
@@ -70,17 +107,19 @@ def source(url, title):
     return {"url": url, "title": title.strip()[:180], "publisher": PUBLISHERS[host]}
 
 
-def quick_links(query):
+def quick_reading(query):
     term = re.sub(r"^(akt|kfp)\s+", "", query.casefold()).strip(" .?")
     note_id = next((key for key, names in QUICK.items() if term in names), None)
     if not note_id:
-        return []
+        return None
     for note in load_notes():
         if note["id"] == note_id:
-            return [link for item in note["sources"]
-                    if not item["url"].lower().endswith(".pdf")
-                    and (link := source(item["url"], item["title"]))][:3]
-    return []
+            links = [link for item in note["sources"]
+                     if not item["url"].lower().endswith(".pdf")
+                     and (link := source(item["url"], item["title"]))][:3]
+            if links:
+                return READING_TIPS[note_id], links
+    return None
 
 
 def study_subject(query):
@@ -116,12 +155,29 @@ def respiratory_links(links):
     return unique[:3]
 
 
+def concise_reply(body):
+    """Keep a short introduction. Leave detailed recommendations to the reading."""
+    sentences = []
+    length = 0
+    for sentence in re.split(r"(?<=[.!?])\s+", body):
+        length += len(sentence) + 1
+        if length > 541 or CLINICAL_DETAIL.search(sentence):
+            break
+        sentences.append(sentence)
+    return " ".join(sentences)
+
+
 def cited_links(blocks):
-    """Only trust URLs present in both tool results and Claude's native citations."""
-    results, citations = {}, []
+    """Keep prose separate from source cards, which require matching search citations."""
+    results, citations, parts = {}, [], []
     search_failed = False
+    searched = False
     for block in blocks:
         if block["type"] == "web_search_tool_result":
+            # Discard any preamble before a tool call, but keep earlier cited results.
+            if not searched:
+                parts.clear()
+            searched = True
             items = block["content"]
             if not isinstance(items, list):
                 # A failed follow-up must not erase citations from the first search.
@@ -133,19 +189,37 @@ def cited_links(blocks):
                     if link:
                         results[link["url"]] = link
         elif block["type"] == "text":
-            if block["text"].strip() == "OUT_OF_SCOPE":
+            text = block["text"]
+            if text.strip() == "OUT_OF_SCOPE":
                 return SCOPE, []
-            if block["text"].strip() == "NO_MATCH":
+            if text.strip() == "NO_MATCH":
                 return EMPTY, []
+            parts.append(text)
             citations.extend(c["url"] for c in block.get("citations") or []
                              if c["type"] == "web_search_result_location")
     links = [results[url] for url in dict.fromkeys(citations) if url in results][:3]
     if search_failed and not links:
         raise ValueError("Web search unavailable")
-    return ("Australian study links for your revision." if links else EMPTY), links
+    reply = " ".join("".join(parts).split())
+    kind, _, body = reply.partition(" ")
+    kind = kind.rstrip(":")
+    # Never expose raw tool output, invented URLs or markup in chat.
+    body = concise_reply(body)
+    usable = body and not re.search(
+        r"https?:|www\.|\w+\.(?:org|gov|com|net|au)\b|[<>\[\]`]|OUT_OF_SCOPE|NO_MATCH", body, re.I)
+    if usable and kind == "CHAT" and not searched and not citations:
+        if NEEDS_READING.search(body):
+            return "Try reading one section, then close it and explain the main idea in your own words. Which part would you like to review?", []
+        return body, []
+    if links:
+        shown = {link["url"] for link in links}
+        if usable and kind == "STUDY" and set(citations) <= shown:
+            return body, links
+        return "Here’s some Australian reading. Which part would you like to discuss?", links
+    return EMPTY, []
 
 
-async def search_claude(query):
+async def search_claude(query, history=()):
     # Existing installations can still serve exams and quick links while upgrading.
     try:
         import httpx
@@ -154,7 +228,7 @@ async def search_claude(query):
         raise HTTPException(503, UNAVAILABLE)
     payload = {
         "model": MODEL, "max_tokens": 650, "system": PROMPT,
-        "messages": [{"role": "user", "content": study_query(query)}],
+        "messages": [*history, {"role": "user", "content": study_query(query)}],
         "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 2,
                    "allowed_domains": list(PUBLISHERS),
                    "user_location": {"type": "approximate", "country": "AU", "timezone": "Australia/Sydney"}}],
@@ -179,15 +253,25 @@ async def david(request: Request, search: Search):
         raise HTTPException(401, "Log in again to search.")
     query = " ".join(search.query.split())
     if not query or PRIVATE.search(query) or "://" in query:
-        raise HTTPException(400, "Enter a study topic only. Leave out patient details and links.")
-    if FOREIGN.search(query) or query.casefold() in {"hello", "hi", "hey", "thanks"}:
-        message, links = SCOPE, []
-    elif links := quick_links(query):
-        message = "From your Australian study references."
+        raise HTTPException(400, "Please leave out personal details and links. We can discuss the general study topic.")
+    # The browser keeps only a random ID for the current page. Never trust client-supplied chat history.
+    now = time.monotonic()
+    chats = user.setdefault("david_chats", {})
+    for key in list(chats):
+        if now - chats[key][0] > 1200:
+            del chats[key]
+    chat_id = search.conversation if search.conversation in chats else secrets.token_hex(16)
+    history = chats.get(chat_id, (now, []))[1]
+    foreign = FOREIGN.search(query)
+    if foreign:
+        message, links = "I use Australian guidance for exam prep. Tell me the topic and I’ll help find Australian reading.", []
+    elif greeting := small_talk(query, history):
+        message, links = greeting, []
+    elif reading := quick_reading(query):
+        message, links = reading
     else:
         if not KEY:
             raise HTTPException(503, UNAVAILABLE)
-        now = time.monotonic()
         searches = user.setdefault("david_searches", deque())
         while searches and searches[0] <= now - 60:
             searches.popleft()
@@ -196,10 +280,21 @@ async def david(request: Request, search: Search):
         searches.append(now)
         user["david_busy"] = True
         try:
-            message, links = await search_claude(query)
+            message, links = await search_claude(query, history)
             if message != SCOPE and study_subject(query) == "Respiratory":
                 links = respiratory_links(links)
-                message = "Australian respiratory study resources."
+                if message == EMPTY:
+                    message = "We can start with childhood asthma or COPD. Which would you like to explore first?"
         finally:
             user["david_busy"] = False
-    return JSONResponse({"message": message, "links": links}, headers={"Cache-Control": "no-store"})
+    if message not in (SCOPE, EMPTY) and not foreign:
+        # Keep the last three turns per chat, including the order of the reading cards.
+        titles = [f"{i}. {link['publisher']} – {link['title']}" for i, link in enumerate(links, 1)]
+        turn = [{"role": "user", "content": query},
+                {"role": "assistant", "content": "\n".join([message, *titles])}]
+        chats.pop(chat_id, None)
+        chats[chat_id] = (now, history[-4:] + turn)
+        if len(chats) > 4:
+            del chats[next(iter(chats))]
+    return JSONResponse({"message": message, "links": links, "conversation": chat_id},
+                        headers={"Cache-Control": "no-store"})

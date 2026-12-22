@@ -5,7 +5,7 @@
   const scroll = dialog.querySelector('.david-scroll');
   const topics = dialog.querySelectorAll('.david-topics button');
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let recording = null, busy = false;
+  let recording = null, busy = false, conversation = null;
 
   function update() {
     send.disabled = busy || !!recording || !input.value.trim();
@@ -68,19 +68,20 @@
     if (input.value.trim()===query) input.value = '';
     update();
     add(log,'p',query,'david-question');
-    status('Finding Australian sources…');
+    status('David is typing…');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 24000);
     try {
       const response = await fetch('/api/david', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({query}), signal:controller.signal
+        body:JSON.stringify({query,conversation}), signal:controller.signal
       });
       const data = await response.json();
       if (!response.ok) {
         add(log,'p',typeof data.detail==='string' ? data.detail : 'Try a shorter study topic.');
         return;
       }
+      conversation = data.conversation;
       const reply = document.createElement('div');
       add(reply,'p',data.message);
       for (const source of data.links) {
@@ -93,13 +94,16 @@
       }
       log.append(reply);
     } catch {
-      add(log,'p','I couldn’t reach the search service. Please try again.');
+      add(log,'p','I couldn’t connect. Please try again.');
     } finally {
       clearTimeout(timeout);
       busy = false;
       update();
       status('');
       while (log.children.length>30) log.firstElementChild.remove();
+      if (log.lastElementChild.clientHeight > scroll.clientHeight) {
+        scroll.scrollTop += log.lastElementChild.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+      }
     }
   }
   $('form').onsubmit = e => { e.preventDefault(); search(input.value.trim()); };

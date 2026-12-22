@@ -1,4 +1,4 @@
-<button id="david-toggle" type="button" aria-label="Ask David for Australian study links" title="Ask David"
+<button id="david-toggle" type="button" aria-label="Chat with David about your studies" title="Ask David"
         aria-controls="david" aria-haspopup="dialog" aria-expanded="false">
   <svg viewBox="0 0 32 32" aria-hidden="true">
     <path d="M17 5H13a11 11 0 0 0-9 17l-1 6 7-2a12 12 0 0 0 16-10" />
@@ -13,23 +13,23 @@
     <button class="icon-btn" type="button" id="david-close" aria-label="Close David">{{ icon('close') }}</button>
   </header>
   <div class="david-scroll">
-    <p>What are you revising? I can find Australian resources for AKT and KFP study.</p>
+    <p>Hi, I’m David. We can talk through a topic, plan your revision or find Australian AKT and KFP resources. Where would you like to start?</p>
     <div class="david-topics" aria-label="Quick searches" role="group">
       {% for topic in ['Vertigo', 'Migraine', 'Testicular torsion', 'Urinary symptoms in men'] %}
       <button type="button">{{ topic }}</button>
       {% endfor %}
     </div>
-    <div id="david-log" role="log" aria-label="Study searches" aria-live="polite"></div>
+    <div id="david-log" role="log" aria-label="Conversation with David" aria-live="polite"></div>
     <div id="david-status" role="status"></div>
   </div>
   <form id="david-form">
     <div class="david-compose">
-      <textarea id="david-query" aria-label="Study topic" rows="1" maxlength="240" placeholder="Study topic…" required></textarea>
+      <textarea id="david-query" aria-label="Message David" rows="1" maxlength="240" placeholder="Message David…" required></textarea>
       <button type="button" class="icon-btn" id="david-mic" aria-label="Dictate a study topic" aria-pressed="false" title="Dictate">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
       </button>
-      <button type="submit" class="icon-btn" id="david-send" aria-label="Send search" disabled>{{ icon('arrow') }}</button>
+      <button type="submit" class="icon-btn" id="david-send" aria-label="Send message" disabled>{{ icon('arrow') }}</button>
     </div>
-    <small>Study only. Leave out patient details. Live searches go to Claude. Dictation may use your browser’s speech service.</small>
+    <small>For study only. Leave out patient details. Recent messages may go to Claude. Dictation may use your browser’s speech service.</small>
   </form>
 </dialog>

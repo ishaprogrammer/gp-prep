@@ -19,8 +19,66 @@ class DavidTests(unittest.TestCase):
         key.start()
         self.addCleanup(key.stop)
 
-    def ask(self, query):
-        return self.client.post("/api/david", json={"query": query})
+    def ask(self, query, conversation=None):
+        return self.client.post("/api/david", json={"query": query, "conversation": conversation})
+
+    def test_greetings_work_without_search(self):
+        with patch.object(david, "KEY", None), patch.object(david, "search_claude") as live:
+            for text in ("Hey David!", "hi", "Hello!", "How are you?", "Thanks!", "bye"):
+                reply = self.ask(text).json()
+                self.assertTrue(reply["message"])
+                self.assertNotIn(reply["message"], (david.SCOPE, david.EMPTY))
+                self.assertEqual(reply["links"], [])
+            live.assert_not_awaited()
+
+    def test_chat_context_is_bounded_and_separate(self):
+        initial = self.ask("Vertigo").json()
+        token = initial["conversation"]
+        self.assertIn("Epley", initial["message"])
+        with patch.object(david, "search_claude", return_value=("Let's go over it.", [])) as live:
+            self.ask("Explain the second one", token)
+            history = live.await_args.args[1]
+            self.assertIn("2. Australian Prescriber", history[-1]["content"])
+            self.ask("What next?")
+            self.assertEqual(live.await_args.args[1], [])
+            for _ in range(4):
+                self.ask("thanks", token)
+            self.ask("What next?", token)
+            self.assertEqual(len(live.await_args.args[1]), 6)
+            self.account.return_value = {"username": "someone-else"}
+            self.ask("What next?", token)
+            self.assertEqual(live.await_args.args[1], [])
+
+    def test_conversation_and_study_response_formats(self):
+        def say(text, citations=None):
+            return {"type":"text", "text":text, "citations":citations}
+        reply = "Long shift? Try a five-minute review."
+        self.assertEqual(david.cited_links([say("CHAT " + reply)]), (reply, []))
+        self.assertEqual(david.cited_links([say("STUDY No evidence")]), (david.EMPTY, []))
+        self.assertEqual(david.cited_links([say("CHAT Visit https://example.com")]), (david.EMPTY, []))
+        url = "https://www.racgp.org.au/clinical-resources/test"
+        results = {"type":"web_search_tool_result","content":[
+            {"type":"web_search_result","url":url,"title":"Guide"}]}
+        cite = {"type":"web_search_result_location","url":url}
+        blocks = [say("Looking up resources"), results, say("STUDY The guide "), say("covers vertigo.", [cite])]
+        message, links = david.cited_links(blocks)
+        self.assertEqual(message, "The guide covers vertigo.")
+        self.assertEqual(links[0]["url"], url)
+        long_reply = [*blocks, say(" " + "An extra sentence. " * 40)]
+        message, links = david.cited_links(long_reply)
+        self.assertTrue(message.startswith("The guide covers vertigo."))
+        self.assertTrue(message.endswith("."))
+        self.assertLessEqual(len(message), 540)
+        self.assertEqual(links[0]["url"], url)
+        detailed = [*blocks, say(" Always lasts 24 hours.", [cite])]
+        self.assertEqual(david.cited_links(detailed)[0], "The guide covers vertigo.")
+        message, _ = david.cited_links([say("CHAT The exam will cover this topic.")])
+        self.assertNotIn("will cover", message)
+        for text, refs in [("CHAT Wrong mode", [cite]), ("STUDY Unverified claim", [cite, dict(cite,url="https://other.com")]),
+                           ("STUDY Always lasts 24 hours", [cite])]:
+            message, links = david.cited_links([results, say(text, refs)])
+            self.assertNotIn(text.split(" ",1)[1], message)
+            self.assertEqual(links[0]["url"], url)
 
     def test_login_scope_and_quick_topics(self):
         with patch.object(david, "search_claude") as live:
