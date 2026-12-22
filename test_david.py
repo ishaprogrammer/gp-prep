@@ -31,6 +31,37 @@ class DavidTests(unittest.TestCase):
                 self.assertEqual(reply["links"], [])
             live.assert_not_awaited()
 
+    def test_capabilities_after_informal_greeting(self):
+        with patch.object(david, "KEY", None), patch.object(david, "search_claude") as live:
+            chat = self.ask("hii").json()["conversation"]
+            for text in ("what can you do for me ?", "How can u help?", "David, what can you help me with?",
+                         "What are your capabilities?", "Hey David what can you do?"):
+                answer = self.ask(text, chat).json()
+                self.assertIn("AKT", answer["message"])
+                self.assertIn("everyday", answer["message"])
+                self.assertEqual(answer["links"], [])
+            live.assert_not_awaited()
+
+    def test_professional_general_replies(self):
+        examples = [
+            ("Can you help me write an email?", "Of course. Who are you writing to?"),
+            ("What is the capital of India?", "CHAT: New Delhi."),
+            ("Can you help me manage my time?", "Chat — Set aside 2 hours for revision."),
+            ("How should I get started?", "Study in **short** sessions."),
+        ]
+        for query, text in examples:
+            response = httpx.Response(200, json={"content": [{"type":"text", "text":text}]},
+                                      request=httpx.Request("POST","https://example.org"))
+            with patch.object(httpx.AsyncClient, "post", return_value=response):
+                reply = self.ask(query).json()
+                self.assertEqual(reply["message"], text.removeprefix("CHAT: ").removeprefix("Chat — ").replace("**", ""))
+                self.assertEqual(reply["links"], [])
+
+    def test_website_help(self):
+        with patch.object(david, "KEY", None):
+            self.assertIn("Save plan", self.ask("How do I save an exam here?").json()["message"])
+            self.assertIn("Sydney time", self.ask("How do I schedule a paper?").json()["message"])
+
     def test_chat_context_is_bounded_and_separate(self):
         initial = self.ask("Vertigo").json()
         token = initial["conversation"]
@@ -55,7 +86,10 @@ class DavidTests(unittest.TestCase):
         reply = "Long shift? Try a five-minute review."
         self.assertEqual(david.cited_links([say("CHAT " + reply)]), (reply, []))
         self.assertEqual(david.cited_links([say("STUDY No evidence")]), (david.EMPTY, []))
-        self.assertEqual(david.cited_links([say("CHAT Visit https://example.com")]), (david.EMPTY, []))
+        self.assertEqual(david.cited_links([say("CHAT Visit https://example.com")]), (david.CLARIFY, []))
+        self.assertEqual(david.cited_links([say("NO_MATCH")]), (david.CLARIFY, []))
+        self.assertEqual(david.cited_links([{"type":"web_search_tool_result","content":[]},say("NO_MATCH")]),
+                         (david.EMPTY, []))
         url = "https://www.racgp.org.au/clinical-resources/test"
         results = {"type":"web_search_tool_result","content":[
             {"type":"web_search_result","url":url,"title":"Guide"}]}

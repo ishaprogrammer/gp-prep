@@ -1,4 +1,4 @@
-<button id="david-toggle" type="button" aria-label="Chat with David about your studies" title="Ask David"
+<button id="david-toggle" type="button" aria-label="Chat with David" title="Ask David"
         aria-controls="david" aria-haspopup="dialog" aria-expanded="false">
   <svg viewBox="0 0 32 32" aria-hidden="true">
     <path d="M17 5H13a11 11 0 0 0-9 17l-1 6 7-2a12 12 0 0 0 16-10" />
@@ -13,7 +13,7 @@
     <button class="icon-btn" type="button" id="david-close" aria-label="Close David">{{ icon('close') }}</button>
   </header>
   <div class="david-scroll">
-    <p>Hi, I’m David. We can talk through a topic, plan your revision or find Australian AKT and KFP resources. Where would you like to start?</p>
+    <p>Hi, I’m David. Ask me a question, get help using GP Prep or choose a study topic below.</p>
     <div class="david-topics" aria-label="Quick searches" role="group">
       {% for topic in ['Vertigo', 'Migraine', 'Testicular torsion', 'Urinary symptoms in men'] %}
       <button type="button">{{ topic }}</button>
@@ -30,6 +30,6 @@
       </button>
       <button type="submit" class="icon-btn" id="david-send" aria-label="Send message" disabled>{{ icon('arrow') }}</button>
     </div>
-    <small>For study only. Leave out patient details. Recent messages may go to Claude. Dictation may use your browser’s speech service.</small>
+    <small>Leave out patient details. Check clinical information against the original sources. Recent messages may go to Claude. Dictation may use your browser’s speech service.</small>
   </form>
 </dialog>

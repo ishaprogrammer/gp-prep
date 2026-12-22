@@ -44,7 +44,10 @@ QUICK = {
     "testicular-torsion": ("testicular torsion", "acute scrotal pain"),
     "urinary-symptoms-in-men": ("luts", "lower urinary tract symptoms", "urinary symptoms in men"),
 }
-SCOPE = "I can help with Australian GP exam prep. Would you like to go over a topic or plan a short practice session?"
+SCOPE = "I can’t help with that particular request. I can discuss a general study topic or help you prepare with practice material."
+CLARIFY = "Could you tell me a little more about what you’d like help with?"
+CAPABILITIES = ("I can explain concepts in plain English, help plan your revision and find Australian AKT and KFP resources. "
+                "I can also answer everyday questions or help you draft a message. What would you like to start with?")
 EMPTY = "I couldn’t verify an Australian reference for that. Which part would you like to focus on?"
 UNAVAILABLE = "I can’t reach the study service right now. You can still choose a topic above for saved reading."
 READING_TIPS = {
@@ -55,14 +58,17 @@ READING_TIPS = {
 }
 PRIVATE = re.compile(r"@|\d{6,}|\b(?:dob|date of birth|medicare number|my patient|my symptoms)\b", re.I)
 FOREIGN = re.compile(r"\b(?:NHS|NICE guidelines?|CDC|(?-i:US)|USA|UK|American|British|United States|Canada|Canadian|India|Indian|New Zealand|NZ|overseas|international)\b", re.I)
-# Leave clinical cut-offs and doses to the original publication.
+FOREIGN_GUIDANCE = re.compile(r"\b(?:guidance|guidelines?|protocols?|medical advice|prescribing|NHS|CDC|NICE|clinical recommendations?)\b", re.I)
+# A study timetable can mention weeks or hours. Clinical thresholds belong in the reading.
+TIME_THRESHOLD = re.compile(r"\b\d+\s*(?:hours?|hrs?|days?|weeks?|months?)\b", re.I)
 CLINICAL_DETAIL = re.compile(
-    r"\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|ml|mmol|mmhg|hours?|hrs?|days?|weeks?|months?)\b"
+    r"\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|ml|mmol|mmhg)\b"
     r"|\b(?:rules? out|definitely (?:means|indicates)|you (?:must|should) (?:take|prescribe|stop taking)"
     r"|(?:need|require|start|stop|initiate|increase|decrease) [^.!?]{0,40}\b(?:treatment|therapy|medication))\b", re.I)
 NEEDS_READING = re.compile(
     r"\b(?:diagnos(?:is|e|tic)|treatment|symptoms?|doses?|prescri(?:be|ption)|medications?|"
-    r"contraindications?|(?:questions?|exams?) (?:will|always|require)|pass mark)\b", re.I)
+    r"contraindications?|(?:questions?|exams?) (?:will|always|require)|pass mark|"
+    r"first.line (?:drug|therapy)|clinical features?|patients? with|medical advice)\b", re.I)
 
 
 class Search(BaseModel):
@@ -73,21 +79,38 @@ class Search(BaseModel):
 def small_talk(query, history):
     """Answer common short messages immediately, even without a live search."""
     text = re.sub(r"[^\w]+", " ", query.casefold()).strip()
-    text = re.sub(r" david$", "", text)
+    text = re.sub(r"\bu\b", "you", text)
+    text = re.sub(r"^(?:david |please )|(?: david| please)$", "", text)
     if re.fullmatch(r"(hi+|hey+|hello+|hi there|hey there|g day|gday|good (morning|afternoon|evening))", text):
         if history:
-            return "Hey, welcome back! Shall we pick up where we left off or try another topic?"
-        return "Hey! I’m David. What are you studying today? We can talk through a tricky topic or find something to read."
+            return "Hello again! How can I help?"
+        return "Hello! I’m David. How can I help you today?"
     if re.fullmatch(r"(?:(?:hi|hello|hey) (?:david )?)?(how are you(?: doing)?|how s it going|how are u|how r u|what s up)", text):
-        return "I’m ready to help, thanks for asking! How’s your revision going?"
+        return "I’m ready to help, thanks for asking. How are you going today?"
     if text in {"thanks", "thank you", "thanks a lot", "thank you so much", "cheers", "thx"}:
-        return "You’re welcome! If any part of the reading is unclear, we can go through it together."
+        return "You’re welcome! I’m here if you have another question."
     if text in {"bye", "goodbye", "see you", "see you later"}:
         return "See you next time. Good luck with your revision!"
-    if text in {"help", "who are you", "what can you do", "how can you help me"}:
-        return "I’m David, your AI study assistant. I can explain a topic, compare Australian resources or help you plan AKT and KFP revision. Where would you like to start?"
+    if text in {"who are you", "who is david", "what is your name", "what s your name"}:
+        return "I’m David, the AI assistant for GP Prep Australia. " + CAPABILITIES
+    action = re.fullmatch(
+        r"(?:how (?:do|can|should) i |can i |how to )(save|schedule) "
+        r"(?:(?:a|an|the|my|this) )?(?:exam|paper|exam paper)(?: here| for later)?", text)
+    if action:
+        if action[1] == "save":
+            return ("In Build an exam, set up your paper. Under Start time, choose Save for later, "
+                    "then select Save plan. You’ll find it under My papers. The timer won’t start until you begin.")
+        return ("In Build an exam, choose Schedule for later under Start time. "
+                "Select the date and Sydney time, confirm them, then choose Schedule paper.")
+    if re.fullmatch(
+        r"(?:(?:hi+|hello|hey+) (?:david )?)?"
+        r"(?:help|what (?:all )?can you (?:do(?: for (?:me|us))?|help(?: me| us)? with)"
+        r"|how (?:can|could|do) you (?:help|assist|support)(?: me| us)?"
+        r"|what (?:are your (?:features|capabilities)|do you do)|can you help(?: me)?)", text
+    ):
+        return CAPABILITIES
     if text in {"ok", "okay", "cool", "great", "nice", "sounds good"} and not history:
-        return "Great! What would you like to work on first?"
+        return "What would you like to work on first?"
     return None
 
 
@@ -155,16 +178,17 @@ def respiratory_links(links):
     return unique[:3]
 
 
-def concise_reply(body):
+def concise_reply(body, clinical=True):
     """Keep a short introduction. Leave detailed recommendations to the reading."""
     sentences = []
     length = 0
+    limit = 540 if clinical else 1600
     for sentence in re.split(r"(?<=[.!?])\s+", body):
         length += len(sentence) + 1
-        if length > 541 or CLINICAL_DETAIL.search(sentence):
+        if length > limit + 1 or CLINICAL_DETAIL.search(sentence) or (clinical and TIME_THRESHOLD.search(sentence)):
             break
         sentences.append(sentence)
-    return " ".join(sentences)
+    return re.sub(r"\s+\d+\.$", "", " ".join(sentences))
 
 
 def cited_links(blocks):
@@ -193,30 +217,34 @@ def cited_links(blocks):
             if text.strip() == "OUT_OF_SCOPE":
                 return SCOPE, []
             if text.strip() == "NO_MATCH":
-                return EMPTY, []
+                return (EMPTY if searched else CLARIFY), []
             parts.append(text)
             citations.extend(c["url"] for c in block.get("citations") or []
                              if c["type"] == "web_search_result_location")
     links = [results[url] for url in dict.fromkeys(citations) if url in results][:3]
     if search_failed and not links:
         raise ValueError("Web search unavailable")
-    reply = " ".join("".join(parts).split())
-    kind, _, body = reply.partition(" ")
-    kind = kind.rstrip(":")
+    reply = " ".join("".join(parts).replace("**", "").split())
+    label = re.match(r"^(CHAT|STUDY|(?i:chat|study)(?=\s*[:–—]))(?:\s*[:–—]\s*|\s+)", reply)
+    kind = label[1].upper() if label else None
+    body = reply[label.end():].strip() if label else reply
+    # Plain replies are valid for conversation. A search or citation always requires
+    # the full source validation below, even if the model labels it as chat.
+    conversation = not searched and not citations and kind != "STUDY"
     # Never expose raw tool output, invented URLs or markup in chat.
-    body = concise_reply(body)
+    body = concise_reply(body, clinical=not conversation)
     usable = body and not re.search(
         r"https?:|www\.|\w+\.(?:org|gov|com|net|au)\b|[<>\[\]`]|OUT_OF_SCOPE|NO_MATCH", body, re.I)
-    if usable and kind == "CHAT" and not searched and not citations:
+    if usable and conversation:
         if NEEDS_READING.search(body):
-            return "Try reading one section, then close it and explain the main idea in your own words. Which part would you like to review?", []
+            return "I’d like to check that against Australian guidance. Which clinical topic or exam should I look up?", []
         return body, []
     if links:
         shown = {link["url"] for link in links}
         if usable and kind == "STUDY" and set(citations) <= shown:
             return body, links
         return "Here’s some Australian reading. Which part would you like to discuss?", links
-    return EMPTY, []
+    return (CLARIFY if conversation else EMPTY), []
 
 
 async def search_claude(query, history=()):
@@ -262,7 +290,7 @@ async def david(request: Request, search: Search):
             del chats[key]
     chat_id = search.conversation if search.conversation in chats else secrets.token_hex(16)
     history = chats.get(chat_id, (now, []))[1]
-    foreign = FOREIGN.search(query)
+    foreign = FOREIGN.search(query) and FOREIGN_GUIDANCE.search(query)
     if foreign:
         message, links = "I use Australian guidance for exam prep. Tell me the topic and I’ll help find Australian reading.", []
     elif greeting := small_talk(query, history):
